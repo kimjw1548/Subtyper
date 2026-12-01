@@ -948,7 +948,7 @@ function viewMy(){
   }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 프로젝트가 없습니다.</p>';
   const engine = ui.engine==="claude"
     ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
-    : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" data-gf="key" value="'+esc(gem.key)+'" placeholder="AIza..."></div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
+    : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다. 저장한 키는 화면에 다시 표시하지 않습니다. 다른 사람이 이 컴퓨터를 쓰기 전에는 키를 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
   return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보 및 북마크</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--bl);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
     + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--bl)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
     + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
@@ -1091,6 +1091,7 @@ document.addEventListener("click", function(ev){
   else if(a==="save-share"){ save(); toast("공유 설정을 저장했습니다. (예시 기능: 플랫폼으로 실제 전송하지는 않습니다)"); }
   else if(a==="copy"){ copyText($("x-text").value); }
   else if(a==="dl"){ const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang; download(p, xl, exportText(p, xl)); }
+  else if(a==="gem-clear"){ gem.key = ""; saveGem(); render(); toast("이 브라우저에서 Gemini 키를 지웠습니다."); }
   else if(a==="edit"){ S.cur = b.dataset.id; go("editor"); }
   else if(a==="rm"){ const id = b.dataset.id; if(ui.confirmDel!==id){ ui.confirmDel = id; render(); return; } if(media[id]){ URL.revokeObjectURL(media[id].url); delete media[id]; } S.projects = S.projects.filter(function(x){return x.id!==id;}); if(S.cur===id) S.cur = (mine()[0]||{}).id || null; ui.confirmDel = null; save(); render(); toast("프로젝트를 삭제했습니다."); }
 });
@@ -1109,7 +1110,7 @@ document.addEventListener("input", function(ev){
   if(t.dataset.tf && p){ const x = termsOf(p,p.lang).find(function(y){ return y.id===Number(t.dataset.id); }); if(x){ x[t.dataset.tf] = t.value; x.mine = true; p.termsStale = true; save(); } return; }
   if(t.dataset.pf && p){ p[t.dataset.pf] = t.value; save(); return; }
   if(t.dataset.sf && p){ p.share[t.dataset.sf] = t.value; save(); return; }
-  if(t.dataset.gf){ gem[t.dataset.gf] = t.value.trim(); if(t.dataset.gf==="model" && !gem.model) gem.model = GEM_DEFAULT; saveGem(); }
+  if(t.dataset.gf){ const v = t.value.trim(); if(t.dataset.gf==="key"){ if(v) gem.key = v; } else { gem.model = v || GEM_DEFAULT; } saveGem(); }
 });
 document.addEventListener("change", function(ev){
   const t = ev.target, p = P();
@@ -1131,7 +1132,7 @@ document.addEventListener("change", function(ev){
     }
     return;
   }
-  if(t.dataset.gf){ render(); return; }
+  if(t.dataset.gf){ setTimeout(render, 0); return; }
   const c = t.dataset.actChange;
   if(c==="proj"){ S.cur = t.value; ui.err = null; save(); render(); }
   else if(c==="tlang" && p){ if(ui.running){ t.value = p.lang; toast("번역이 끝난 뒤 언어를 바꿔 주세요."); return; } p.lang = t.value; ui.err = null; save(); render(); }
