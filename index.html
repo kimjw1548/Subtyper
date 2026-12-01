@@ -1099,8 +1099,15 @@ document.addEventListener("change", function(ev){
   if(t.dataset.lf==="time" && p){ const l = p.lines.find(function(x){ return x.id===Number(t.dataset.id); }); const v = parseTime(t.value); if(l && v!=null){ const d = (l.tout||l.tin+3)-l.tin; l.tin = v; l.tout = v+Math.max(0.8,d); save(); } if(l) t.value = hmsc(l.tin); return; }
   if(t.dataset.lf==="src" && p){ paint(); return; }
   if(t.dataset.pf==="scenario" && p && t.value.indexOf("-->")>=0){
-    const cues = parseCues(t.value);
-    if(cues.length && cues.length===p.lines.length && p.lines.some(function(l,i){ return Math.abs(l.tin-cues[i].tin)>0.0005 || Math.abs((l.tout||0)-cues[i].tout)>0.0005; })){ p.lines.forEach(function(l,i){ l.tin = cues[i].tin; l.tout = cues[i].tout; }); save(); setTimeout(function(){ render(); toast("자막 "+cues.length+"칸의 시간을 시나리오의 시간 정보로 맞췄습니다."); }, 0); }
+    /* 시나리오 칸에 자막 파일 내용을 넣으면, 같은 대사를 찾아 그 시간으로 맞춘다(같은 대사가 여러 번 있으면 마지막 것) */
+    const norm = function(x){ return String(x||"").replace(/\s+/g,"").replace(/[.,!?…~"'“”‘’]/g,""); };
+    const bySrc = {}; parseCues(t.value).forEach(function(c){ bySrc[norm(c.src)] = c; });
+    const hits = p.lines.map(function(l){ return bySrc[norm(l.src)] || null; });
+    const n = hits.filter(Boolean).length;
+    if(n && n >= p.lines.length*0.8 && p.lines.some(function(l,i){ return hits[i] && (Math.abs(l.tin-hits[i].tin)>0.0005 || Math.abs((l.tout||0)-hits[i].tout)>0.0005); })){
+      p.lines.forEach(function(l,i){ if(hits[i]){ l.tin = hits[i].tin; l.tout = hits[i].tout; } });
+      save(); setTimeout(function(){ render(); toast("자막 "+n+"칸의 시간을 시나리오의 시간 정보로 맞췄습니다."); }, 0);
+    }
     return;
   }
   if(t.dataset.gf){ render(); return; }
