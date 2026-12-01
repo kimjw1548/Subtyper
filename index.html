@@ -159,6 +159,9 @@ select.inp{appearance:none;cursor:pointer}
 .err{margin:0;padding:10px 16px;background:rgba(127,29,29,.25);border-bottom:1px solid rgba(248,113,113,.3);color:#fca5a5;font-size:12px;line-height:1.5}
 .err details{margin-top:4px;color:var(--mu);font-size:11px;white-space:pre-wrap}
 .seed{padding:10px 16px;background:rgba(245,158,11,.06);border-bottom:1px solid rgba(245,158,11,.25);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btnote{padding:9px 16px;background:rgba(45,127,249,.05);border-bottom:1px solid var(--br);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px}
+.btnote svg{color:var(--bl)}
+.btnote strong{color:var(--fg);font-weight:700}
 .tw{overflow-x:auto}
 table.subs{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
 table.subs th{padding:12px 16px;font-weight:900;font-size:10px;color:var(--mu);letter-spacing:.05em;background:rgba(20,20,22,.5);border-bottom:1px solid var(--br)}
@@ -709,7 +712,7 @@ function cellHTML(l, lang){
   if(c.busy) return '<button type="button" class="cell busy" disabled><span class="pulse" style="display:block"><span class="ld"><i class="ping"></i>AI 번역 중...</span><span class="sk" style="display:block"></span></span></button>';
   if(c.err && !c.tr) return '<button type="button" class="cell bad" data-act="re" data-id="'+l.id+'">'+esc(c.err)+'</button>';
   if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
-  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(c.bt?'<p class="bt"><b>역번역</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
 }
 function barHTML(p){
   const run = !!ui.running, lang = p.lang;
@@ -742,6 +745,7 @@ function viewEditor(){
     + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--bl);display:flex">'+ic("book-open")+'</span>맥락 정보 (전체 시나리오 및 인물정보)</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
     + (ui.ctxOpen ? '<div class="fold-b"><div><span>시나리오 극본 텍스트</span><textarea class="inp mono" aria-label="시나리오 극본 텍스트" data-pf="scenario">'+esc(p.scenario)+'</textarea></div><div><span>인물정보 및 말투 요약</span><textarea class="inp mono" aria-label="인물정보 및 말투 요약" data-pf="chars">'+esc(p.chars)+'</textarea></div></div>' : "")
     + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
+    + '<div class="btnote">'+ic("refresh",12)+'<span><strong>역번역은 뜻 확인용입니다.</strong> 번역문을 한국어로 그대로 되옮긴 것이라 말투가 딱딱할 수 있습니다. 원문과 뜻이 같은지만 비교해 주세요.</span></div>'
     + '<div id="err">'+errHTML()+'</div>'
     + '<div class="tw"><table class="subs"><thead><tr><th style="width:96px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
