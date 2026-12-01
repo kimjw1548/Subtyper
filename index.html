@@ -266,16 +266,40 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 .back{padding:8px 16px;background:var(--card);font-size:12px;font-weight:900;color:var(--fg);border:1px solid var(--br);border-radius:6px;display:flex;align-items:center;gap:6px;transition:all .2s}
 .back:hover{background:var(--br)}
 .exp{width:100%;min-height:120px;max-height:220px;resize:vertical;padding:10px;font-size:11px;line-height:1.5}
-.auth{min-height:var(--ah,100vh);display:flex;align-items:center;justify-content:center;padding:24px}
-.auth-c{width:100%;max-width:400px;padding:32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.auth-c .logo{padding:0;border:0;justify-content:center}
-.auth-c .seg{width:100%}.auth-c .seg button{flex:1;padding:8px;font-size:12px}
-.auth-c label{font-size:12px;color:var(--mu);font-weight:700;display:block;margin-bottom:6px}
-.auth-c .go{width:100%;padding:13px;font-size:12px;letter-spacing:.05em;box-shadow:0 4px 14px rgba(45,127,249,.3)}
-.auth-c .guest{width:100%;padding:11px;font-size:12px;font-weight:700;background:transparent;border:1px solid var(--br);border-radius:6px;color:var(--fg);transition:all .2s}
-.auth-c .guest:hover{border-color:var(--bl);color:var(--bl)}
-.auth-e{margin:0;font-size:12px;color:#fca5a5;line-height:1.5}
-.auth-n{margin:0;font-size:10px;color:var(--mu);line-height:1.6;text-align:center}
+.auth{min-height:var(--ah,100vh);display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-c{width:100%;max-width:512px;padding:44px;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.auth-logo{width:64px;height:64px;border-radius:8px;background:var(--bl);color:var(--bg);font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 28px rgba(45,127,249,.35)}
+.auth-t{margin:16px 0 0;text-align:center;font-size:26px;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}
+.auth-s{margin:18px 0 28px;text-align:center;font-size:13px;font-weight:800;color:var(--bl);letter-spacing:-.01em}
+.auth-s.g{color:var(--mu);margin:10px 0 24px;font-size:12px;letter-spacing:.02em}
+.auth-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mu);letter-spacing:.06em;margin-bottom:8px}
+.auth-l svg{color:var(--bl)}
+.auth-f{margin-bottom:18px}
+.auth-i{width:100%;background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:11px 18px;font-size:16px;color:var(--fg);transition:border-color .15s}
+.auth-i:focus{border-color:var(--bl);outline:none}
+.auth-go{width:100%;margin-top:4px;padding:14px;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 18px rgba(45,127,249,.35)}
+.auth-hr{border:0;border-top:1px solid var(--br);margin:32px 0 22px}
+.auth-q{margin:0;text-align:center;font-size:14px;color:var(--mu)}
+.auth-q button,.auth-link{background:none;border:0;padding:0;color:var(--bl);font-weight:800;font-size:inherit}
+.auth-q button:hover,.auth-link:hover{text-decoration:underline}
+.auth-m{margin:10px 0 0;text-align:center;font-size:11px;color:#6b6b70;letter-spacing:.08em}
+.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.auth-back{background:none;border:0;padding:0;color:var(--mu);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;transition:color .15s}
+.auth-back:hover{color:var(--fg)}
+.auth-tag{font-size:11px;font-weight:700;color:var(--bl);background:rgba(45,127,249,.12);padding:4px 10px;border-radius:4px;letter-spacing:.06em}
+.auth-ic{width:52px;height:52px;border-radius:8px;background:rgba(45,127,249,.12);border:1px solid rgba(45,127,249,.3);color:var(--bl);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.auth-ag{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:16px 20px;display:flex;flex-direction:column;gap:14px;margin:2px 0 20px}
+.auth-ag label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--fg);cursor:pointer;flex:1}
+.auth-ag label b{color:var(--bl)}
+.auth-ag input{width:18px;height:18px;accent-color:var(--bl);cursor:pointer;color-scheme:light;flex-shrink:0}
+.auth-ag>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.auth-ag .auth-link{font-size:13px}
+.auth-e{margin:0 0 14px;font-size:13px;color:#fca5a5;line-height:1.5}
+.doc-h{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);padding-bottom:18px;margin-bottom:22px}
+.doc-h h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.doc h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.doc p{margin:0 0 22px;font-size:15px;line-height:1.75;color:var(--mu)}
+.doc .dot::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--fg);margin-right:6px;vertical-align:-1px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--card);border:1px solid var(--bl);color:var(--fg);font-size:12px;font-weight:600;padding:10px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:50;max-width:min(90vw,560px);text-align:center}
 #toast:empty{display:none}
 
@@ -457,7 +481,7 @@ function promptBack(lang, lines){
 </script>
 <script>
 "use strict";
-const ICON = {"sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 3v4M17 5h4M5 17v4M3 19h4\"/>", "file-pen": "<path d=\"M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3\"/><path d=\"M14 3v5h5\"/><path d=\"M13.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 21a7 7 0 0 1 14 0\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"M16 17l5-5-5-5M21 12H9\"/>", "film": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M17 8l-5-5-5 5M12 3v12\"/>", "file-text": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h8M8 9h2\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-4-4L6 21\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M16 4.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "play": "<path d=\"M6 4l14 8-14 8z\"/>", "volume": "<path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18V5h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "chevron-down": "<path d=\"M6 9l6 6 6-6\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trending": "<path d=\"M22 7l-8.5 8.5-5-5L2 17\"/><path d=\"M16 7h6v6\"/>", "arrow-left": "<path d=\"M19 12H5M12 19l-7-7 7-7\"/>", "arrow-right": "<path d=\"M5 12h14M12 5l7 7-7 7\"/>", "bookmark": "<path d=\"M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/>", "video": "<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M16 10l6-3v10l-6-3z\"/>", "folder-pen": "<path d=\"M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v2\"/><path d=\"M12.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>"};
+const ICON = {"sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 3v4M17 5h4M5 17v4M3 19h4\"/>", "file-pen": "<path d=\"M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3\"/><path d=\"M14 3v5h5\"/><path d=\"M13.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 21a7 7 0 0 1 14 0\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"M16 17l5-5-5-5M21 12H9\"/>", "film": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M17 8l-5-5-5 5M12 3v12\"/>", "file-text": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h8M8 9h2\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-4-4L6 21\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M16 4.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "play": "<path d=\"M6 4l14 8-14 8z\"/>", "volume": "<path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18V5h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "chevron-down": "<path d=\"M6 9l6 6 6-6\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trending": "<path d=\"M22 7l-8.5 8.5-5-5L2 17\"/><path d=\"M16 7h6v6\"/>", "arrow-left": "<path d=\"M19 12H5M12 19l-7-7 7-7\"/>", "arrow-right": "<path d=\"M5 12h14M12 5l7 7-7 7\"/>", "bookmark": "<path d=\"M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/>", "video": "<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M16 10l6-3v10l-6-3z\"/>", "folder-pen": "<path d=\"M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v2\"/><path d=\"M12.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>", "lock": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "user-plus": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M19 8v6M16 11h6\"/>"};
 const KEY = "subtyper.creator.v1", GKEY = "subtyper.gemini", AKEY = "subtyper.accounts";
 const GUEST = "typer";
 const GEM_DEFAULT = "gemini-3.6-flash";
@@ -475,7 +499,9 @@ function hms(sec){ const t=Math.max(0,Math.floor(sec||0)); const p=function(n){r
 
 /* ── 상태 ── */
 let S = load();
-const ui = {auth:{tab:"in", id:"", pw:"", pw2:"", email:"", err:"", busy:false}, form:newForm(), ctxOpen:false, termsOpen:false, running:false, err:null, engine:null, toastT:0, exportLang:null, confirmDel:null, scnTab:"type", chrTab:"type", textTarget:null, videoFor:null};
+const DEMO_PW = "1234";
+function newAuth(){ return {tab:"in", id:GUEST, pw:DEMO_PW, uid:"", upw:"", email:"", phone:"", t1:false, t2:false, err:"", busy:false, back:"in"}; }
+const ui = {auth:newAuth(), form:newForm(), ctxOpen:false, termsOpen:false, running:false, err:null, engine:null, toastT:0, exportLang:null, confirmDel:null, scnTab:"type", chrTab:"type", textTarget:null, videoFor:null};
 const media = {};
 let sampleFn, downloadsNs;
 let gem = loadGem();
@@ -502,39 +528,71 @@ function enter(id){
   S.projects.forEach(function(p){ if(!p.owner) p.owner = id; });
   if(!mine().length){ const sp = seedProject(); sp.owner = id; S.projects.push(sp); }
   S.cur = (P()||{}).id || null; S.view = "create";
-  ui.auth = {tab:"in", id:"", pw:"", pw2:"", email:"", err:"", busy:false}; ui.form = newForm(); ui.err = null;
+  ui.auth = newAuth(); ui.form = newForm(); ui.err = null;
   save(); render(); $("app").scrollTo(0,0);
 }
 async function submitAuth(){
   const a = ui.auth; if(a.busy) return;
-  const id = a.id.trim().toLowerCase(), acc = accounts();
+  const acc = accounts();
   const fail = function(m){ a.err = m; a.busy = false; render(); };
-  if(!/^[a-z0-9_]{3,20}$/.test(id)) return fail("아이디는 영문 소문자, 숫자, 밑줄(_)로 3~20자여야 합니다.");
-  if(a.pw.length<4) return fail("비밀번호는 4자 이상이어야 합니다.");
-  a.busy = true;
   if(a.tab==="up"){
+    const id = a.uid.trim().toLowerCase();
+    if(!/^[a-z0-9_]{3,20}$/.test(id)) return fail("아이디는 영문 소문자, 숫자, 밑줄(_)로 3~20자여야 합니다.");
     if(id===GUEST || acc[id]) return fail("이미 있는 아이디입니다. 다른 아이디를 써 주세요.");
-    if(a.pw!==a.pw2) return fail("비밀번호 확인이 일치하지 않습니다.");
+    if(a.upw.length<4) return fail("비밀번호는 4자 이상이어야 합니다.");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email.trim())) return fail("이메일 주소를 확인해 주세요. 예: example@mail.com");
+    if(!/^[0-9]{9,11}$/.test(a.phone.replace(/[-\s]/g,""))) return fail("전화번호는 숫자만 9~11자리로 입력해 주세요. 예: 01012345678");
+    if(!a.t1 || !a.t2) return fail("서비스 이용약관과 개인정보 처리방침에 모두 동의해야 가입할 수 있습니다.");
+    a.busy = true;
     const salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
-    acc[id] = {salt:salt, hash:await digest(salt,a.pw), email:a.email.trim(), created:Date.now()};
+    acc[id] = {salt:salt, hash:await digest(salt,a.upw), email:a.email.trim(), phone:a.phone.replace(/[-\s]/g,""), created:Date.now()};
     saveAccounts(acc); enter(id); toast("가입했습니다. "+id+" 님, 환영합니다.");
-  }else{
-    const u = acc[id];
-    if(!u || (await digest(u.salt,a.pw))!==u.hash) return fail("아이디 또는 비밀번호가 맞지 않습니다.");
-    enter(id);
+    return;
   }
+  const id = a.id.trim().toLowerCase();
+  if(!id || !a.pw) return fail("아이디와 비밀번호를 입력해 주세요.");
+  if(id===GUEST){ if(a.pw!==DEMO_PW) return fail("아이디 또는 비밀번호가 맞지 않습니다."); enter(GUEST); return; }
+  a.busy = true;
+  const u = acc[id];
+  if(!u || (await digest(u.salt,a.pw))!==u.hash) return fail("아이디 또는 비밀번호가 맞지 않습니다.");
+  enter(id);
 }
 function viewLogin(){
-  const a = ui.auth, up = a.tab==="up";
-  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>Automation Platform</span></div></div>'
-    + '<div class="seg"><button type="button" class="'+(up?"":"on")+'" data-act="auth-tab" data-v="in">로그인</button><button type="button" class="'+(up?"on":"")+'" data-act="auth-tab" data-v="up">회원가입</button></div>'
-    + '<div><label for="a-id">아이디</label><input class="inp" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'" placeholder="영문 소문자, 숫자 3~20자"></div>'
-    + '<div><label for="a-pw">비밀번호</label><input class="inp" id="a-pw" data-af="pw" type="password" autocomplete="'+(up?"new-password":"current-password")+'" value="'+esc(a.pw)+'" placeholder="4자 이상"></div>'
-    + (up ? '<div><label for="a-pw2">비밀번호 확인</label><input class="inp" id="a-pw2" data-af="pw2" type="password" autocomplete="new-password" value="'+esc(a.pw2)+'"></div><div><label for="a-email">이메일 (선택)</label><input class="inp" id="a-email" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="name@example.com"></div>' : "")
-    + (a.err ? '<p class="auth-e" role="alert">'+esc(a.err)+'</p>' : "")
-    + '<button type="submit" class="btn-p go">'+(up?"가입하고 시작하기":"로그인")+'</button>'
-    + '<button type="button" class="guest" data-act="guest">체험 계정(typer)으로 둘러보기</button>'
-    + '<p class="auth-n">계정은 서버가 아니라 이 브라우저에만 저장됩니다. 다른 기기에서는 로그인되지 않으며, 다른 서비스에서 쓰는 비밀번호는 넣지 마세요.</p></form></div>';
+  const a = ui.auth;
+  const err = a.err ? '<p class="auth-e" role="alert">'+esc(a.err)+'</p>' : "";
+  if(a.tab==="terms" || a.tab==="privacy"){
+    const terms = a.tab==="terms";
+    const body = terms
+      ? '<h3>제1조 (목적)</h3><p>본 약관은 Subtyper(이하 "회사")가 제공하는 자막 자동 생성 및 글로벌 배포 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.</p>'
+        + '<h3>제2조 (서비스의 제공)</h3><p>회사는 영상 자막 자동 생성, 다국어 번역, 자막 편집, 글로벌 플랫폼 배포 등의 기능을 제공합니다.</p>'
+        + '<h3>제3조 (이용자의 의무)</h3><p>이용자는 타인의 저작권 및 권리를 침해하는 콘텐츠를 업로드해서는 안 되며, 업로드한 콘텐츠에 대한 권리와 책임은 이용자에게 있습니다.</p>'
+        + '<h3>제4조 (콘텐츠의 권리)</h3><p>이용자가 업로드한 영상·시나리오의 저작권은 이용자에게 귀속되며, 회사는 서비스 제공 목적 범위 내에서만 이를 처리합니다.</p>'
+        + '<h3>제5조 (면책)</h3><p>회사는 AI가 생성한 자막의 정확성을 높이기 위해 노력하나, 배포 전 최종 검수의 책임은 이용자에게 있습니다.</p>'
+      : '<h3 class="dot">수집 항목</h3><p>아이디, 비밀번호, 이메일, 전화번호</p>'
+        + '<h3 class="dot">수집 목적</h3><p>회원 식별, 서비스 제공 및 고객 응대</p>'
+        + '<h3 class="dot">보유 기간</h3><p>이 버전은 서버가 없어 입력한 정보가 이 브라우저에만 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>'
+        + '<h3 class="dot">제3자 제공</h3><p>회원 정보는 제3자에게 제공하지 않습니다. 다만 번역을 실행하면 입력한 대사·시나리오·인물 정보가 번역을 위해 AI 번역 엔진(Claude 또는 Google Gemini)으로 전송됩니다.</p>'
+        + '<h3 class="dot">자동 수집 항목</h3><p>이 버전은 서비스 이용 기록이나 접속 로그를 수집하지 않습니다.</p>'
+        + '<h3 class="dot">이용자 권리</h3><p>이용자는 언제든지 본인의 개인정보에 대한 열람·정정·삭제 및 처리정지를 요청할 수 있습니다.</p>';
+    return '<div class="auth"><div class="card auth-c doc" style="max-width:596px;padding:36px 34px"><div class="doc-h"><h2>'+(terms?"서비스 이용약관":"개인정보 처리방침")+'</h2><span class="auth-tag mono">INFO</span></div>'+body
+      + '<button type="button" class="btn-p auth-go" data-act="auth-tab" data-v="'+a.back+'">닫기</button></div></div>';
+  }
+  if(a.tab==="up"){
+    return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-top"><button type="button" class="auth-back" data-act="auth-tab" data-v="in">'+ic("arrow-left",18)+'이전 화면</button><span class="auth-tag mono">REGISTRATION</span></div>'
+      + '<div class="auth-ic">'+ic("user-plus",24)+'</div><h1 class="auth-t disp" style="font-size:22px">Platform Sign Up</h1><p class="auth-s g">신규 회원가입 정보 등록</p>'
+      + '<div class="auth-f"><label class="auth-l" for="u-id">아이디 (ID) *</label><input class="auth-i" id="u-id" data-af="uid" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.uid)+'" placeholder="사용할 ID"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-pw">비밀번호 (PASSWORD) *</label><input class="auth-i" id="u-pw" data-af="upw" type="password" autocomplete="new-password" value="'+esc(a.upw)+'" placeholder="비밀번호 설정"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-em">이메일 (EMAIL) *</label><input class="auth-i" id="u-em" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="example@mail.com"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-ph">전화번호 (PHONE) *</label><input class="auth-i" id="u-ph" data-af="phone" type="tel" autocomplete="tel" inputmode="numeric" value="'+esc(a.phone)+'" placeholder="예: 01012345678"></div>'
+      + '<div class="auth-ag"><div><label><input type="checkbox" data-ac="t1"'+(a.t1?" checked":"")+'><span>서비스 이용약관 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">자세히 보기</button></div>'
+      + '<div><label><input type="checkbox" data-ac="t2"'+(a.t2?" checked":"")+'><span>개인정보 처리방침 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">자세히 보기</button></div></div>'
+      + err + '<button type="submit" class="btn-p auth-go">회원가입 완료</button></form></div>';
+  }
+  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s">GLOBAL SUBTITLE AUTOMATION PLATFORM</p>'
+    + '<div class="auth-f"><label class="auth-l" for="a-id">'+ic("user",18)+'아이디 (ID)</label><input class="auth-i" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'"></div>'
+    + '<div class="auth-f"><label class="auth-l" for="a-pw">'+ic("lock",18)+'비밀번호 (PASSWORD)</label><input class="auth-i" id="a-pw" data-af="pw" type="password" autocomplete="current-password" value="'+esc(a.pw)+'"></div>'
+    + err + '<button type="submit" class="btn-p auth-go">로그인 (LOGIN)'+ic("arrow-right",18,"",2.5)+'</button>'
+    + '<hr class="auth-hr"><p class="auth-q">계정이 없으신가요? <button type="button" data-act="auth-tab" data-v="up">회원가입 바로가기</button></p><p class="auth-m mono">DEMO · 계정은 이 브라우저에만 저장됩니다</p></form></div>';
 }
 function cellOf(l, lang){ if(!l.T) l.T = {}; if(!l.T[lang]) l.T[lang] = {tr:"", bt:""}; return l.T[lang]; }
 function toast(msg){ $("toast").textContent = msg; clearTimeout(ui.toastT); ui.toastT = setTimeout(function(){ $("toast").textContent=""; }, 4200); }
@@ -875,7 +933,7 @@ function viewMy(){
     ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
     : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" data-gf="key" value="'+esc(gem.key)+'" placeholder="AIza..."></div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
   return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보 및 북마크</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--bl);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
-    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+(S.user===GUEST?"없음":"••••")+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--bl)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>가입일</span><b class="mono">'+(acct.created?new Date(acct.created).toLocaleDateString("ko-KR"):"-")+'</b></div></div></div>'
+    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--bl)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
     + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
     + '<div class="g2"><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("bookmark")+'</span>북마크 자료 리스트 (2)</h4><span class="ex">예시</span></div><div style="display:flex;flex-direction:column;gap:10px"><div class="item"><div><small>영화 · 스릴러</small><h5>기생충</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div><div class="item"><div><small>영화 · SF</small><h5>인터스텔라</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div></div></div>'
     + '<div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("video")+'</span>내 프로젝트 관리 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
@@ -967,8 +1025,8 @@ document.addEventListener("click", function(ev){
   const a = b.dataset.act, p = P();
   if(a==="nav") go(b.dataset.v);
   else if(a==="logout"){ if(ui.running){ toast("번역이 끝난 뒤 로그아웃해 주세요."); return; } S.user = null; save(); render(); $("app").scrollTo(0,0); }
-  else if(a==="auth-tab"){ ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); const x = $("a-id"); if(x) x.focus(); }
-  else if(a==="guest") enter(GUEST);
+  else if(a==="auth-tab"){ ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); window.scrollTo(0,0); $("app").scrollTop = 0; }
+  else if(a==="auth-doc"){ ui.auth.back = ui.auth.tab; ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); window.scrollTo(0,0); $("app").scrollTop = 0; }
   else if(a==="lang"){ const c = b.dataset.c, i = ui.form.langs.indexOf(c); if(i>=0) ui.form.langs.splice(i,1); else ui.form.langs.push(c); ui.form.langs.sort(function(x,y){ return LANG_ORDER.indexOf(x)-LANG_ORDER.indexOf(y); }); render(); }
   else if(a==="seg"){ if(b.dataset.v==="file"){ ui.textTarget = b.dataset.k==="scnTab" ? "scenario" : "chars"; $("f-text").value = ""; $("f-text").click(); } }
   else if(a==="pick-video"){ ui.videoFor = null; $("f-video").value = ""; $("f-video").click(); }
@@ -1013,6 +1071,7 @@ document.addEventListener("input", function(ev){
 });
 document.addEventListener("change", function(ev){
   const t = ev.target, p = P();
+  if(t.dataset.ac){ ui.auth[t.dataset.ac] = t.checked; return; }
   if(t.id==="f-video"){ setVideo(t.files[0]); return; }
   if(t.id==="f-poster"){ if(t.files[0]) readPoster(t.files[0]); return; }
   if(t.id==="f-text"){ const f = t.files[0]; if(f) readText(f, function(txt){ ui.form[ui.textTarget] = txt; render(); toast(f.name+" 내용을 불러왔습니다."); }); return; }
