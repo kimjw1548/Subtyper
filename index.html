@@ -196,7 +196,7 @@ table.subs td{padding:16px;vertical-align:top;font-size:12px;border-top:1px soli
 table.subs tbody tr{transition:background .15s}
 table.subs tbody tr:hover{background:rgba(45,127,249,.05)}
 table.subs tbody tr.now{background:rgba(45,127,249,.1)}
-.t-in{background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);padding:2px 8px;border-radius:4px;color:var(--bl);font-size:11px;font-weight:700;width:80px}
+.t-in{background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);padding:2px 8px;border-radius:4px;color:var(--bl);font-size:11px;font-weight:700;width:104px}
 .t-in:hover{border-color:rgba(45,127,249,.6)}
 .t-in:focus{border-color:var(--bl);outline:none}
 .sp-in{font-size:10px;background:var(--br);color:var(--fg);padding:2px 6px;border-radius:4px;font-weight:700;border:1px solid transparent;width:96px}
@@ -501,6 +501,7 @@ function ic(n, size, cls, sw, fill){ return '<svg class="ic '+(cls||"")+'" aria-
 function $(id){ return document.getElementById(id); }
 function uid(){ return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function hms(sec){ const t=Math.max(0,Math.floor(sec||0)); const p=function(n){return String(n).padStart(2,"0");}; return p(Math.floor(t/3600))+":"+p(Math.floor(t/60)%60)+":"+p(t%60); }
+function hmsc(sec){ const c=Math.max(0,Math.round((sec||0)*100)); const p=function(n){return String(n).padStart(2,"0");}; return p(Math.floor(c/360000))+":"+p(Math.floor(c/6000)%60)+":"+p(Math.floor(c/100)%60)+"."+p(c%100); }
 
 /* ── 상태 ── */
 let S = load();
@@ -868,7 +869,7 @@ function viewEditor(){
   if(!p) return '<div class="col"><div class="card box" style="align-items:center;text-align:center;padding:48px 24px"><p class="d" style="font-size:13px">아직 프로젝트가 없습니다. 새 프로젝트를 먼저 만들어 주세요.</p><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 생성으로 이동</button></div></div>';
   const lang = p.lang, m = media[p.id];
   const rows = p.lines.map(function(l){
-    return '<tr data-row="'+l.id+'"><td><input class="t-in mono" aria-label="'+l.id+'번 대사 시작 시간" data-lf="time" data-id="'+l.id+'" type="text" value="'+hms(l.tin)+'"></td>'
+    return '<tr data-row="'+l.id+'"><td><input class="t-in mono" aria-label="'+l.id+'번 대사 시작 시간" data-lf="time" data-id="'+l.id+'" type="text" value="'+hmsc(l.tin)+'"></td>'
       + '<td><input class="sp-in" aria-label="'+l.id+'번 대사 화자" data-lf="speaker" data-id="'+l.id+'" type="text" value="'+esc(l.speaker)+'" placeholder="화자"><button type="button" class="del" data-act="del-line" data-id="'+l.id+'" aria-label="'+l.id+'번 줄 삭제">삭제</button>'
       + '<textarea class="src" aria-label="'+l.id+'번 대사 원문" data-lf="src" data-id="'+l.id+'" rows="2" placeholder="한국어 대사">'+esc(l.src)+'</textarea></td>'
       + '<td id="tc-'+l.id+'">'+cellHTML(l,lang)+'</td></tr>';
@@ -890,7 +891,7 @@ function viewEditor(){
     + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
     + '<div class="btnote">'+ic("refresh",12)+'<span><strong>역번역은 뜻 확인용입니다.</strong> 번역문을 한국어로 그대로 되옮긴 것이라 말투가 딱딱할 수 있습니다. 원문과 뜻이 같은지만 비교해 주세요.</span></div>'
     + '<div id="err">'+errHTML()+'</div>'
-    + '<div class="tw"><table class="subs"><thead><tr><th style="width:96px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
     + '<div class="ed-f mono" id="edf">'+footHTML(p)+'</div></div></div>';
 }
@@ -965,16 +966,23 @@ function paint(){
 function bindVideo(){
   const v = $("vid"), p = P(); if(!v || !p) return;
   v.addEventListener("error", function(){ toast("이 영상 형식은 이 브라우저에서 재생되지 않습니다. MP4(H.264)로 바꿔서 다시 올려 주세요. 자막 작업은 영상 없이도 할 수 있습니다."); });
-  let last = null;
-  v.addEventListener("timeupdate", function(){
+  let last = null, raf = 0;
+  const tick = function(){
     const t = v.currentTime; let cur = null;
     for(let i=0;i<p.lines.length;i++){ const l = p.lines[i], end = p.lines[i+1] ? Math.min(p.lines[i+1].tin, (l.tout||l.tin+4)) : (l.tout||l.tin+4); if(t>=l.tin && t<end){ cur = l; break; } }
     const id = cur ? cur.id : null;
-    if(id===last) return; last = id;
-    $("vsub").textContent = cur ? (cellOf(cur,p.lang).tr || cur.src) : "";
-    document.querySelectorAll("tr.now").forEach(function(r){ r.classList.remove("now"); });
-    if(cur){ const r = document.querySelector('tr[data-row="'+cur.id+'"]'); if(r) r.classList.add("now"); }
-  });
+    if(id!==last){
+      last = id;
+      const sub = $("vsub"); if(!sub) return;
+      sub.textContent = cur ? (cellOf(cur,p.lang).tr || cur.src) : "";
+      document.querySelectorAll("tr.now").forEach(function(r){ r.classList.remove("now"); });
+      if(cur){ const r = document.querySelector('tr[data-row="'+cur.id+'"]'); if(r) r.classList.add("now"); }
+    }
+  };
+  /* 화면이 그려질 때마다(초당 약 60번) 현재 시간을 확인해 자막을 바꾼다. 기본 이벤트는 0.25초에 한 번이라 늦게 바뀐다. */
+  const loop = function(){ if(!document.body.contains(v)) return; tick(); if(!v.paused && !v.ended) raf = requestAnimationFrame(loop); };
+  v.addEventListener("play", function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
+  ["pause","seeked","seeking","timeupdate","loadeddata"].forEach(function(n){ v.addEventListener(n, tick); });
 }
 function go(view){ S.view = view; ui.err = null; ui.confirmDel = null; save(); render(); $("app").scrollTo(0,0); }
 
@@ -1088,8 +1096,13 @@ document.addEventListener("change", function(ev){
   if(t.id==="f-video"){ setVideo(t.files[0]); return; }
   if(t.id==="f-poster"){ if(t.files[0]) readPoster(t.files[0]); return; }
   if(t.id==="f-text"){ const f = t.files[0]; if(f) readText(f, function(txt){ ui.form[ui.textTarget] = txt; render(); toast(f.name+" 내용을 불러왔습니다."); }); return; }
-  if(t.dataset.lf==="time" && p){ const l = p.lines.find(function(x){ return x.id===Number(t.dataset.id); }); const v = parseTime(t.value); if(l && v!=null){ const d = (l.tout||l.tin+3)-l.tin; l.tin = v; l.tout = v+Math.max(0.8,d); save(); } if(l) t.value = hms(l.tin); return; }
+  if(t.dataset.lf==="time" && p){ const l = p.lines.find(function(x){ return x.id===Number(t.dataset.id); }); const v = parseTime(t.value); if(l && v!=null){ const d = (l.tout||l.tin+3)-l.tin; l.tin = v; l.tout = v+Math.max(0.8,d); save(); } if(l) t.value = hmsc(l.tin); return; }
   if(t.dataset.lf==="src" && p){ paint(); return; }
+  if(t.dataset.pf==="scenario" && p && t.value.indexOf("-->")>=0){
+    const cues = parseCues(t.value);
+    if(cues.length && cues.length===p.lines.length && p.lines.some(function(l,i){ return Math.abs(l.tin-cues[i].tin)>0.0005 || Math.abs((l.tout||0)-cues[i].tout)>0.0005; })){ p.lines.forEach(function(l,i){ l.tin = cues[i].tin; l.tout = cues[i].tout; }); save(); setTimeout(function(){ render(); toast("자막 "+cues.length+"칸의 시간을 시나리오의 시간 정보로 맞췄습니다."); }, 0); }
+    return;
+  }
   if(t.dataset.gf){ render(); return; }
   const c = t.dataset.actChange;
   if(c==="proj"){ S.cur = t.value; ui.err = null; save(); render(); }
