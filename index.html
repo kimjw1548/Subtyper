@@ -631,11 +631,16 @@ async function initEngine(){
   let s = null;
   try{ if(window.claude && window.claude.use) s = await window.claude.use("sample"); }catch(e){}
   sampleFn = s; ui.engine = s ? "claude" : "gemini";
+  if(!s && location.protocol.indexOf("http")===0){
+    /* 같은 주소에 번역 중계 서버(/api/translate)가 있으면 서버에 보관된 키로 번역한다(키가 브라우저에 오지 않음) */
+    try{ const r = await fetch("api/translate", {method:"GET", cache:"no-store"}); if(r.ok){ const j = await r.json(); if(j && j.ok){ ui.engine = "server"; ui.serverModel = j.model || GEM_DEFAULT; } } }catch(e){}
+  }
   try{ downloadsNs = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; }catch(e){ downloadsNs = null; }
   render();
 }
-function engineReady(){ return ui.engine==="claude" || (ui.engine==="gemini" && !!gem.key); }
-function engineName(){ return ui.engine==="claude" ? "Claude" : ui.engine==="gemini" ? gem.model.replace(/^gemini-/,"Gemini ").replace(/-/g," ").replace(/\b[a-z]/g,function(c){return c.toUpperCase();}) : "확인 중"; }
+function engineReady(){ return ui.engine==="claude" || ui.engine==="server" || (ui.engine==="gemini" && !!gem.key); }
+function prettyModel(m){ return String(m||"").replace(/^gemini-/,"Gemini ").replace(/-/g," ").replace(/\b[a-z]/g,function(c){return c.toUpperCase();}); }
+function engineName(){ return ui.engine==="claude" ? "Claude" : ui.engine==="server" ? prettyModel(ui.serverModel) : ui.engine==="gemini" ? prettyModel(gem.model) : "확인 중"; }
 function engineLabel(){ return ui.engine==null ? "엔진 확인 중…" : engineName()+(engineReady() ? " Active" : " · 키 필요"); }
 function salvage(text){
   try{ const v = JSON.parse(String(text)); if(Array.isArray(v)) return v; if(v && typeof v==="object"){ const k = Object.keys(v).find(function(x){return Array.isArray(v[x]);}); if(k) return v[k]; } }catch(e){}
@@ -663,6 +668,16 @@ async function ask(prompt){
       throw e;
     }
   }
+  if(ui.engine==="server"){
+    let r;
+    try{ r = await fetch("api/translate", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt:prompt})}); }
+    catch(e){ throw {code:"network", message:String(e && e.message || e)}; }
+    let j = null; try{ j = await r.json(); }catch(e){}
+    if(!r.ok) throw {code:(j && j.error) || ("server_"+r.status), message:(j && j.message) || ""};
+    const got = salvage(j && j.text);
+    if(got) return got;
+    throw {code:"invalid_json", text:(j && j.text) || ""};
+  }
   if(!gem.key) throw {code:"no_key"};
   let res;
   for(let attempt=0;;attempt++){
@@ -687,7 +702,9 @@ async function ask(prompt){
 function explain(e){
   const c = e && e.code;
   if(c==="no_key") return "Gemini API 키가 없습니다. 마이페이지의 ‘AI 번역 엔진 설정’에서 키를 넣어 주세요.";
-  if(c==="network") return "Gemini 서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
+  if(c==="network") return "번역 서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
+  if(c==="server_key_missing") return "번역 서버에 Gemini 키가 설정되어 있지 않습니다. Vercel 환경 변수 GEMINI_API_KEY를 확인해 주세요.";
+  if(c==="origin_not_allowed") return "허용되지 않은 주소에서 온 요청이라 번역 서버가 거절했습니다.";
   if(c==="gemini_400" || c==="gemini_404") return "Gemini 요청이 거절되었습니다. 마이페이지에서 모델 이름을 확인해 주세요.";
   if(c==="gemini_401" || c==="gemini_403") return "Gemini API 키가 올바르지 않거나 권한이 없습니다.";
   if(c==="gemini_429") return "Gemini 사용 한도에 도달했습니다. 잠시 뒤 다시 시도해 주세요.";
@@ -946,7 +963,9 @@ function viewMy(){
     const n = p.lines.length, d = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
     return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--bl)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'[편집]</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
   }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 프로젝트가 없습니다.</p>';
-  const engine = ui.engine==="claude"
+  const engine = ui.engine==="server"
+    ? '<p class="d">이 주소에서는 서버에 보관된 키로 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>가 번역합니다. 키가 브라우저로 전달되지 않으므로 따로 넣을 필요가 없습니다.</p>'
+    : ui.engine==="claude"
     ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
     : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다. 저장한 키는 화면에 다시 표시하지 않습니다. 다른 사람이 이 컴퓨터를 쓰기 전에는 키를 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
   return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보 및 북마크</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--bl);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'

@@ -20,20 +20,27 @@ AI 맥락 기반 자막 번역 웹앱. 러버블로 만든 MVP의 창작자 화�
 
 ## 구성
 - `index.html` : 화면, 스타일, 동작 코드가 모두 들어 있는 단일 파일 (빌드 과정 없음)
+- `api/translate.js` : 번역 중계 서버 (Vercel Serverless Function, Gemini 키 보관)
 - `fonts/` : Inter, Space Grotesk, JetBrains Mono (SIL Open Font License)
 
 ## 개발 도구와 환경
 - Claude(바이브코딩), HTML/CSS/JavaScript, 외부 라이브러리 없음
-- 서버 없음. 계정과 프로젝트는 브라우저 localStorage에만 저장됩니다.
+- 번역 중계용 서버리스 함수 1개(`api/translate.js`, Vercel) 외에는 서버가 없습니다. 계정과 프로젝트는 브라우저 localStorage에만 저장됩니다.
 
 ## 번역 엔진
-- 이 주소(GitHub Pages)에서는 Google Gemini로 번역합니다. 마이페이지의 ‘AI 번역 엔진 설정’에 Gemini API 키를 직접 넣어야 합니다. 키는 그 브라우저에만 저장되고 소스에는 들어 있지 않습니다.
-- Claude 아티팩트로 열면 보는 사람의 Claude 계정으로 번역합니다.
+- **Vercel 배포 주소(권장)**: `api/translate.js` 중계 서버가 Vercel 환경 변수 `GEMINI_API_KEY`에 보관된 키로 Google Gemini에 요청합니다. 키는 브라우저로 전달되지 않으며, 사용자는 키 없이 바로 번역할 수 있습니다. 중계 서버는 이 서비스 주소와 GitHub Pages에서 온 요청만 받습니다.
+- **GitHub Pages 주소**: 중계 서버가 없으므로 마이페이지에 Gemini API 키를 직접 넣어야 합니다. 키는 그 브라우저에만 저장되고 화면에 다시 표시되지 않습니다.
+- **Claude 아티팩트**: 보는 사람의 Claude 계정으로 번역하며 키가 필요 없습니다.
+
+## Vercel 배포 방법
+1. vercel.com에 GitHub 계정으로 로그인하고 이 저장소를 Import합니다.
+2. Environment Variables에 `GEMINI_API_KEY`(필수)와 `GEMINI_MODEL`(선택, 기본값 `gemini-3.6-flash`)을 넣고 Deploy합니다.
+3. Gemini 키에는 결제를 연결하지 않기를 권합니다. 무료 한도를 넘으면 요금 대신 요청이 멈춥니다.
 
 ## 설치 및 실행 방법
-1. 위 서비스 주소를 엽니다. 또는 이 폴더를 아무 정적 웹 서버에 올려 `index.html`을 엽니다.
+1. 서비스 주소를 엽니다. 또는 이 폴더를 Vercel에 배포합니다(위 방법 참고).
 2. 로그인 화면에서 미리 입력된 체험 계정으로 로그인합니다.
-3. 번역을 실행하려면 마이페이지에 Gemini API 키를 넣습니다. 미리 들어 있는 샘플 프로젝트의 예시 번역은 키 없이도 보입니다.
+3. Vercel 주소에서는 바로 번역할 수 있습니다. GitHub Pages 주소에서는 마이페이지에 Gemini API 키를 넣어야 합니다.
 
 ## 구현하지 않은 것과 예시로 표시한 것
 - 로그인은 브라우저 안에서만 동작합니다(서버 인증 아님). 비밀번호는 원문이 아닌 해시값으로 저장합니다.
