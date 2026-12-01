@@ -665,12 +665,17 @@ async function ask(prompt){
   }
   if(!gem.key) throw {code:"no_key"};
   let res;
+  for(let attempt=0;;attempt++){
   try{
     res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(gem.model)+":generateContent", {
       method:"POST", headers:{"Content-Type":"application/json","x-goog-api-key":gem.key},
       body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}], generationConfig:{responseMimeType:"application/json"}})
     });
   }catch(e){ throw {code:"network", message:String(e && e.message || e)}; }
+  /* 서버가 잠시 붐빌 때(429, 500, 503)는 조금 기다렸다 최대 3번 더 시도한다 */
+  if((res.status===503 || res.status===500 || res.status===429) && attempt<3){ await new Promise(function(r){ setTimeout(r, [3000,8000,15000][attempt]); }); continue; }
+  break;
+  }
   const body = await res.text();
   if(!res.ok) throw {code:"gemini_"+res.status, message:body.slice(0,600)};
   let text = "";
@@ -686,6 +691,7 @@ function explain(e){
   if(c==="gemini_400" || c==="gemini_404") return "Gemini 요청이 거절되었습니다. 마이페이지에서 모델 이름을 확인해 주세요.";
   if(c==="gemini_401" || c==="gemini_403") return "Gemini API 키가 올바르지 않거나 권한이 없습니다.";
   if(c==="gemini_429") return "Gemini 사용 한도에 도달했습니다. 잠시 뒤 다시 시도해 주세요.";
+  if(c==="gemini_503" || c==="gemini_500") return "Gemini 서버가 지금 붐빕니다. 몇 번 다시 시도했지만 응답이 없었습니다. 1~2분 뒤에 다시 눌러 주세요.";
   if(c==="rate_limited") return e.reason==="usage_limit" ? "Claude 사용 한도에 도달했습니다. 한도가 풀린 뒤 다시 시도해 주세요." : "요청이 잠시 몰렸습니다. 1분쯤 뒤에 다시 시도해 주세요.";
   if(c==="not_granted") return "Claude 사용을 허용해야 번역할 수 있습니다. 페이지를 새로 열고 허용을 눌러 주세요.";
   if(c==="session_expired") return "로그인이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.";
