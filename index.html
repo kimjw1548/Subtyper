@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtyper - AI 자막 번역</title>
+<style>
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#0A0A0B;--card:#1C1C1F;--br:#2A2A2E;--mu:#8A8A8E;--fg:#EDEDED;--bl:#2D7FF9;--d2:#141416;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.disp{font-family:"Space Grotesk","Inter",sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+svg.ic{flex-shrink:0;transition:transform .2s}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes ping{75%,100%{transform:scale(2);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}
+.spin{animation:spin 1s linear infinite}
+.flip{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.pulse,.ping,.spin{animation:none}*{transition:none!important}}
+
+/* shell */
+.app{display:flex;min-width:1440px;min-height:var(--ah,100vh)}
+#app{overflow:auto;overscroll-behavior:auto}
+.side{width:240px;height:var(--ah,100vh);background:var(--card);border-right:1px solid var(--br);display:flex;flex-direction:column;position:sticky;left:0;top:0;flex:0 0 240px;align-self:flex-start;z-index:20;user-select:none}
+.logo{padding:24px;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:12px}
+.logo-box{width:32px;height:32px;background:var(--bl);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg);font-size:20px;box-shadow:0 0 20px rgba(45,127,249,.25)}
+.logo h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.05em;text-transform:uppercase;line-height:28px}
+.logo span{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;font-weight:800;display:block;margin-top:-6px}
+.side-h{padding:24px 24px 8px;font-size:10px;color:var(--mu);font-weight:700;letter-spacing:.1em;margin:0}
+.nav{flex:1;padding:0 12px;display:flex;flex-direction:column;gap:4px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:500;color:var(--mu);background:transparent;border:0;text-align:left;transition:all .2s}
+.nav button:hover{background:var(--br);color:var(--fg)}
+.nav button:hover svg{transform:scale(1.1)}
+.nav button.on{background:var(--bl);color:var(--bg);font-weight:700;box-shadow:0 4px 12px rgba(45,127,249,.25)}
+.nav .dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--bg)}
+.sess{padding:10px 24px;background:rgba(0,0,0,.1);text-align:center;font-size:10px;color:var(--mu);letter-spacing:.05em;border-top:1px solid rgba(42,42,46,.4)}
+.sess strong{color:var(--bl)}
+.side-f{padding:12px;border-top:1px solid var(--br)}
+.logout{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--mu);background:transparent;border:0;text-align:left;transition:all .2s}
+.logout:hover{background:rgba(76,5,25,.2);color:#fb7185}
+.logout:hover svg{transform:translateX(2px)}
+.wrap{flex:1;min-width:0;min-height:var(--ah,100vh);display:flex;flex-direction:column}
+.top{height:64px;border-bottom:1px solid var(--br);background:rgba(28,28,31,.8);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:10;gap:12px}
+.top h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.05em}
+.top .sep{width:1px;height:16px;background:var(--br)}
+.top .lv{font-size:10px;color:var(--mu);letter-spacing:.1em}
+.ubadge{display:flex;align-items:center;gap:10px;background:var(--card);padding:6px 16px;border-radius:6px;border:1px solid var(--br)}
+.ubadge .r{font-size:9px;background:var(--bg);border:1px solid var(--br);color:var(--bl);font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:.1em}
+.ubadge .n{font-size:12px;font-weight:900;letter-spacing:-.025em}
+.ubadge .av{width:22px;height:22px;border-radius:50%;background:linear-gradient(to top right,var(--bl),#6366f1);box-shadow:0 0 10px rgba(45,127,249,.35)}
+main{flex:1;padding:32px;max-width:1280px;margin:0 auto;width:100%}
+.foot{border-top:1px solid var(--br);background:rgba(28,28,31,.4);padding:16px;font-size:12px;color:var(--mu);letter-spacing:-.025em}
+.foot>div{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-wrap:wrap;gap:8px}
+.col{max-width:896px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:6px}
+.row{display:flex;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.inp{width:100%;background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--fg);transition:border-color .15s}
+.inp:focus{border-color:var(--bl);outline:none}
+select.inp{appearance:none;cursor:pointer}
+.lab{font-size:12px;color:var(--mu);font-weight:700;display:block}
+.ex{font-size:9px;font-weight:900;letter-spacing:.08em;color:#fbbf24;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);padding:2px 7px;border-radius:4px;white-space:nowrap}
+.tag{font-size:9px;color:var(--bl);background:rgba(45,127,249,.1);padding:2px 8px;border-radius:4px;font-weight:700}
+.h3{margin:0;font-size:12px;font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.btn-p{background:var(--bl);color:var(--bg);font-weight:900;border:0;border-radius:6px;transition:all .2s}
+.btn-p:hover:not(:disabled){background:rgba(45,127,249,.9)}
+.toggle{width:44px;height:24px;border-radius:12px;padding:2px;border:0;background:#3f3f46;flex-shrink:0;display:flex;transition:background .2s}
+.toggle span{display:block;width:20px;height:20px;background:var(--bg);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .2s}
+.toggle.on{background:var(--bl)}
+.toggle.on span{transform:translateX(20px)}
+
+/* create */
+.intro{padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.intro h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.025em}
+.intro p{margin:0;font-size:12px;color:var(--mu);max-width:576px;line-height:1.625}
+.engine{background:var(--bg);padding:12px 20px;border-radius:6px;border:1px solid var(--br);text-align:center}
+.engine span:first-child{display:block;font-size:10px;color:var(--mu);letter-spacing:.1em;font-weight:900}
+.engine span:last-child{font-size:14px;font-weight:800;color:var(--bl);letter-spacing:-.025em}
+.sec{padding:24px;display:flex;flex-direction:column;gap:24px}
+.sec h4{margin:0;font-size:14px;font-weight:700;letter-spacing:.05em;border-bottom:1px solid var(--br);padding-bottom:12px;display:flex;align-items:center;gap:8px}
+.drop{background:var(--card);border:2px dashed var(--br);border-radius:6px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:190px;gap:8px;transition:all .2s;cursor:pointer;color:inherit;width:100%}
+.drop:hover,.drop.over{border-color:rgba(45,127,249,.6)}
+.drop.has{border-color:var(--bl);border-style:solid}
+.drop b{font-size:12px;display:block}
+.drop small{font-size:10px;color:var(--mu);display:block;margin-top:2px}
+.drop img{max-height:110px;max-width:100%;border-radius:4px}
+.tbox{padding:20px;display:flex;flex-direction:column;min-height:190px}
+.tbox-h{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);padding-bottom:8px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.tbox-h label{font-size:12px;font-weight:700}
+.seg{display:flex;background:var(--bg);padding:2px;border-radius:6px;border:1px solid var(--br)}
+.seg button{padding:2px 8px;font-size:10px;font-weight:900;border-radius:4px;border:0;background:transparent;color:var(--mu);transition:all .15s}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:var(--bl);color:var(--bg)}
+.tbox textarea{flex:1;min-height:100px;resize:none;padding:10px}
+.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lang{padding:12px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--br);background:var(--bg);color:var(--mu);min-height:42px;transition:all .15s}
+.lang:hover:not(:disabled){border-color:rgba(45,127,249,.4)}
+.lang.on{background:rgba(45,127,249,.15);border-color:var(--bl);color:var(--bl);box-shadow:0 0 12px rgba(45,127,249,.1)}
+.submit{width:100%;max-width:384px;padding:14px 0;letter-spacing:.05em;font-size:12px;box-shadow:0 4px 14px rgba(45,127,249,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.hint{margin:0;font-size:10px;color:var(--mu);text-align:center;line-height:1.625}
+
+/* editor */
+.diag{font-size:10px;color:var(--mu);margin-bottom:8px}
+.ed{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.ed-l{display:flex;flex-direction:column;gap:24px;min-width:0}
+.vid{overflow:hidden;box-shadow:0 10px 15px rgba(0,0,0,.3)}
+.vid-h{padding:16px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vid-h b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.stage{aspect-ratio:16/9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;gap:16px}
+.stage .glow{position:absolute;inset:0;background:rgba(45,127,249,.05)}
+.stage .playb{position:relative;width:64px;height:64px;background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fg);transition:all .2s}
+.stage .playb:hover{background:var(--bl);color:var(--bg);transform:scale(1.05)}
+.stage p{position:relative;margin:0;font-size:12px;color:var(--mu);font-weight:500}
+.stage .wm{position:absolute;top:12px;right:12px;font-size:9px;color:var(--br);letter-spacing:.05em}
+.stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.stage .sub{position:absolute;left:4%;right:4%;bottom:14%;text-align:center;color:#fff;font-size:clamp(13px,1.6vw,20px);font-weight:600;line-height:1.35;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 8px #000;white-space:pre-line;pointer-events:none}
+.vbar{padding:16px;background:var(--d2);display:flex;flex-direction:column;gap:12px}
+.vbar .t{display:flex;justify-content:space-between;font-size:10px;color:var(--mu)}
+.vbar .track{height:8px;background:var(--br);border-radius:4px;position:relative}
+.vbar .track i{display:block;height:100%;width:35%;background:var(--bl);border-radius:4px}
+.vbar .track u{width:14px;height:14px;background:#fff;border:2px solid var(--bl);border-radius:50%;position:absolute;top:-3px;left:35%}
+.ctx{padding:20px;display:flex;flex-direction:column;gap:16px}
+.ctx>span{font-size:12px;font-weight:900;letter-spacing:.1em;border-bottom:1px solid var(--br);padding-bottom:8px}
+.ctx h5{margin:0 0 4px;color:var(--bl);font-weight:700;font-size:12px}
+.ctx p{margin:0;line-height:1.625;font-size:11px;color:var(--mu);white-space:pre-wrap;max-height:160px;overflow:auto}
+.ctx p.box{color:var(--fg);background:var(--bg);padding:10px;border-radius:4px;border:1px solid rgba(42,42,46,.6)}
+.ed-r{min-width:0;box-shadow:0 10px 15px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.con{padding:18px;background:var(--d2);border-bottom:1px solid var(--br);display:flex;flex-direction:column;gap:16px}
+.con-a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.con h3{margin:0;font-size:14px;font-weight:900;letter-spacing:.025em}
+.con h3+p{margin:2px 0 0;font-size:10px;color:var(--mu);letter-spacing:.05em;font-weight:800}
+.ssel{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--fg);cursor:pointer;max-width:170px}
+.ssel:focus{border-color:var(--bl);outline:none}
+.slab{font-size:9px;color:var(--mu);font-weight:900;margin-bottom:2px;display:block}
+.con-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(42,42,46,.6)}
+.tb{font-size:11px;font-weight:900;padding:6px 16px;border-radius:6px;border:0;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
+.tb:hover:not(:disabled){transform:scale(1.02)}
+.tb.amber{background:#f59e0b;color:var(--bg);box-shadow:0 2px 8px rgba(245,158,11,.25)}
+.tb.amber:hover:not(:disabled){background:#fbbf24}
+.tb.ghost{background:rgba(45,127,249,.1);border:1px solid rgba(45,127,249,.3);color:var(--bl);padding:5px 14px}
+.tb.ghost:hover:not(:disabled){background:var(--bl);color:var(--bg)}
+.tb.blue{background:var(--bl);color:var(--bg);box-shadow:0 2px 8px rgba(45,127,249,.25)}
+.fold{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(20,20,22,.4);border:0;border-bottom:1px solid var(--br);font-weight:700;font-size:12px;color:var(--fg);transition:background .2s}
+.fold:hover{background:rgba(42,42,46,.2)}
+.fold-b{padding:16px;background:rgba(10,10,11,.6);border-bottom:1px solid var(--br);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fold-b span{color:var(--bl);font-weight:800;font-size:10px;letter-spacing:.05em;display:block;margin-bottom:6px}
+.fold-b textarea{height:128px;resize:vertical;padding:10px;font-size:11px;line-height:1.625}
+.err{margin:0;padding:10px 16px;background:rgba(127,29,29,.25);border-bottom:1px solid rgba(248,113,113,.3);color:#fca5a5;font-size:12px;line-height:1.5}
+.err details{margin-top:4px;color:var(--mu);font-size:11px;white-space:pre-wrap}
+.seed{padding:10px 16px;background:rgba(245,158,11,.06);border-bottom:1px solid rgba(245,158,11,.25);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tw{overflow-x:auto}
+table.subs{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
+table.subs th{padding:12px 16px;font-weight:900;font-size:10px;color:var(--mu);letter-spacing:.05em;background:rgba(20,20,22,.5);border-bottom:1px solid var(--br)}
+table.subs td{padding:16px;vertical-align:top;font-size:12px;border-top:1px solid rgba(42,42,46,.4)}
+table.subs tbody tr{transition:background .15s}
+table.subs tbody tr:hover{background:rgba(45,127,249,.05)}
+table.subs tbody tr.now{background:rgba(45,127,249,.1)}
+.t-in{background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);padding:2px 8px;border-radius:4px;color:var(--bl);font-size:11px;font-weight:700;width:80px}
+.t-in:hover{border-color:rgba(45,127,249,.6)}
+.t-in:focus{border-color:var(--bl);outline:none}
+.sp-in{font-size:10px;background:var(--br);color:var(--fg);padding:2px 6px;border-radius:4px;font-weight:700;border:1px solid transparent;width:96px}
+.sp-in:focus{border-color:var(--bl);outline:none}
+.del{margin-left:6px;background:transparent;border:0;color:var(--mu);font-size:10px;opacity:0;transition:opacity .15s}
+tr:hover .del,.del:focus-visible{opacity:1}
+.del:hover{color:#fb7185}
+.src{margin-top:6px;color:var(--fg);font-weight:500;line-height:1.625;background:transparent;border:1px solid transparent;border-radius:4px;width:100%;padding:4px;font-size:12px;resize:none;transition:border-color .15s}
+.src:hover{border-color:var(--br)}
+.src:focus{border-color:var(--bl);outline:none}
+.cell{width:100%;min-height:50px;padding:10px;border-radius:4px;border:1px solid rgba(42,42,46,.7);background:rgba(10,10,11,.6);text-align:left;font-size:12px;color:var(--fg);transition:all .2s;display:block}
+.cell:hover:not(:disabled){border-color:var(--bl);background:var(--bg)}
+.cell:disabled{opacity:1}
+.cell p{margin:0;font-weight:500;line-height:1.625;white-space:pre-line}
+.cell .bt{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(42,42,46,.9);color:var(--mu);font-size:11px;font-weight:400}
+.cell .bt b{color:var(--bl);font-weight:700;font-size:9px;letter-spacing:.05em;margin-right:6px}
+.cell .hv{font-size:9px;color:var(--mu);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px;margin-top:6px;font-weight:700}
+.cell:hover .hv{opacity:1}
+.cell.busy{background:rgba(10,10,11,.3);border-color:var(--br);cursor:not-allowed}
+.cell .ld{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--bl);font-weight:700}
+.cell .ld i{width:6px;height:6px;border-radius:50%;background:var(--bl);display:block}
+.cell .sk{height:12px;background:var(--br);border-radius:4px;width:92%;margin-top:8px}
+.cell.empty{border-style:dashed;color:var(--mu);font-size:11px}
+.cell.bad{border-color:rgba(248,113,113,.5);color:#fca5a5;font-size:11px}
+.addrow{width:100%;padding:12px;background:transparent;border:0;border-top:1px solid rgba(42,42,46,.4);color:var(--mu);font-size:11px;font-weight:700;transition:all .15s}
+.addrow:hover{color:var(--bl);background:rgba(45,127,249,.05)}
+.ed-f{padding:12px;background:rgba(20,20,22,.9);border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--mu)}
+.live{color:#34d399;display:flex;align-items:center;gap:4px}
+.live i{width:6px;height:6px;border-radius:50%;background:#34d399;display:block}
+.live.off{color:#fbbf24}.live.off i{background:#fbbf24}
+
+/* share / my */
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--br);padding-bottom:20px}
+.ph h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.025em}
+.ph p{margin:2px 0 0;font-size:12px;color:var(--mu)}
+.psel{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.psel label{font-size:12px;color:var(--mu);font-weight:700}
+.psel select{background:transparent;border:0;font-size:12px;font-weight:900;color:var(--bl);cursor:pointer;max-width:200px}
+.psel option{background:var(--card);color:var(--fg)}
+.sum{background:rgba(28,28,31,.4);border:1px solid var(--br);padding:12px 18px;border-radius:6px;font-size:12px;color:var(--mu);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sum i{width:8px;height:8px;border-radius:50%;background:var(--bl);display:block}
+.box{padding:20px;display:flex;flex-direction:column;gap:16px}
+.box-h{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);padding-bottom:8px;gap:8px}
+.box p.d{margin:0;font-size:11px;color:var(--mu);line-height:1.625}
+.plat{background:var(--bg);border:1px solid var(--br);padding:14px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;transition:border-color .2s}
+.plat:hover{border-color:rgba(45,127,249,.4)}
+.plat i{width:8px;height:8px;border-radius:50%;display:block}
+.plat b{font-size:12px;font-weight:800;display:block}
+.plat small{font-size:10px;color:var(--mu)}
+.dlab{font-size:10px;color:var(--mu);font-weight:900;letter-spacing:.05em;display:block;margin-bottom:6px}
+.stat{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;right:0;width:96px;height:96px;background:rgba(45,127,249,.05);border-bottom-left-radius:96px}
+.stat .n{font-size:30px;font-weight:700;color:var(--bl);letter-spacing:-.025em}
+.up{display:inline-flex;font-size:12px;color:#34d399;font-weight:700;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.15);padding:6px 12px;border-radius:6px;width:fit-content}
+table.ct{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+table.ct th{padding-bottom:8px;font-weight:900;font-size:10px;color:var(--mu);border-bottom:1px solid var(--br)}
+table.ct td{padding:10px 0;border-top:1px solid rgba(42,42,46,.3)}
+table.ct tr:hover td{background:rgba(45,127,249,.05)}
+.info{background:var(--bg);border:1px solid var(--br);padding:16px;border-radius:6px;min-width:0}
+.info span{font-size:9px;color:var(--mu);letter-spacing:.1em;font-weight:900;display:block;margin-bottom:4px}
+.info b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item{background:var(--bg);border:1px solid var(--br);padding:12px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all .2s}
+.item:hover{border-color:rgba(45,127,249,.6)}
+.item small{font-size:10px;color:var(--mu);font-weight:700;display:block}
+.item h5{margin:2px 0 0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
+.item:hover h5{color:var(--bl)}
+.item:hover svg.arr{transform:translateX(2px)}
+.mini{padding:6px 12px;background:rgba(45,127,249,.15);color:var(--bl);font-size:10px;font-weight:900;border-radius:4px;border:1px solid rgba(45,127,249,.3);display:flex;align-items:center;gap:4px;transition:all .2s;white-space:nowrap}
+.mini:hover{background:var(--bl);color:var(--bg)}
+.mini.red{background:transparent;border-color:var(--br);color:var(--mu)}
+.mini.red:hover{background:rgba(127,29,29,.4);color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.back{padding:8px 16px;background:var(--card);font-size:12px;font-weight:900;color:var(--fg);border:1px solid var(--br);border-radius:6px;display:flex;align-items:center;gap:6px;transition:all .2s}
+.back:hover{background:var(--br)}
+.exp{width:100%;min-height:120px;max-height:220px;resize:vertical;padding:10px;font-size:11px;line-height:1.5}
+.auth{min-height:var(--ah,100vh);display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-c{width:100%;max-width:400px;padding:32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.auth-c .logo{padding:0;border:0;justify-content:center}
+.auth-c .seg{width:100%}.auth-c .seg button{flex:1;padding:8px;font-size:12px}
+.auth-c label{font-size:12px;color:var(--mu);font-weight:700;display:block;margin-bottom:6px}
+.auth-c .go{width:100%;padding:13px;font-size:12px;letter-spacing:.05em;box-shadow:0 4px 14px rgba(45,127,249,.3)}
+.auth-c .guest{width:100%;padding:11px;font-size:12px;font-weight:700;background:transparent;border:1px solid var(--br);border-radius:6px;color:var(--fg);transition:all .2s}
+.auth-c .guest:hover{border-color:var(--bl);color:var(--bl)}
+.auth-e{margin:0;font-size:12px;color:#fca5a5;line-height:1.5}
+.auth-n{margin:0;font-size:10px;color:var(--mu);line-height:1.6;text-align:center}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--card);border:1px solid var(--bl);color:var(--fg);font-size:12px;font-weight:600;padding:10px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:50;max-width:min(90vw,560px);text-align:center}
+#toast:empty{display:none}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="f-video" accept="video/*" hidden>
+<input type="file" id="f-poster" accept="image/*" hidden>
+<input type="file" id="f-text" accept=".txt,.srt,.vtt,.md,text/plain" hidden>
+
+<script id="logic">
+
+/* ───── 순수 로직 (화면과 무관) ───── */
+const LANGS = {
+  "en":   {name:"영어",          en:"English",             limit:42, cps:17, kind:"space"},
+  "ja":   {name:"일본어",        en:"Japanese",            limit:13, cps:4,  kind:"cjk"},
+  "zh-CN":{name:"중국어(간체)",  en:"Simplified Chinese",  limit:16, cps:9,  kind:"cjk"},
+  "zh-TW":{name:"중국어(번체)",  en:"Traditional Chinese", limit:16, cps:9,  kind:"cjk"},
+  "es":   {name:"스페인어",      en:"Spanish",             limit:42, cps:17, kind:"space"},
+  "fr":   {name:"프랑스어",      en:"French",              limit:42, cps:17, kind:"space"},
+  "de":   {name:"독일어",        en:"German",              limit:42, cps:17, kind:"space"},
+  "th":   {name:"태국어",        en:"Thai",                limit:35, cps:17, kind:"spaceonly"},
+  "sv":   {name:"스웨덴어",      en:"Swedish",             limit:42, cps:17, kind:"space"}
+};
+const NO_BREAK_AFTER = new Set(["a","an","the","to","of","in","on","at","for","with","from","by","and","but","or","my","your","his","her","our","their","its","mr.","mrs.","ms.","dr.","de","la","le","el","un","une","der","die","das","en","ett"]);
+const GOOD_BREAK_BEFORE = new Set(["and","but","or","so","because","that","which","who","when","if","while","before","after","to","for","with","in","on","at","from","than","y","pero","que","et","mais","und","aber","och","men"]);
+
+function parseTime(s){
+  const m = String(s).trim().match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?$/);
+  if(!m) return null;
+  const ms = m[4] ? Number((m[4]+"00").slice(0,3))/1000 : 0;
+  return Number(m[1]||0)*3600 + Number(m[2])*60 + Number(m[3]) + ms;
+}
+function fmtTime(sec, sep){
+  const t = Math.max(0, Math.round(sec*1000));
+  const p = (n,w)=>String(n).padStart(w,"0");
+  return p(Math.floor(t/3600000),2)+":"+p(Math.floor(t/60000)%60,2)+":"+p(Math.floor(t/1000)%60,2)+(sep||",")+p(t%1000,3);
+}
+function parseCues(raw){
+  const out = [];
+  String(raw).replace(/\r/g,"").split(/\n[ \t]*\n/).forEach(function(block){
+    const rows = block.split("\n").map(function(r){return r.trim();}).filter(Boolean);
+    const i = rows.findIndex(function(r){ return r.indexOf("-->")>=0; });
+    if(i<0) return;
+    const m = rows[i].match(/([\d:.,]+)\s*-->\s*([\d:.,]+)/);
+    if(!m) return;
+    const tin = parseTime(m[1]), tout = parseTime(m[2]);
+    let text = rows.slice(i+1).join(" ").replace(/<[^>]+>/g,"").replace(/\{\\[^}]*\}/g,"").replace(/\s+/g," ").trim();
+    if(tin==null || tout==null || !text) return;
+    let speaker = "";
+    const sm = text.match(/^([^:：\d.,!?]{1,12})[:：]\s*(.+)$/);
+    if(sm){ speaker = sm[1].trim(); text = sm[2].trim(); }
+    out.push({speaker:speaker, src:text, tin:tin, tout:Math.max(tout, tin+0.2)});
+  });
+  return out;
+}
+function parseDialogue(raw){
+  if(String(raw).indexOf("-->")>=0){ const cues = parseCues(raw); if(cues.length) return cues; }
+  const out = [];
+  String(raw).split(/\r?\n/).forEach(function(row){
+    let s = row.trim();
+    if(!s) return;
+    let tin = null;
+    const tm = s.match(/^\[?(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\]?\s+/);
+    if(tm){ tin = parseTime(tm[1]); s = s.slice(tm[0].length); }
+    let speaker = "";
+    const sm = s.match(/^([^:：\d.,!?]{1,12})[:：]\s*(.+)$/);
+    if(sm){ speaker = sm[1].trim(); s = sm[2].trim(); }
+    out.push({speaker:speaker, src:s, tin:tin});
+  });
+  return out;
+}
+function autoTimes(items){
+  let t = 1;
+  return items.map(function(it){
+    const start = it.tin != null ? it.tin : t;
+    const dur = Math.min(6, Math.max(1.2, it.src.length/5));
+    t = start + dur + 0.4;
+    if(it.tout != null && it.tin != null){ t = it.tout + 0.1; return Object.assign({}, it); }
+    return Object.assign({}, it, {tin:start, tout:start+dur});
+  });
+}
+function autoBreak(text, limit, kind){
+  const flat = String(text).replace(/\s*\n\s*/g, kind==="cjk" ? "" : " ").replace(/[ \t]+/g," ").trim();
+  if(flat.length <= limit) return flat;
+  let best = null;
+  function consider(left, right, bonus){
+    if(!left || !right) return;
+    let p = Math.abs(left.length-right.length) + (left.length>right.length ? 2 : 0) + bonus;
+    if(left.length>limit) p += 1000 + (left.length-limit);
+    if(right.length>limit) p += 1000 + (right.length-limit);
+    if(best===null || p<best.p) best = {p:p, left:left, right:right};
+  }
+  if(kind==="cjk"){
+    for(let i=1;i<flat.length;i++){
+      let b = 0;
+      if(/[、。，！？,.!?…]/.test(flat[i-1])) b -= 12;
+      if(/[、。，！？,.!?…」』）)]/.test(flat[i])) b += 50;
+      if(flat[i-1]===" ") continue;
+      consider(flat.slice(0,i).trim(), flat.slice(i).trim(), b);
+    }
+  } else {
+    for(let i=0;i<flat.length;i++){
+      if(flat[i]!==" ") continue;
+      const left = flat.slice(0,i), right = flat.slice(i+1);
+      const prev = left.split(" ").pop(), next = right.split(" ")[0];
+      let b = 0;
+      if(/[,.;:!?…—]["')]?$/.test(prev)) b -= 12;
+      else if(NO_BREAK_AFTER.has(prev.toLowerCase())) b += 15;
+      if(GOOD_BREAK_BEFORE.has(next.toLowerCase().replace(/[^a-zà-ÿ]/g,""))) b -= 8;
+      if(/^[A-Z][a-z]+$/.test(prev) && /^[A-Z][a-z-]+/.test(next) && i>prev.length) b += 10;
+      consider(left, right, b);
+    }
+  }
+  return best ? best.left+"\n"+best.right : flat;
+}
+function measure(text, limit){
+  const rows = String(text||"").split("\n");
+  const lens = rows.map(function(r){return r.length;});
+  return {lens:lens, over:lens.some(function(n){return n>limit;}), tooMany:rows.length>2, total:lens.reduce(function(a,b){return a+b;},0)};
+}
+function buildSubs(lines, fmt, bilingual){
+  const sep = fmt==="vtt" ? "." : ",";
+  const body = lines.filter(function(l){return (l.tr||"").trim();}).map(function(l,i){
+    const text = bilingual ? l.tr.trim()+"\n"+l.src : l.tr.trim();
+    return (fmt==="vtt" ? "" : (i+1)+"\n") + fmtTime(l.tin,sep)+" --> "+fmtTime(l.tout,sep)+"\n"+text;
+  }).join("\n\n");
+  return (fmt==="vtt" ? "WEBVTT\n\n" : "") + body + "\n";
+}
+function extractJSON(text){
+  const a = text.indexOf("["), b = text.lastIndexOf("]");
+  if(a<0 || b<=a) throw new Error("응답 형식이 올바르지 않습니다.");
+  return JSON.parse(text.slice(a,b+1));
+}
+function glossaryText(g){
+  return g.filter(function(x){return x.src.trim() && x.dst.trim();}).map(function(x){return "- "+x.src.trim()+" => "+x.dst.trim();}).join("\n");
+}
+function promptTranslate(p, lines, limit, useContext, only){
+  const L = LANGS[p.lang];
+  let s = "You are a professional film subtitle translator. Translate the Korean dialogue below into "+L.en+" subtitles.\n\nRules:\n"
+    + "- Write natural spoken "+L.en+" the way an experienced human subtitler would. Subtitles are read, not heard: condense where needed, but never change who does what to whom.\n"
+    + "- Each subtitle has at most 2 lines and at most "+limit+" characters per line. Use a line break (\\n) only when the text does not fit on one line, and break at a sense unit: after punctuation or before a conjunction or preposition, never between an article and its noun or inside a name.\n"
+    + "- Do not prefix speaker names. Do not add notes, brackets or explanations.\n"
+    + "- Keep names, forms of address and register consistent across all lines.\n";
+  if(useContext){
+    const g = glossaryText(p.glossary);
+    s += "- Korean kinship words (할아버지, 할머니, 오빠, 누나, 언니, 형, 이모, 삼촌 …) are often used for people who are not relatives. Follow the character notes; do not imply a blood relation that the notes deny.\n"
+      + "- Resolve gender, pronouns, honorific level and tone from the character notes.\n";
+    if(g) s += "\nGlossary (mandatory). Renderings are written in English/Latin script. If the target language uses another script, convert each rendering into its natural "+L.en+" form (transliterate names, translate common nouns), then use that same form every time:\n"+g+"\n";
+    if(p.synopsis.trim()) s += "\nStory:\n"+p.synopsis.trim()+"\n";
+    if(p.relations.trim()) s += "\nCharacters, relationships and speech levels:\n"+p.relations.trim()+"\n";
+  }
+  s += "\nDialogue (JSON, in scene order):\n" + JSON.stringify(lines.map(function(l){
+    const o = {id:l.id, speaker:l.speaker, ko:l.src};
+    if(only && l.tr) o.current = l.tr;
+    return o;
+  })) + "\n";
+  if(only){
+    s += "\nTranslate ONLY the line with id "+only.id+". The other lines are context; \"current\" is their existing subtitle.\n";
+    if(only.note) s += "A reviewer compared the current subtitle with the Korean original and flagged this problem (in Korean): \""+only.note+"\". Fix exactly that problem first; the meaning of the Korean line must come through correctly.\n";
+    if(only.mode==="shorter") s += "Make it clearly shorter than its current subtitle: aim for one line of at most "+limit+" characters, keeping who does what to whom and dropping only what the viewer can do without.\n";
+    else if(!only.note) s += "Give a different rendering from its current subtitle.\n";
+  }
+  s += "\nReply with exactly one JSON array and nothing else: no explanation, no notes, no code fence. One object per requested line: [{\"id\":1,\"t\":\"subtitle text\"}]";
+  return s;
+}
+function promptBack(lang, lines){
+  return "Below are "+LANGS[lang].en+" film subtitles. Translate each one back into Korean as literally as you can.\n"
+    + "- Do not improve, smooth or guess the original. Translate exactly what the subtitle says.\n"
+    + "- Make pronoun gender explicit (he/him → 그(남자), she/her → 그녀(여자)).\n"
+    + "- Keep forms of address and kinship words as the subtitle has them.\n"
+    + "- Ignore line breaks.\n\nSubtitles (JSON):\n"
+    + JSON.stringify(lines.map(function(l){return {id:l.id, t:l.tr};}))
+    + "\n\nReturn ONLY a JSON array, no prose: [{\"id\":1,\"k\":\"한국어 역번역\"}]";
+}
+
+</script>
+<script>
+"use strict";
+const ICON = {"sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 3v4M17 5h4M5 17v4M3 19h4\"/>", "file-pen": "<path d=\"M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3\"/><path d=\"M14 3v5h5\"/><path d=\"M13.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 21a7 7 0 0 1 14 0\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"M16 17l5-5-5-5M21 12H9\"/>", "film": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M17 8l-5-5-5 5M12 3v12\"/>", "file-text": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h8M8 9h2\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-4-4L6 21\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0\"/><path d=\"M16 4.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3\"/>", "check": "<path d=\"M20 6L9 17l-5-5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "play": "<path d=\"M6 4l14 8-14 8z\"/>", "volume": "<path d=\"M11 5L6 9H3v6h3l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18V5h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "chevron-down": "<path d=\"M6 9l6 6 6-6\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trending": "<path d=\"M22 7l-8.5 8.5-5-5L2 17\"/><path d=\"M16 7h6v6\"/>", "arrow-left": "<path d=\"M19 12H5M12 19l-7-7 7-7\"/>", "arrow-right": "<path d=\"M5 12h14M12 5l7 7-7 7\"/>", "bookmark": "<path d=\"M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/>", "video": "<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M16 10l6-3v10l-6-3z\"/>", "folder-pen": "<path d=\"M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v2\"/><path d=\"M12.5 20.5l.7-2.8 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z\"/>"};
+const KEY = "subtyper.creator.v1", GKEY = "subtyper.gemini", AKEY = "subtyper.accounts";
+const GUEST = "typer";
+const GEM_DEFAULT = "gemini-3.6-flash";
+const LANG_ORDER = ["en","ko","ja","zh-CN","zh-TW","es","fr","de","th","sv"];
+const TYPES = ["영화","드라마","애니메이션"], GENRES = ["액션","로맨스","SF","스릴러","판타지","코미디"];
+const PLATS = [["yt","YouTube","rgb(255,0,0)"],["nf","Netflix","rgb(229,9,20)"],["wa","Watcha","rgb(255,0,90)"],["cp","Coupang Play","rgb(0,160,233)"]];
+const TITLES = {create:"새 프로젝트 생성", editor:"자막 에디터", share:"플랫폼 공유", my:"마이페이지"};
+const CHUNK = 40;
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function ic(n, size, cls, sw, fill){ return '<svg class="ic '+(cls||"")+'" aria-hidden="true" viewBox="0 0 24 24" width="'+(size||16)+'" height="'+(size||16)+'" fill="'+(fill||"none")+'" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'; }
+function $(id){ return document.getElementById(id); }
+function uid(){ return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function hms(sec){ const t=Math.max(0,Math.floor(sec||0)); const p=function(n){return String(n).padStart(2,"0");}; return p(Math.floor(t/3600))+":"+p(Math.floor(t/60)%60)+":"+p(t%60); }
+
+/* ── 상태 ── */
+let S = load();
+const ui = {auth:{tab:"in", id:"", pw:"", pw2:"", email:"", err:"", busy:false}, form:newForm(), ctxOpen:false, running:false, err:null, engine:null, toastT:0, exportLang:null, confirmDel:null, scnTab:"type", chrTab:"type", textTarget:null, videoFor:null};
+const media = {};
+let sampleFn, downloadsNs;
+let gem = loadGem();
+
+function newForm(){ return {title:"", type:"영화", genre:"액션", scenario:"", chars:"", langs:["en"], video:null, poster:""}; }
+function load(){
+  try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && v.v===1 && Array.isArray(v.projects)) return v; }catch(e){}
+  return {v:1, view:"create", cur:null, projects:[]};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function loadGem(){ try{ const v = JSON.parse(localStorage.getItem(GKEY)); if(v && typeof v==="object") return {key:v.key||"", model:v.model||GEM_DEFAULT}; }catch(e){} return {key:"", model:GEM_DEFAULT}; }
+function saveGem(){ try{ localStorage.setItem(GKEY, JSON.stringify(gem)); }catch(e){} }
+function mine(){ return S.projects.filter(function(p){ return p.owner===S.user; }); }
+function P(){ const m = mine(); return m.find(function(p){ return p.id===S.cur; }) || m[0] || null; }
+function accounts(){ try{ const v = JSON.parse(localStorage.getItem(AKEY)); if(v && typeof v==="object") return v; }catch(e){} return {}; }
+function saveAccounts(a){ try{ localStorage.setItem(AKEY, JSON.stringify(a)); }catch(e){} }
+async function digest(salt, pw){
+  const text = salt+"|"+pw;
+  try{ const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
+  catch(e){ let h = 5381; for(let i=0;i<text.length;i++) h = ((h<<5)+h+text.charCodeAt(i))>>>0; return "x"+h.toString(16); }
+}
+function enter(id){
+  S.user = id;
+  S.projects.forEach(function(p){ if(!p.owner) p.owner = id; });
+  if(!mine().length){ const sp = seedProject(); sp.owner = id; S.projects.push(sp); }
+  S.cur = (P()||{}).id || null; S.view = "create";
+  ui.auth = {tab:"in", id:"", pw:"", pw2:"", email:"", err:"", busy:false}; ui.form = newForm(); ui.err = null;
+  save(); render(); $("app").scrollTo(0,0);
+}
+async function submitAuth(){
+  const a = ui.auth; if(a.busy) return;
+  const id = a.id.trim().toLowerCase(), acc = accounts();
+  const fail = function(m){ a.err = m; a.busy = false; render(); };
+  if(!/^[a-z0-9_]{3,20}$/.test(id)) return fail("아이디는 영문 소문자, 숫자, 밑줄(_)로 3~20자여야 합니다.");
+  if(a.pw.length<4) return fail("비밀번호는 4자 이상이어야 합니다.");
+  a.busy = true;
+  if(a.tab==="up"){
+    if(id===GUEST || acc[id]) return fail("이미 있는 아이디입니다. 다른 아이디를 써 주세요.");
+    if(a.pw!==a.pw2) return fail("비밀번호 확인이 일치하지 않습니다.");
+    const salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
+    acc[id] = {salt:salt, hash:await digest(salt,a.pw), email:a.email.trim(), created:Date.now()};
+    saveAccounts(acc); enter(id); toast("가입했습니다. "+id+" 님, 환영합니다.");
+  }else{
+    const u = acc[id];
+    if(!u || (await digest(u.salt,a.pw))!==u.hash) return fail("아이디 또는 비밀번호가 맞지 않습니다.");
+    enter(id);
+  }
+}
+function viewLogin(){
+  const a = ui.auth, up = a.tab==="up";
+  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>Automation Platform</span></div></div>'
+    + '<div class="seg"><button type="button" class="'+(up?"":"on")+'" data-act="auth-tab" data-v="in">로그인</button><button type="button" class="'+(up?"on":"")+'" data-act="auth-tab" data-v="up">회원가입</button></div>'
+    + '<div><label for="a-id">아이디</label><input class="inp" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'" placeholder="영문 소문자, 숫자 3~20자"></div>'
+    + '<div><label for="a-pw">비밀번호</label><input class="inp" id="a-pw" data-af="pw" type="password" autocomplete="'+(up?"new-password":"current-password")+'" value="'+esc(a.pw)+'" placeholder="4자 이상"></div>'
+    + (up ? '<div><label for="a-pw2">비밀번호 확인</label><input class="inp" id="a-pw2" data-af="pw2" type="password" autocomplete="new-password" value="'+esc(a.pw2)+'"></div><div><label for="a-email">이메일 (선택)</label><input class="inp" id="a-email" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="name@example.com"></div>' : "")
+    + (a.err ? '<p class="auth-e" role="alert">'+esc(a.err)+'</p>' : "")
+    + '<button type="submit" class="btn-p go">'+(up?"가입하고 시작하기":"로그인")+'</button>'
+    + '<button type="button" class="guest" data-act="guest">체험 계정(typer)으로 둘러보기</button>'
+    + '<p class="auth-n">계정은 서버가 아니라 이 브라우저에만 저장됩니다. 다른 기기에서는 로그인되지 않으며, 다른 서비스에서 쓰는 비밀번호는 넣지 마세요.</p></form></div>';
+}
+function cellOf(l, lang){ if(!l.T) l.T = {}; if(!l.T[lang]) l.T[lang] = {tr:"", bt:""}; return l.T[lang]; }
+function toast(msg){ $("toast").textContent = msg; clearTimeout(ui.toastT); ui.toastT = setTimeout(function(){ $("toast").textContent=""; }, 4200); }
+
+function sampleProject(){
+  const rows = [[2,"무진","뭐야, 너 무슨 꿍꿍이야?"],[7,"강현","호랑이도 제 말하면 온다더니. 무슨 일로 온 거지?"],[13,"무진","그냥 지나가던 길이었는데, 네 칼 빼는 소리가 들리길래."],[19,"강현","허, 그깟 결투가 뭐 별거라고. 이 한 자루면 충분하지."],[25,"강현","하하하! 내가 말했지? 넌 날 못 이긴다고."],[31,"무진","봤나, 내 검을? 흥, 지금부터가 진짜다."],[37,"무진","자네, 너무 방심한 것 같은데? 동맹군, 지금이다!"],[43,"노장","만세! 무진 님께서 오셨다!"],[48,"강현","저런, 저런… 이게 누구신가. 뭐? 내가 졌다고?"],[54,"노장","오셨습니까, 장군님. 오래 기다렸습니다."]];
+  return {id:uid(), title:"캐리비안의 산적들", type:"영화", genre:"액션", isSample:true, videoName:"", poster:"", langs:["en","ja"], lang:"en", ctx:true,
+    scenario:"떠돌이 검객 무진은 폭정을 일삼는 군벌 장군 강현과 오랜 숙적 관계다. 무진은 강현의 진영에 홀로 나타나 도발하고, 강현은 그를 얕보며 결투를 받아들인다. 그러나 이는 함정이었고, 무진의 신호에 노장군이 이끄는 동맹군이 매복에서 들이닥치며 전세가 뒤집힌다.",
+    chars:"무진: 주인공, 떠돌이 검객. 적에게 반말과 도발조. 여유로움. / 강현: 적대자 군벌 장군. 오만하며 상대를 하대함. / 노장: 동맹군 노장군. 무진을 '무진 님','장군님'으로 극존칭하며 모시는 충직한 조력자.",
+    lines: rows.map(function(r,i){ return {id:i+1, tin:r[0], tout:(rows[i+1]?rows[i+1][0]:r[0]+5)-0.5, speaker:r[1], src:r[2], T:{}}; }),
+    share:{yt:true,nf:false,wa:true,cp:false,date:"",time:"21:00"}, updated:Date.now()};
+}
+const SEED_EN = [["What's this? What's your game now?","이게 뭐야? 이번엔 무슨 속셈이야?"],["Speak of the devil. What brings you here?","악마도 제 말 하면 온다더니. 여긴 무슨 일로 왔지?"],["Just passing by, when I heard you draw your blade.","그냥 지나가던 중에 네가 칼을 뽑는 소리를 들었다."],["Hah, a mere duel. This one sword is all I need.","하, 고작 결투 따위. 이 칼 한 자루면 충분하다."],["Hahaha! Didn't I tell you? You can't beat me.","하하하! 내가 말하지 않았나? 너는 나를 이길 수 없다."],["Seen my blade, have you? Hmph. Now it truly begins.","내 칼을 봤나? 흥. 이제 진짜 시작이다."],["Getting careless, aren't you? Allies, now!","방심하고 있군, 안 그런가? 동맹군, 지금이다!"],["Huzzah! Lord Moo-jin has arrived!","만세! 무진 님께서 도착하셨다!"],["Well, well… look who it is. What? I lost?","이런, 이런… 이게 누구인가. 뭐? 내가 졌다고?"],["You have come, General. We have waited long.","오셨군요, 장군님. 저희는 오래 기다렸습니다."]];
+function seedProject(){ const p = sampleProject(); p.seeded = true; p.lines.forEach(function(l,i){ l.T.en = {tr:SEED_EN[i][0], bt:SEED_EN[i][1]}; }); return p; }
+function looksLikeDialogue(raw){
+  if(String(raw).indexOf("-->")>=0) return true;
+  const rows = String(raw).split(/\r?\n/).map(function(r){return r.trim();}).filter(Boolean);
+  if(rows.length<2) return false;
+  const hit = rows.filter(function(r){ return /^(\[?\d{1,2}:\d{2}[^\s]*\]?\s+)?[^:：\d.,!?]{1,12}[:：]\s*\S/.test(r); }).length;
+  return hit/rows.length >= 0.6;
+}
+function toLines(items){
+  return autoTimes(items).map(function(it,i){ return {id:i+1, tin:it.tin, tout:it.tout, speaker:it.speaker||"", src:it.src, T:{}}; });
+}
+
+/* ── AI 엔진 ── */
+async function initEngine(){
+  let s = null;
+  try{ if(window.claude && window.claude.use) s = await window.claude.use("sample"); }catch(e){}
+  sampleFn = s; ui.engine = s ? "claude" : "gemini";
+  try{ downloadsNs = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; }catch(e){ downloadsNs = null; }
+  render();
+}
+function engineReady(){ return ui.engine==="claude" || (ui.engine==="gemini" && !!gem.key); }
+function engineName(){ return ui.engine==="claude" ? "Claude" : ui.engine==="gemini" ? gem.model.replace(/^gemini-/,"Gemini ").replace(/-/g," ").replace(/\b[a-z]/g,function(c){return c.toUpperCase();}) : "확인 중"; }
+function engineLabel(){ return ui.engine==null ? "엔진 확인 중…" : engineName()+(engineReady() ? " Active" : " · 키 필요"); }
+function salvage(text){
+  try{ const v = JSON.parse(String(text)); if(Array.isArray(v)) return v; if(v && typeof v==="object"){ const k = Object.keys(v).find(function(x){return Array.isArray(v[x]);}); if(k) return v[k]; } }catch(e){}
+  try{ const v = extractJSON(String(text)); if(Array.isArray(v)) return v; }catch(e){}
+  const out = [];
+  (String(text).match(/\{[^{}]*\}/g) || []).forEach(function(m){ try{ const o = JSON.parse(m); if(o && o.id!=null) out.push(o); }catch(e){} });
+  return out.length ? out : null;
+}
+function normalize(v){
+  if(Array.isArray(v)) return v;
+  if(v && typeof v==="object"){ const k = Object.keys(v).find(function(x){ return Array.isArray(v[x]); }); if(k) return v[k]; if(v.id!=null) return [v]; }
+  throw {code:"invalid_json", message:"not an array", text:JSON.stringify(v)};
+}
+async function ask(prompt){
+  if(ui.engine==="claude"){
+    const opts = {modelTier:"default", cache:false};
+    try{
+      if(typeof sampleFn.json==="function") return normalize(await sampleFn.json(prompt, opts));
+      const r = await sampleFn(prompt, opts);
+      const got = salvage(r.text);
+      if(got) return got;
+      throw {code:"invalid_json", message:"no json", text:r.text};
+    }catch(e){
+      if(e && e.code==="invalid_json" && e.text){ const got = salvage(e.text); if(got) return got; }
+      throw e;
+    }
+  }
+  if(!gem.key) throw {code:"no_key"};
+  let res;
+  try{
+    res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(gem.model)+":generateContent", {
+      method:"POST", headers:{"Content-Type":"application/json","x-goog-api-key":gem.key},
+      body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}], generationConfig:{responseMimeType:"application/json"}})
+    });
+  }catch(e){ throw {code:"network", message:String(e && e.message || e)}; }
+  const body = await res.text();
+  if(!res.ok) throw {code:"gemini_"+res.status, message:body.slice(0,600)};
+  let text = "";
+  try{ const j = JSON.parse(body); text = (((j.candidates||[])[0]||{}).content||{}).parts.map(function(p){return p.text||"";}).join(""); }catch(e){ throw {code:"invalid_json", text:body.slice(0,600)}; }
+  const got = salvage(text);
+  if(got) return got;
+  throw {code:"invalid_json", text:text};
+}
+function explain(e){
+  const c = e && e.code;
+  if(c==="no_key") return "Gemini API 키가 없습니다. 마이페이지의 ‘AI 번역 엔진 설정’에서 키를 넣어 주세요.";
+  if(c==="network") return "Gemini 서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
+  if(c==="gemini_400" || c==="gemini_404") return "Gemini 요청이 거절되었습니다. 마이페이지에서 모델 이름을 확인해 주세요.";
+  if(c==="gemini_401" || c==="gemini_403") return "Gemini API 키가 올바르지 않거나 권한이 없습니다.";
+  if(c==="gemini_429") return "Gemini 사용 한도에 도달했습니다. 잠시 뒤 다시 시도해 주세요.";
+  if(c==="rate_limited") return e.reason==="usage_limit" ? "Claude 사용 한도에 도달했습니다. 한도가 풀린 뒤 다시 시도해 주세요." : "요청이 잠시 몰렸습니다. 1분쯤 뒤에 다시 시도해 주세요.";
+  if(c==="not_granted") return "Claude 사용을 허용해야 번역할 수 있습니다. 페이지를 새로 열고 허용을 눌러 주세요.";
+  if(c==="session_expired") return "로그인이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.";
+  if(c==="sampling_disabled" || c==="not_declared" || c==="capability_disabled" || c==="capability_removed") return "이 계정이나 화면에서는 Claude 번역을 쓸 수 없습니다.";
+  if(c==="refused") return "AI가 이 내용의 번역을 거절했습니다. 대사나 맥락 설명을 바꿔서 다시 시도해 주세요.";
+  if(c==="prompt_too_large") return "한 번에 보내기에 내용이 너무 깁니다. 시나리오나 인물 설명을 줄여 주세요.";
+  if(c==="invalid_json" || c==="empty_completion" || e instanceof SyntaxError) return "번역 결과를 읽지 못했습니다. 다시 시도해 주세요.";
+  return "번역 중 문제가 생겼습니다. 지금까지 한 작업은 그대로 있습니다. 다시 시도해 주세요.";
+}
+function detail(e){ const c = (e && e.code) || (e && e.name) || "unknown"; const t = e && (e.text || e.message) ? String(e.text || e.message).slice(0,500) : ""; return "오류 종류: "+c+(t ? "\n"+t : ""); }
+function chunks(a){ const o=[]; for(let i=0;i<a.length;i+=CHUNK) o.push(a.slice(i,i+CHUNK)); return o; }
+function ctxOf(p, lang){ return {lang:lang, glossary:[], synopsis:String(p.scenario||"").slice(0,6000), relations:String(p.chars||"")}; }
+
+async function translate(p, lang, ids){
+  if(ui.running) return;
+  if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
+  const L = LANGS[lang];
+  const all = p.lines.filter(function(l){ return l.src.trim(); });
+  const targets = ids ? all.filter(function(l){ return ids.indexOf(l.id)>=0; }) : all;
+  if(!targets.length){ toast("번역할 대사가 없습니다. 대사를 먼저 넣어 주세요."); return; }
+  ui.running = true; ui.err = null; if(p.seeded){ p.seeded = false; const sn = $("seednote"); if(sn) sn.remove(); }
+  targets.forEach(function(l){ const c = cellOf(l,lang); c.busy = true; c.err = ""; });
+  paint();
+  const apply = function(out){ (out||[]).forEach(function(o){ const l = p.lines.find(function(x){ return String(x.id)===String(o.id); }); const t = o.t!=null ? o.t : o.tr; if(l && t!=null && targets.indexOf(l)>=0){ const c = cellOf(l,lang); c.tr = String(t).trim(); c.bt = ""; c.busy = false; c.pendingBack = true; } }); };
+  try{
+    if(ids && ids.length===1){
+      const view = all.map(function(l){ return {id:l.id, speaker:l.speaker, src:l.src, tr:cellOf(l,lang).tr}; });
+      apply(await ask(promptTranslate(ctxOf(p,lang), view, L.limit, p.ctx, {id:ids[0], mode:"again"})));
+      paint();
+    }else{
+      for(const part of chunks(targets)){
+        apply(await ask(promptTranslate(ctxOf(p,lang), part.map(function(l){ return {id:l.id, speaker:l.speaker, src:l.src}; }), L.limit, p.ctx)));
+        save(); paint();
+      }
+    }
+    const done = targets.filter(function(l){ return cellOf(l,lang).pendingBack; });
+    for(const part of chunks(done)){
+      const out = await ask(promptBack(lang, part.map(function(l){ return {id:l.id, tr:cellOf(l,lang).tr}; })));
+      (out||[]).forEach(function(o){ const l = p.lines.find(function(x){ return String(x.id)===String(o.id); }); if(l && o.k!=null) cellOf(l,lang).bt = String(o.k).trim(); });
+      paint();
+    }
+  }catch(e){
+    ui.err = {msg:explain(e), more:detail(e)};
+    targets.forEach(function(l){ const c = cellOf(l,lang); if(c.busy && !c.tr) c.err = "번역하지 못했습니다. 눌러서 다시 시도"; });
+  }finally{
+    targets.forEach(function(l){ const c = cellOf(l,lang); delete c.busy; delete c.pendingBack; });
+    ui.running = false; p.updated = Date.now(); save(); paint();
+  }
+}
+async function extractLines(p){
+  if(ui.running) return;
+  if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
+  if(!String(p.scenario||"").trim()){ toast("시나리오 극본이 비어 있습니다."); return; }
+  ui.running = "extract"; ui.err = null; paint();
+  try{
+    const prompt = "아래는 한국어 영상 작품의 시나리오(또는 극본) 텍스트다. 등장인물이 실제로 입으로 말하는 대사만 장면 순서대로 뽑아라.\n- 지문, 해설, 장면 설명, 줄거리 요약은 대사가 아니다. 제외한다.\n- 텍스트에 없는 대사를 지어내지 마라. 대사가 하나도 없으면 빈 배열 []을 돌려준다.\n- 화자를 알 수 없으면 speaker는 빈 문자열로 둔다.\n\n시나리오:\n"+String(p.scenario).slice(0,12000)+"\n\nJSON 배열 하나만 답한다. 설명 금지: [{\"id\":1,\"speaker\":\"화자\",\"ko\":\"대사\"}]";
+    let out;
+    try{ out = await ask(prompt); }catch(e){ if(e && e.code==="invalid_json" && /\[\s*\]/.test(String(e.text||""))) out = []; else throw e; }
+    const items = (out||[]).filter(function(o){ return o && String(o.ko||"").trim(); }).map(function(o){ return {speaker:String(o.speaker||"").trim(), src:String(o.ko).trim(), tin:null}; });
+    if(!items.length){ toast("시나리오에서 대사를 찾지 못했습니다. 아래 ‘대사 줄 추가’로 직접 넣어 주세요."); }
+    else{ p.lines = toLines(items); toast("대사 "+items.length+"줄을 추출했습니다. 시간은 임시값이니 확인해 주세요."); }
+  }catch(e){ ui.err = {msg:explain(e).replace("번역","추출"), more:detail(e)}; }
+  finally{ ui.running = false; p.updated = Date.now(); save(); render(); }
+}
+
+/* ── 화면 ── */
+function shell(body){
+  const nav = [["create","sparkles"],["editor","file-pen"],["share","globe"],["my","user"]].map(function(n){
+    const on = S.view===n[0];
+    return '<button type="button" data-act="nav" data-v="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':'')+'>'+ic(n[1],16,"",on?2.5:2)+'<span>'+TITLES[n[0]]+'</span>'+(on?'<span class="dot"></span>':'')+'</button>';
+  }).join("");
+  return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>Automation Platform</span></div></div>'
+    + '<p class="side-h">WORKSPACE MENU</p><nav class="nav" aria-label="작업 메뉴">'+nav+'</nav>'
+    + '<div class="sess mono">SESSION ID: <strong>'+esc(S.user)+'</strong></div><div class="side-f"><button type="button" class="logout" data-act="logout">'+ic("log-out")+'<span>로그아웃</span></button></div></aside>'
+    + '<div class="wrap"><header class="top"><div class="row" style="gap:12px"><h2 class="disp">'+TITLES[S.view]+'</h2><div class="sep"></div><span class="lv mono">SECURITY LEVEL v1</span></div>'
+    + '<div class="ubadge"><span class="r">창작자</span><span class="n">'+esc(S.user)+'</span><div class="av"></div></div></header>'
+    + '<main>'+body+'</main>'
+    + '<footer class="foot"><div><span>© 2026 Subtyper Inc. All rights reserved.</span></div></footer></div></div>';
+}
+function opts(list, cur){ return list.map(function(o){ const v = Array.isArray(o)?o[0]:o, t = Array.isArray(o)?o[1]:o; return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+'>'+esc(t)+'</option>'; }).join(""); }
+function projOpts(){ const cur = (P()||{}).id; return mine().map(function(p){ return '<option value="'+p.id+'"'+(p.id===cur?" selected":"")+'>'+esc(p.title)+'</option>'; }).join(""); }
+
+function viewCreate(){
+  const f = ui.form;
+  const seg = function(k){ return '<div class="seg"><button type="button" class="'+(ui[k]==="type"?"on":"")+'" data-act="seg" data-k="'+k+'" data-v="type">직접 입력</button><button type="button" class="'+(ui[k]==="file"?"on":"")+'" data-act="seg" data-k="'+k+'" data-v="file">파일 업로드</button></div>'; };
+  const langs = LANG_ORDER.map(function(c){
+    if(c==="ko") return '<button type="button" class="lang" disabled title="원본 언어입니다"><span>한국어 (원본)</span></button>';
+    const on = f.langs.indexOf(c)>=0;
+    return '<button type="button" class="lang'+(on?" on":"")+'" aria-pressed="'+on+'" data-act="lang" data-c="'+c+'"><span>'+LANGS[c].name+'</span>'+(on?ic("check",16,"",3):"")+'</button>';
+  }).join("");
+  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--bl)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>작품 정보와 대본을 등록하면 자막이 자동 생성됩니다. 전체 대본과 인물구도를 등록 시 극중 정서와 맥락이 동기화됩니다.</p></div>'
+    + '<div class="engine"><span>AI 번역 엔진</span><span id="engine-label">'+esc(engineLabel())+'</span></div></div>'
+    + '<form id="create-form" class="col" style="max-width:none;width:100%" novalidate>'
+    + '<div class="card sec"><h4 class="disp"><span style="color:var(--bl);display:flex">'+ic("film")+'</span>작품 기본 메타데이터 정보</h4><div class="g3">'
+    + '<div><label class="lab" for="c-title">작품 제목 *</label><input class="inp" style="margin-top:8px" id="c-title" data-f="title" type="text" placeholder="예: 캐리비안의 산적들" value="'+esc(f.title)+'"></div>'
+    + '<div><label class="lab" for="c-type">작품 유형 *</label><select class="inp" style="margin-top:8px" id="c-type" data-f="type">'+opts(TYPES,f.type)+'</select></div>'
+    + '<div><label class="lab" for="c-genre">작품 장르 *</label><select class="inp" style="margin-top:8px" id="c-genre" data-f="genre">'+opts(GENRES,f.genre)+'</select></div></div></div>'
+    + '<div class="g2">'
+    + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV 등 (Drag &amp; Drop 가능) · 미리보기 전용")+'</small></div></button>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--bl)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">전체 시나리오 극본*</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="작품의 스토리 요약 또는 전체 극본 시나리오 텍스트를 기입해주십시오. ‘화자: 대사’ 형식이나 SRT 자막을 붙여 넣으면 대사 줄로 바로 들어갑니다.">'+esc(f.scenario)+'</textarea></div>'
+    + '<button type="button" class="drop'+(f.poster?" has":"")+'" data-act="pick-poster" data-drop="poster">'+(f.poster?'<img alt="등록한 포스터" src="'+f.poster+'">':ic("image",32,"",2))+'<div><b>썸네일 포스터 이미지 (선택)</b><small>'+(f.poster?"눌러서 다른 이미지로 바꾸기":"JPG, PNG 파일 등록")+'</small></div></button>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--bl)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물관계도 / 말투 세부 요약</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="각 인물의 나이, 신분, 관계 구조, 전용 화법 및 번역 시 준수 사항들을 지정하십시오. (예: 무진은 강현에게 칼칼한 반말 투, 강현은 격노한 말투)">'+esc(f.chars)+'</textarea></div>'
+    + '</div>'
+    + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--bl)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">자막 생성 언어 (다중 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
+    + '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button type="submit" class="btn-p submit">'+ic("plus",16,"",3)+'영상 자막 생성 가동</button>'
+    + '<p class="hint">* 빈 내용으로 생성 버튼을 누르면 "캐리비안의 산적들" 샘플 프로젝트가 만들어져 바로 번역을 시험해 볼 수 있습니다.</p></div>'
+    + '</form></div>';
+}
+
+function cellHTML(l, lang){
+  const c = cellOf(l, lang);
+  if(c.busy) return '<button type="button" class="cell busy" disabled><span class="pulse" style="display:block"><span class="ld"><i class="ping"></i>AI 번역 중...</span><span class="sk" style="display:block"></span></span></button>';
+  if(c.err && !c.tr) return '<button type="button" class="cell bad" data-act="re" data-id="'+l.id+'">'+esc(c.err)+'</button>';
+  if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(c.bt?'<p class="bt"><b>역번역</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
+}
+function barHTML(p){
+  const run = !!ui.running, lang = p.lang;
+  const pending = p.lines.some(function(l){ return l.src.trim() && !cellOf(l,lang).tr; });
+  return '<button type="button" class="tb amber" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'시나리오에서 대사 추출</button>'
+    + '<button type="button" class="tb ghost" data-act="all"'+(run?" disabled":"")+'>'+ic("refresh",12,run&&ui.running!=="extract"?"spin":"")+'전체 재번역 가동</button>'
+    + '<button type="button" class="tb blue" data-act="go"'+(run?" disabled":"")+'>'+ic("sparkles",14,run&&ui.running!=="extract"?"spin":"")+(pending?"번역 실행":"번역 실행 / 다시 번역")+'</button>';
+}
+function errHTML(){ return ui.err ? '<div class="err" role="alert">'+esc(ui.err.msg)+(ui.err.more?'<details><summary>자세히 보기</summary>'+esc(ui.err.more)+'</details>':"")+'</div>' : ""; }
+function viewEditor(){
+  const p = P();
+  if(!p) return '<div class="col"><div class="card box" style="align-items:center;text-align:center;padding:48px 24px"><p class="d" style="font-size:13px">아직 프로젝트가 없습니다. 새 프로젝트를 먼저 만들어 주세요.</p><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 생성으로 이동</button></div></div>';
+  const lang = p.lang, m = media[p.id];
+  const rows = p.lines.map(function(l){
+    return '<tr data-row="'+l.id+'"><td><input class="t-in mono" aria-label="'+l.id+'번 대사 시작 시간" data-lf="time" data-id="'+l.id+'" type="text" value="'+hms(l.tin)+'"></td>'
+      + '<td><input class="sp-in" aria-label="'+l.id+'번 대사 화자" data-lf="speaker" data-id="'+l.id+'" type="text" value="'+esc(l.speaker)+'" placeholder="화자"><button type="button" class="del" data-act="del-line" data-id="'+l.id+'" aria-label="'+l.id+'번 줄 삭제">삭제</button>'
+      + '<textarea class="src" aria-label="'+l.id+'번 대사 원문" data-lf="src" data-id="'+l.id+'" rows="2" placeholder="한국어 대사">'+esc(l.src)+'</textarea></td>'
+      + '<td id="tc-'+l.id+'">'+cellHTML(l,lang)+'</td></tr>';
+  }).join("");
+  const stage = m
+    ? '<div class="stage"><video id="vid" src="'+m.url+'" controls playsinline preload="metadata"></video><div class="sub" id="vsub"></div></div>'
+    : '<div class="stage"><div class="glow pulse"></div><button type="button" class="playb" data-act="attach-video" aria-label="영상 파일 선택">'+ic("play",32,"",2)+'</button><p>영상을 올리면 자막과 함께 미리 볼 수 있습니다</p><span class="wm mono" aria-hidden="true">SUBTYPER RENDER ENGINE</span></div>'
+      + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span class="mono" style="font-size:10px;color:var(--mu)">영상 없음 · 자막만 작업 가능</span></div></div>';
+  return '<div class="diag mono" id="diag">AI 엔진: '+esc(engineLabel())+'</div><div class="ed">'
+    + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--bl);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"영상 미등록"))+'</b></div><span class="tag mono" style="font-size:10px">'+(m?"PREVIEW":"NO VIDEO")+'</span></div>'+stage+'</div>'
+    + '<div class="card ctx"><span>시네마틱 번역 문맥 정보</span><div><h5>스토리 시나리오 요약</h5><p>'+(esc(String(p.scenario||"").slice(0,900))||"등록된 시나리오가 없습니다.")+'</p></div><div><h5>등장 인물 관계 매트릭스</h5><p class="box">'+(esc(p.chars)||"등록된 인물 정보가 없습니다.")+'</p></div></div></div>'
+    + '<div class="card ed-r"><div class="con"><div class="con-a"><div><h3>자막 에디터 콘솔</h3><p>CONTEXTUAL TRANSLATION WORKSPACE</p></div>'
+    + '<div class="row" style="gap:8px;align-items:flex-end"><div><label class="slab" for="e-proj">PROJECT</label><select class="ssel" id="e-proj" data-act-change="proj">'+projOpts()+'</select></div><div><label class="slab" for="e-lang">TARGET LANG</label><select class="ssel" id="e-lang" data-act-change="tlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),lang)+'</select></div></div></div>'
+    + '<div class="con-b"><div class="row" style="gap:10px"><span style="font-size:12px;font-weight:700;color:var(--mu)">인물관계도 맥락 ON/OFF</span><button type="button" class="toggle'+(p.ctx?" on":"")+'" data-act="ctx" aria-pressed="'+!!p.ctx+'" aria-label="인물관계도 맥락 사용"><span></span></button><span style="font-size:10px;font-weight:700;color:'+(p.ctx?"var(--bl)":"var(--mu)")+'">'+(p.ctx?"맥락 엔진 활성":"맥락 없이 번역")+'</span></div><div class="row" id="bar" style="gap:8px;flex-wrap:wrap">'+barHTML(p)+'</div></div></div>'
+    + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--bl);display:flex">'+ic("book-open")+'</span>맥락 정보 (전체 시나리오 및 인물정보)</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
+    + (ui.ctxOpen ? '<div class="fold-b"><div><span>시나리오 극본 텍스트</span><textarea class="inp mono" aria-label="시나리오 극본 텍스트" data-pf="scenario">'+esc(p.scenario)+'</textarea></div><div><span>인물정보 및 말투 요약</span><textarea class="inp mono" aria-label="인물정보 및 말투 요약" data-pf="chars">'+esc(p.chars)+'</textarea></div></div>' : "")
+    + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
+    + '<div id="err">'+errHTML()+'</div>'
+    + '<div class="tw"><table class="subs"><thead><tr><th style="width:96px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
+    + '<div class="ed-f mono" id="edf">'+footHTML(p)+'</div></div></div>';
+}
+function footHTML(p){
+  const done = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
+  return '<span>LINES COUNT: '+p.lines.length+' · 번역 '+done+'</span><span class="live'+(engineReady()?"":" off")+'"><i></i>'+(engineReady()?"LIVE LINKED TO "+esc(engineName().toUpperCase())+" AUTO CONTEXT":"AI 엔진 연결 필요")+'</span><span>CURRENT: '+LANGS[p.lang].name+'</span>';
+}
+function exportText(p, lang){
+  const view = p.lines.filter(function(l){ return cellOf(l,lang).tr; }).map(function(l){ return {tin:l.tin, tout:Math.max(l.tout||0, l.tin+0.8), src:l.src, tr:cellOf(l,lang).tr}; });
+  return view.length ? buildSubs(view, "srt", false) : "";
+}
+function viewShare(){
+  const p = P();
+  if(!p) return viewEditor();
+  const sh = p.share || (p.share = {yt:true,nf:false,wa:true,cp:false,date:"",time:"21:00"});
+  const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang;
+  const text = exportText(p, xl);
+  const plats = PLATS.map(function(x){ return '<div class="plat"><div class="row" style="gap:12px"><i style="background:'+x[2]+'"></i><div><b>'+x[1]+'</b><small>이 플랫폼에 영상 공유</small></div></div><button type="button" class="toggle'+(sh[x[0]]?" on":"")+'" data-act="plat" data-k="'+x[0]+'" aria-pressed="'+!!sh[x[0]]+'" aria-label="'+x[1]+' 공유"><span></span></button></div>'; }).join("");
+  const ct = [["독일","58,980","25%"],["미국","57,072","24%"],["태국","52,895","22%"],["인도","42,242","18%"],["프랑스","18,211","8%"],["브라질","9,368","4%"]].map(function(r){ return '<tr><td style="font-weight:500">'+r[0]+'</td><td class="mono" style="text-align:right;color:var(--mu)">'+r[1]+'</td><td class="mono" style="text-align:right;color:var(--bl);font-weight:700">'+r[2]+'</td></tr>'; }).join("");
+  return '<div class="col"><div class="ph"><div><h2 class="disp">플랫폼 공유</h2><p>완성된 자막 파일을 내려받고, 공유할 플랫폼과 일정을 정리합니다.</p></div><div class="card psel"><label for="s-proj">대상 프로젝트:</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
+    + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span>선택된 프로젝트: <strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--bl)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--bl)">'+(text?"SUBTITLE READY":"NOT TRANSLATED")+'</span></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("file-text",14)+'</span>자막 파일 내보내기 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
+    + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button><button type="button" class="mini" style="padding:10px 16px;font-size:11px" data-act="dl">'+ic("upload",12)+'SRT 파일로 저장</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
+    + '</div>'
+    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 실제 전송하지 않습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
+    + '<div class="card box" style="justify-content:space-between"><div style="display:flex;flex-direction:column;gap:16px"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("calendar",14)+'</span>스마트 배포 예약 일정 수립</h3><span class="ex">예시 기능</span></div><p class="d">배포 예정 날짜와 시간을 기록해 둡니다. 예약 시간에 자동으로 전송되지는 않습니다.</p>'
+    + '<div class="g2" style="gap:16px"><div><label class="dlab" for="s-date">배포 시작 날짜</label><input class="inp" id="s-date" type="date" data-sf="date" value="'+esc(sh.date)+'"></div><div><label class="dlab" for="s-time">배포 시작 시간</label><input class="inp" id="s-time" type="time" data-sf="time" value="'+esc(sh.time)+'"></div></div></div>'
+    + '<div><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px;min-height:40px;box-shadow:0 4px 14px rgba(45,127,249,.3)" data-act="save-share">저장</button></div></div></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("trending",14)+'</span>배포 성과 리포트</h3><span class="ex">예시 데이터 · 실제 측정값 아님</span></div><p class="d">아래 숫자는 화면 구성을 보여 주기 위한 예시입니다. 실제 조회수나 성과가 아닙니다.</p>'
+    + '<div class="g2"><div class="stat"><span style="font-size:10px;color:var(--mu);letter-spacing:.1em;font-weight:900">누적 조회수 (예시)</span><div class="row" style="align-items:baseline;gap:8px"><span class="n mono">238,770</span><span style="font-size:10px;color:var(--mu);font-weight:700">글로벌 스트리밍 합산</span></div><div class="up">▲ 7.8%&nbsp;<span style="font-size:10px;color:var(--mu);font-weight:400">(지난 주 대비)</span></div></div>'
+    + '<div style="background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:16px"><span style="font-size:10px;color:var(--mu);display:block;letter-spacing:.1em;font-weight:900;margin-bottom:8px">국가별 분포 (예시)</span><table class="ct"><thead><tr><th>국가</th><th style="text-align:right">조회수</th><th style="text-align:right">비율</th></tr></thead><tbody>'+ct+'</tbody></table></div></div></div></div>';
+}
+function viewMy(){
+  const acct = accounts()[S.user] || {};
+  const list = mine().map(function(p){
+    const n = p.lines.length, d = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
+    return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--bl)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'[편집]</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
+  }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 프로젝트가 없습니다.</p>';
+  const engine = ui.engine==="claude"
+    ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
+    : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" data-gf="key" value="'+esc(gem.key)+'" placeholder="AIza..."></div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
+  return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보 및 북마크</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--bl);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
+    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+(S.user===GUEST?"없음":"••••")+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--bl)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>가입일</span><b class="mono">'+(acct.created?new Date(acct.created).toLocaleDateString("ko-KR"):"-")+'</b></div></div></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
+    + '<div class="g2"><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("bookmark")+'</span>북마크 자료 리스트 (2)</h4><span class="ex">예시</span></div><div style="display:flex;flex-direction:column;gap:10px"><div class="item"><div><small>영화 · 스릴러</small><h5>기생충</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div><div class="item"><div><small>영화 · SF</small><h5>인터스텔라</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div></div></div>'
+    + '<div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("video")+'</span>내 프로젝트 관리 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
+}
+
+function render(){
+  if(!S.user){ $("app").innerHTML = viewLogin(); return; }
+  if(!TITLES[S.view]) S.view = "create";
+  const body = S.view==="create" ? viewCreate() : S.view==="editor" ? viewEditor() : S.view==="share" ? viewShare() : viewMy();
+  $("app").innerHTML = shell(body);
+  if(S.view==="editor") bindVideo();
+}
+function paint(){
+  if(S.view!=="editor"){ return; }
+  const p = P(); if(!p) return;
+  p.lines.forEach(function(l){ const td = $("tc-"+l.id); if(td) td.innerHTML = cellHTML(l, p.lang); });
+  if($("bar")) $("bar").innerHTML = barHTML(p);
+  if($("edf")) $("edf").innerHTML = footHTML(p);
+  if($("err")) $("err").innerHTML = errHTML();
+}
+function bindVideo(){
+  const v = $("vid"), p = P(); if(!v || !p) return;
+  let last = null;
+  v.addEventListener("timeupdate", function(){
+    const t = v.currentTime; let cur = null;
+    for(let i=0;i<p.lines.length;i++){ const l = p.lines[i], end = p.lines[i+1] ? Math.min(p.lines[i+1].tin, (l.tout||l.tin+4)) : (l.tout||l.tin+4); if(t>=l.tin && t<end){ cur = l; break; } }
+    const id = cur ? cur.id : null;
+    if(id===last) return; last = id;
+    $("vsub").textContent = cur ? (cellOf(cur,p.lang).tr || cur.src) : "";
+    document.querySelectorAll("tr.now").forEach(function(r){ r.classList.remove("now"); });
+    if(cur){ const r = document.querySelector('tr[data-row="'+cur.id+'"]'); if(r) r.classList.add("now"); }
+  });
+}
+function go(view){ S.view = view; ui.err = null; ui.confirmDel = null; save(); render(); $("app").scrollTo(0,0); }
+
+/* ── 동작 ── */
+function createProject(){
+  const f = ui.form;
+  let p;
+  if(!f.title.trim() && !f.scenario.trim()){
+    p = sampleProject();
+    f.langs.forEach(function(c){ if(p.langs.indexOf(c)<0) p.langs.push(c); }); p.langs.sort(function(x,y){ return LANG_ORDER.indexOf(x)-LANG_ORDER.indexOf(y); });
+  }else{
+    if(!f.title.trim()){ toast("작품 제목을 입력해 주세요."); $("c-title").focus(); return; }
+    if(!f.scenario.trim()){ toast("시나리오 극본을 입력하거나 파일로 올려 주세요."); $("c-scn").focus(); return; }
+    if(!f.langs.length){ toast("자막 생성 언어를 하나 이상 골라 주세요."); return; }
+    const dlg = looksLikeDialogue(f.scenario);
+    p = {id:uid(), owner:S.user, title:f.title.trim(), type:f.type, genre:f.genre, scenario:f.scenario, chars:f.chars, langs:f.langs.slice(), lang:f.langs[0], ctx:true, poster:f.poster, videoName:f.video?f.video.name:"",
+      lines: dlg ? toLines(parseDialogue(f.scenario).filter(function(x){return x.src;})) : [], share:{yt:true,nf:false,wa:true,cp:false,date:"",time:"21:00"}, updated:Date.now()};
+  }
+  p.owner = S.user;
+  if(f.video){ media[p.id] = {url:URL.createObjectURL(f.video), name:f.video.name}; p.videoName = f.video.name; }
+  S.projects.unshift(p); S.cur = p.id; ui.form = newForm(); S.view = "editor"; save(); render(); $("app").scrollTo(0,0);
+  if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
+  if(p.lines.length) translate(p, p.lang, null);
+  else extractLines(p).then(function(){ const q = P(); if(q && q.id===p.id && q.lines.length) translate(q, q.lang, null); });
+}
+function readText(file, cb){ const r = new FileReader(); r.onload = function(){ cb(String(r.result||"")); }; r.onerror = function(){ toast("파일을 읽지 못했습니다."); }; r.readAsText(file); }
+function readPoster(file){
+  const r = new FileReader();
+  r.onload = function(){ const img = new Image(); img.onload = function(){ const k = Math.min(1, 360/Math.max(img.width,img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height); try{ ui.form.poster = c.toDataURL("image/jpeg",0.8); }catch(e){ ui.form.poster = ""; } render(); }; img.onerror = function(){ toast("이미지를 읽지 못했습니다."); }; img.src = r.result; };
+  r.readAsDataURL(file);
+}
+function setVideo(file){
+  if(!file) return;
+  if(!/^video\//.test(file.type)){ toast("영상 파일만 올릴 수 있습니다."); return; }
+  if(ui.videoFor){ const p = S.projects.find(function(x){return x.id===ui.videoFor;}); if(p){ if(media[p.id]) URL.revokeObjectURL(media[p.id].url); media[p.id] = {url:URL.createObjectURL(file), name:file.name}; p.videoName = file.name; save(); } ui.videoFor = null; }
+  else ui.form.video = file;
+  render();
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast("자막을 복사했습니다."); }catch(e){ const x = $("x-text"); if(x){ x.focus(); x.select(); } toast("복사가 막혀 있습니다. 내용을 선택해 두었으니 직접 복사해 주세요."); } }
+async function download(p, lang, text){
+  const base = (p.title||"subtitles").replace(/[\\/:*?"<>|]/g,"").trim() || "subtitles";
+  if(downloadsNs){
+    try{ await downloadsNs.save({filename:base+"."+lang+".srt.txt", data:text}); toast("저장했습니다. 파일 이름 끝의 .txt를 지우면 .srt 파일이 됩니다."); }
+    catch(e){ if(!(e && e.code==="declined")) toast("여기서는 파일 저장이 되지 않습니다. 자막 복사를 써 주세요."); }
+    return;
+  }
+  try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"})); a.download = base+"."+lang+".srt"; document.body.appendChild(a); a.click(); a.remove(); toast("SRT 파일을 저장했습니다."); }
+  catch(e){ toast("파일 저장이 되지 않습니다. 자막 복사를 써 주세요."); }
+}
+
+document.addEventListener("click", function(ev){
+  const b = ev.target.closest("[data-act]"); if(!b || b.disabled) return;
+  const a = b.dataset.act, p = P();
+  if(a==="nav") go(b.dataset.v);
+  else if(a==="logout"){ if(ui.running){ toast("번역이 끝난 뒤 로그아웃해 주세요."); return; } S.user = null; save(); render(); $("app").scrollTo(0,0); }
+  else if(a==="auth-tab"){ ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); const x = $("a-id"); if(x) x.focus(); }
+  else if(a==="guest") enter(GUEST);
+  else if(a==="lang"){ const c = b.dataset.c, i = ui.form.langs.indexOf(c); if(i>=0) ui.form.langs.splice(i,1); else ui.form.langs.push(c); ui.form.langs.sort(function(x,y){ return LANG_ORDER.indexOf(x)-LANG_ORDER.indexOf(y); }); render(); }
+  else if(a==="seg"){ if(b.dataset.v==="file"){ ui.textTarget = b.dataset.k==="scnTab" ? "scenario" : "chars"; $("f-text").value = ""; $("f-text").click(); } }
+  else if(a==="pick-video"){ ui.videoFor = null; $("f-video").value = ""; $("f-video").click(); }
+  else if(a==="attach-video"){ if(p){ ui.videoFor = p.id; $("f-video").value = ""; $("f-video").click(); } }
+  else if(a==="pick-poster"){ $("f-poster").value = ""; $("f-poster").click(); }
+  else if(a==="ctx"){ p.ctx = !p.ctx; save(); render(); }
+  else if(a==="fold"){ ui.ctxOpen = !ui.ctxOpen; render(); }
+  else if(a==="go"){ const todo = p.lines.filter(function(l){ return l.src.trim() && !cellOf(l,p.lang).tr; }).map(function(l){return l.id;}); translate(p, p.lang, todo.length && todo.length<p.lines.length ? todo : null); }
+  else if(a==="all") translate(p, p.lang, null);
+  else if(a==="extract") extractLines(p);
+  else if(a==="re"){ if(!ui.running) translate(p, p.lang, [Number(b.dataset.id)]); }
+  else if(a==="add-line"){ const last = p.lines[p.lines.length-1]; const t = last ? (last.tout||last.tin)+0.5 : 1; p.lines.push({id:p.lines.reduce(function(m,l){return Math.max(m,l.id);},0)+1, tin:t, tout:t+3, speaker:"", src:"", T:{}}); save(); render(); const rows = document.querySelectorAll("textarea.src"); if(rows.length) rows[rows.length-1].focus(); }
+  else if(a==="del-line"){ if(ui.running) return; p.lines = p.lines.filter(function(l){ return l.id!==Number(b.dataset.id); }); save(); render(); }
+  else if(a==="plat"){ p.share[b.dataset.k] = !p.share[b.dataset.k]; save(); render(); }
+  else if(a==="save-share"){ save(); toast("공유 설정을 저장했습니다. (예시 기능: 플랫폼으로 실제 전송하지는 않습니다)"); }
+  else if(a==="copy"){ copyText($("x-text").value); }
+  else if(a==="dl"){ const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang; download(p, xl, exportText(p, xl)); }
+  else if(a==="edit"){ S.cur = b.dataset.id; go("editor"); }
+  else if(a==="rm"){ const id = b.dataset.id; if(ui.confirmDel!==id){ ui.confirmDel = id; render(); return; } if(media[id]){ URL.revokeObjectURL(media[id].url); delete media[id]; } S.projects = S.projects.filter(function(x){return x.id!==id;}); if(S.cur===id) S.cur = (mine()[0]||{}).id || null; ui.confirmDel = null; save(); render(); toast("프로젝트를 삭제했습니다."); }
+});
+document.addEventListener("submit", function(ev){ if(ev.target.id==="create-form"){ ev.preventDefault(); createProject(); } else if(ev.target.id==="auth-form"){ ev.preventDefault(); submitAuth(); } });
+document.addEventListener("input", function(ev){
+  const t = ev.target, p = P();
+  if(t.dataset.af){ ui.auth[t.dataset.af] = t.value; return; }
+  if(t.dataset.f){ ui.form[t.dataset.f] = t.value; return; }
+  if(t.dataset.lf && p){
+    const l = p.lines.find(function(x){ return x.id===Number(t.dataset.id); }); if(!l) return;
+    if(t.dataset.lf==="speaker") l.speaker = t.value;
+    else if(t.dataset.lf==="src"){ l.src = t.value; }
+    save(); return;
+  }
+  if(t.dataset.pf && p){ p[t.dataset.pf] = t.value; save(); return; }
+  if(t.dataset.sf && p){ p.share[t.dataset.sf] = t.value; save(); return; }
+  if(t.dataset.gf){ gem[t.dataset.gf] = t.value.trim(); if(t.dataset.gf==="model" && !gem.model) gem.model = GEM_DEFAULT; saveGem(); }
+});
+document.addEventListener("change", function(ev){
+  const t = ev.target, p = P();
+  if(t.id==="f-video"){ setVideo(t.files[0]); return; }
+  if(t.id==="f-poster"){ if(t.files[0]) readPoster(t.files[0]); return; }
+  if(t.id==="f-text"){ const f = t.files[0]; if(f) readText(f, function(txt){ ui.form[ui.textTarget] = txt; render(); toast(f.name+" 내용을 불러왔습니다."); }); return; }
+  if(t.dataset.lf==="time" && p){ const l = p.lines.find(function(x){ return x.id===Number(t.dataset.id); }); const v = parseTime(t.value); if(l && v!=null){ const d = (l.tout||l.tin+3)-l.tin; l.tin = v; l.tout = v+Math.max(0.8,d); save(); } if(l) t.value = hms(l.tin); return; }
+  if(t.dataset.lf==="src" && p){ paint(); return; }
+  if(t.dataset.gf){ render(); return; }
+  const c = t.dataset.actChange;
+  if(c==="proj"){ S.cur = t.value; ui.err = null; save(); render(); }
+  else if(c==="tlang" && p){ if(ui.running){ t.value = p.lang; toast("번역이 끝난 뒤 언어를 바꿔 주세요."); return; } p.lang = t.value; ui.err = null; save(); render(); }
+  else if(c==="xlang"){ ui.exportLang = t.value; render(); }
+});
+["dragover","dragleave","drop"].forEach(function(n){
+  document.addEventListener(n, function(ev){
+    const d = ev.target.closest && ev.target.closest("[data-drop]"); if(!d) return;
+    ev.preventDefault();
+    if(n==="dragover") d.classList.add("over"); else d.classList.remove("over");
+    if(n==="drop"){ const f = ev.dataTransfer && ev.dataTransfer.files[0]; if(!f) return; if(d.dataset.drop==="video"){ ui.videoFor = null; setVideo(f); } else if(/^image\//.test(f.type)) readPoster(f); else toast("이미지 파일만 올릴 수 있습니다."); }
+  });
+});
+
+if(S.user && !mine().length){ const sp = seedProject(); sp.owner = S.user; S.projects.push(sp); S.cur = sp.id; save(); }
+/* 좁은 창에서도 원본과 같은 가로 배치를 유지: 기준 폭 1280px에 맞춰 화면 전체를 축소 */
+/* 화면 크기: 기본은 기준 폭 1280px을 창에 맞춰 줄이고(가로 배치 유지), 사용자가 직접 확대/축소할 수 있다 */
+try{ localStorage.removeItem("subtyper.zoom"); }catch(e){}
+/* ── 화면 틀과 트랙패드 확대 ──
+   1) 브라우저의 기본 확대(두 손가락 벌리기, Ctrl +/-)는 막지 않는다. 일반 브라우저 탭에서는 그것이 그대로 동작한다.
+   2) 미리보기 틀처럼 기본 확대가 꺼진 환경에서는 벌리기 제스처가 Ctrl+휠 신호로만 들어온다.
+      그 신호가 왔는데도 브라우저가 실제로 확대하지 않으면, 그때부터만 같은 동작을 페이지가 대신 한다
+      (화면 전체를 한 장처럼 키우고, 가리킨 지점을 중심으로, 버튼 없이). */
+let uz = 1, emul = false, nativeOK = false, probe = null;
+function fit(){
+  const base = Math.min(1, window.innerWidth/1440), a = $("app");
+  const h = base<1 ? Math.min(window.innerHeight/base, 900) : window.innerHeight;
+  a.style.zoom = base*uz; a.style.setProperty("--z", base*uz);
+  a.style.width = (window.innerWidth/base)+"px"; a.style.height = h+"px";
+  a.style.setProperty("--ah", h+"px");
+}
+function vvScale(){ return window.visualViewport ? window.visualViewport.scale : 1; }
+function zoomAt(f, cx, cy){
+  const z1 = uz, z2 = Math.min(5, Math.max(1, uz*f));
+  if(Math.abs(z2-z1)<0.0005) return;
+  const px = window.scrollX+cx, py = window.scrollY+cy;
+  uz = z2 < 1.004 ? 1 : z2; fit();
+  window.scrollTo(px*uz/z1 - cx, py*uz/z1 - cy);
+}
+function pinchFactor(ev){ const k = ev.deltaMode===1 ? 16 : 1; return Math.exp(-Math.max(-25, Math.min(25, ev.deltaY*k))*0.01); }
+function panWhileZoomed(ev){
+  /* 기본 확대와 같은 순서: 확대된 화면 전체가 먼저 밀리고, 가장자리에 닿으면 안쪽 내용이 스크롤된다 */
+  const k = ev.deltaMode===1 ? 16 : ev.deltaMode===2 ? window.innerHeight : 1;
+  let dx = ev.deltaX*k, dy = ev.deltaY*k;
+  if(ev.shiftKey && !dx){ dx = dy; dy = 0; }
+  const de = document.documentElement;
+  const nx = Math.min(de.scrollWidth-window.innerWidth, Math.max(0, window.scrollX+dx)), ny = Math.min(de.scrollHeight-window.innerHeight, Math.max(0, window.scrollY+dy));
+  const ux = nx-window.scrollX, uy = ny-window.scrollY;
+  if(!ux && !uy) return;               /* 가장자리: 안쪽 스크롤은 브라우저에 맡긴다 */
+  ev.preventDefault(); window.scrollTo(nx, ny);
+}
+document.addEventListener("wheel", function(ev){
+  if(ev.ctrlKey || ev.metaKey){
+    if(nativeOK) return;
+    if(emul){ ev.preventDefault(); zoomAt(pinchFactor(ev), ev.clientX, ev.clientY); return; }
+    if(!probe){
+      probe = {vv:vvScale(), dpr:window.devicePixelRatio, f:1, x:ev.clientX, y:ev.clientY};
+      setTimeout(function(){
+        const p = probe; probe = null;
+        if(vvScale()!==p.vv || window.devicePixelRatio!==p.dpr){ nativeOK = true; return; }   /* 브라우저가 직접 확대함 */
+        if(p.f>1.02){ emul = true; zoomAt(p.f, p.x, p.y); }                                    /* 확대 신호만 오고 화면은 그대로: 대신 처리 */
+      }, 140);
+    }
+    probe.f *= pinchFactor(ev); probe.x = ev.clientX; probe.y = ev.clientY;
+    return;
+  }
+  if(emul && uz>1.001) panWhileZoomed(ev);
+}, {passive:false});
+/* Safari: 벌리기 제스처가 gesture 이벤트로 들어온다. 기본 확대가 안 되는 틀 안에서만 대신 처리 */
+let gs = null;
+document.addEventListener("gesturestart", function(ev){ gs = {s:1, vv:vvScale(), x:ev.clientX, y:ev.clientY, t:Date.now()}; });
+document.addEventListener("gesturechange", function(ev){
+  if(!gs || nativeOK) return;
+  if(!emul){ if(vvScale()!==gs.vv){ nativeOK = true; return; } if(Date.now()-gs.t<140 || ev.scale<1.02) return; emul = true; }
+  ev.preventDefault(); zoomAt(ev.scale/gs.s, gs.x, gs.y); gs.s = ev.scale;
+});
+document.addEventListener("gestureend", function(){ gs = null; });
+window.addEventListener("resize", fit); fit();
+render();
+initEngine();
+</script>
+</body>
+</html>
