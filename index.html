@@ -162,6 +162,11 @@ select.inp{appearance:none;cursor:pointer}
 .btnote{padding:9px 16px;background:rgba(45,127,249,.05);border-bottom:1px solid var(--br);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px}
 .btnote svg{color:var(--bl)}
 .btnote strong{color:var(--fg);font-weight:700}
+.steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:start;background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:12px 14px}
+.steps li::before{content:counter(st);grid-row:1 / span 2;width:24px;height:24px;border-radius:50%;background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.4);color:var(--bl);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{font-size:12px;font-weight:800;color:var(--fg)}
+.steps span{font-size:11px;color:var(--mu);line-height:1.6;grid-column:2}
 .tw{overflow-x:auto}
 table.subs{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
 table.subs th{padding:12px 16px;font-weight:900;font-size:10px;color:var(--mu);letter-spacing:.05em;background:rgba(20,20,22,.5);border-bottom:1px solid var(--br)}
@@ -772,7 +777,13 @@ function viewShare(){
     + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("file-text",14)+'</span>자막 파일 내보내기 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
     + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button><button type="button" class="mini" style="padding:10px 16px;font-size:11px" data-act="dl">'+ic("upload",12)+'SRT 파일로 저장</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
     + '</div>'
-    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 실제 전송하지 않습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><i style="width:8px;height:8px;border-radius:50%;background:rgb(255,0,0);display:block"></i>YouTube에 자막 올리기</h3><span class="tag">직접 올리기 안내</span></div>'
+    + '<p class="d">'+LANGS[xl].name+' 자막 파일을 저장한 뒤 YouTube 스튜디오에서 내 영상에 직접 올립니다. 서브타이퍼가 YouTube 계정에 접속하지는 않습니다.</p>'
+    + '<ol class="steps"><li><b>자막 파일 저장</b><span>아래 ‘SRT 파일로 저장’을 눌러 자막 파일을 받습니다.'+(downloadsNs?' 파일 이름 끝의 .txt는 지워 주세요.':'')+'</span></li><li><b>YouTube 스튜디오에서 영상 선택</b><span>왼쪽 메뉴의 ‘자막’을 누르고 자막을 넣을 영상을 고릅니다.</span></li><li><b>언어 추가 후 파일 업로드</b><span>‘언어 추가’에서 '+LANGS[xl].name+'를 고르고, 자막의 ‘추가’ → ‘파일 업로드’ → ‘타임코드 포함’을 선택해 저장한 파일을 올린 뒤 ‘게시’를 누릅니다.</span></li></ol>'
+    + '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="dl"'+(text?'':' disabled')+'>SRT 파일로 저장</button><a class="mini" style="padding:10px 16px;font-size:11px;text-decoration:none" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">'+ic("arrow-right",12)+'YouTube 스튜디오 열기 (새 탭)</a></div>'
+    + (text ? '' : '<p class="d">이 언어로 번역된 자막이 아직 없어 저장할 수 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
+    + '</div>'
+    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 자동 전송하지 않습니다. YouTube는 위 안내대로 직접 올릴 수 있습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
     + '<div class="card box" style="justify-content:space-between"><div style="display:flex;flex-direction:column;gap:16px"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("calendar",14)+'</span>스마트 배포 예약 일정 수립</h3><span class="ex">예시 기능</span></div><p class="d">배포 예정 날짜와 시간을 기록해 둡니다. 예약 시간에 자동으로 전송되지는 않습니다.</p>'
     + '<div class="g2" style="gap:16px"><div><label class="dlab" for="s-date">배포 시작 날짜</label><input class="inp" id="s-date" type="date" data-sf="date" value="'+esc(sh.date)+'"></div><div><label class="dlab" for="s-time">배포 시작 시간</label><input class="inp" id="s-time" type="time" data-sf="time" value="'+esc(sh.time)+'"></div></div></div>'
     + '<div><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px;min-height:40px;box-shadow:0 4px 14px rgba(45,127,249,.3)" data-act="save-share">저장</button></div></div></div>'
