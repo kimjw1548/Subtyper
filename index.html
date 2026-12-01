@@ -125,11 +125,7 @@ select.inp{appearance:none;cursor:pointer}
 .stage .wm{position:absolute;top:12px;right:12px;font-size:9px;color:var(--br);letter-spacing:.05em}
 .stage .vbox{position:relative;width:100%;height:100%;flex:none;overflow:hidden;background:#000}
 .stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.stage .fs-x{display:none;position:absolute;top:14px;right:14px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700}
-.stage .fs-x:hover{background:rgba(0,0,0,.85)}
-.stage.full{position:fixed;inset:0;z-index:200;aspect-ratio:auto;background:#000;gap:0}
-.stage:fullscreen{aspect-ratio:auto;width:100%;height:100%;background:#000;gap:0}
-.stage.full .fs-x,.stage:fullscreen .fs-x{display:block}
+
 .stage .sub{position:absolute;left:4%;right:4%;bottom:14%;text-align:center;color:#fff;font-size:16px;font-weight:600;line-height:1.35;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 8px #000;white-space:pre-line;pointer-events:none}
 .stage .mask{position:absolute;left:0;right:0;bottom:0;background:#000;pointer-events:none}
 .stage .mask[hidden]{display:none}
@@ -881,8 +877,8 @@ function viewEditor(){
       + '<td id="tc-'+l.id+'">'+cellHTML(l,lang)+'</td></tr>';
   }).join("");
   const stage = m
-    ? '<div class="stage" id="stage"><div class="vbox" id="vbox"><video id="vid" src="'+m.url+'" controls controlslist="nofullscreen" disablepictureinpicture playsinline preload="metadata"></video><div class="mask" id="vmask" style="height:'+maskOf(p).h+'%"'+(maskOf(p).on?'':' hidden')+'></div><div class="sub" id="vsub" style="bottom:'+subBottom(p)+'%"></div></div><button type="button" class="fs-x" data-act="full">전체 화면 닫기</button></div>'
-      + '<div class="vopt"><button type="button" class="mini" data-act="full">'+ic("film",12)+'전체 화면</button><button type="button" class="mini'+(maskOf(p).on?" done":"")+'" data-act="mask" aria-pressed="'+maskOf(p).on+'">'+ic("check",12,"",3)+'기존 자막 가리기</button>'+(maskOf(p).on?'<label class="row" style="gap:8px;flex:1;min-width:0"><span>가림 높이</span><input type="range" min="8" max="40" step="1" value="'+maskOf(p).h+'" data-mh aria-label="가림 띠 높이"></label><button type="button" class="mini" data-act="vplay">'+ic("play",12)+'재생 / 멈춤</button>':'<span>영상에 이미 자막이 들어 있으면 켜세요. 아래쪽을 가리고 그 위에 새 자막을 보여 줍니다.</span>')+'</div>'
+    ? '<div class="stage" id="stage"><div class="vbox" id="vbox"><video id="vid" src="'+m.url+'" controls controlslist="nofullscreen" disablepictureinpicture playsinline preload="metadata"></video><div class="mask" id="vmask" style="height:'+maskOf(p).h+'%"'+(maskOf(p).on?'':' hidden')+'></div><div class="sub" id="vsub" style="bottom:'+subBottom(p)+'%"></div></div></div>'
+      + '<div class="vopt"><button type="button" class="mini'+(maskOf(p).on?" done":"")+'" data-act="mask" aria-pressed="'+maskOf(p).on+'">'+ic("check",12,"",3)+'기존 자막 가리기</button>'+(maskOf(p).on?'<label class="row" style="gap:8px;flex:1;min-width:0"><span>가림 높이</span><input type="range" min="8" max="40" step="1" value="'+maskOf(p).h+'" data-mh aria-label="가림 띠 높이"></label><button type="button" class="mini" data-act="vplay">'+ic("play",12)+'재생 / 멈춤</button>':'<span>영상에 이미 자막이 들어 있으면 켜세요. 아래쪽을 가리고 그 위에 새 자막을 보여 줍니다.</span>')+'</div>'
     : '<div class="stage"><div class="glow pulse"></div><button type="button" class="playb" data-act="attach-video" aria-label="영상 파일 선택">'+ic("play",32,"",2)+'</button><p>영상을 올리면 자막과 함께 미리 볼 수 있습니다</p><span class="wm mono" aria-hidden="true">SUBTYPER RENDER ENGINE</span></div>'
       + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span class="mono" style="font-size:10px;color:var(--mu)">영상 없음 · 자막만 작업 가능</span></div></div>';
   return '<div class="diag mono" id="diag">AI 엔진: '+esc(engineLabel())+'</div><div class="ed">'
@@ -1070,15 +1066,6 @@ document.addEventListener("click", function(ev){
   else if(a==="attach-video"){ if(p){ ui.videoFor = p.id; $("f-video").value = ""; $("f-video").click(); } }
   else if(a==="pick-poster"){ $("f-poster").value = ""; $("f-poster").click(); }
   else if(a==="ctx"){ p.ctx = !p.ctx; save(); render(); }
-  else if(a==="full"){
-    /* 영상만이 아니라 자막과 가림 띠까지 함께 크게 보여야 하므로 영상 칸 전체를 키운다.
-       전체 화면이 허용되지 않는 곳(미리보기 틀 등)에서는 페이지 안을 가득 채우는 방식으로 대신한다. */
-    const st = $("stage"); if(!st) return;
-    if(document.fullscreenElement){ document.exitFullscreen().catch(function(){}); return; }
-    if(st.classList.contains("full")){ st.classList.remove("full"); return; }
-    const go = st.requestFullscreen ? st.requestFullscreen() : Promise.reject();
-    Promise.resolve(go).catch(function(){ st.classList.add("full"); });
-  }
   else if(a==="vplay"){ const v = $("vid"); if(v){ if(v.paused) v.play().catch(function(){}); else v.pause(); } }
   else if(a==="mask"){ const k = maskOf(p), v = $("vid"), t = v ? v.currentTime : 0, playing = v && !v.paused; k.on = !k.on; save(); render(); const n = $("vid"); if(n && t){ n.currentTime = t; if(playing) n.play().catch(function(){}); } }
   else if(a==="fold"){ ui.ctxOpen = !ui.ctxOpen; render(); }
@@ -1101,7 +1088,6 @@ document.addEventListener("click", function(ev){
   else if(a==="edit"){ S.cur = b.dataset.id; go("editor"); }
   else if(a==="rm"){ const id = b.dataset.id; if(ui.confirmDel!==id){ ui.confirmDel = id; render(); return; } if(media[id]){ URL.revokeObjectURL(media[id].url); delete media[id]; } S.projects = S.projects.filter(function(x){return x.id!==id;}); if(S.cur===id) S.cur = (mine()[0]||{}).id || null; ui.confirmDel = null; save(); render(); toast("프로젝트를 삭제했습니다."); }
 });
-document.addEventListener("keydown", function(ev){ if(ev.key==="Escape"){ const st = $("stage"); if(st && st.classList.contains("full")) st.classList.remove("full"); } });
 document.addEventListener("submit", function(ev){ if(ev.target.id==="create-form"){ ev.preventDefault(); createProject(); } else if(ev.target.id==="auth-form"){ ev.preventDefault(); submitAuth(); } });
 document.addEventListener("input", function(ev){
   const t = ev.target, p = P();
