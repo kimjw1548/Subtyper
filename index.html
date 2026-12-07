@@ -920,8 +920,8 @@ function notesHTML(){
 function viewHome(){
   return '<div class="lp"><header class="lp-top"><div class="logo" style="padding:0;border:0"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div><button type="button" class="back" data-act="auth-tab" data-v="in">로그인</button></header>'
     + '<section class="lp-hero"><span class="lp-pill">영화 창작자를 위한 AI 자막 번역</span><h1 class="disp">호칭은 정한 대로,<br>뜻은 역번역으로 확인</h1><p>한국어 대본을 넣으면 영어 자막을 만들어 드려요.<br>외국어를 몰라도 뜻이 맞는지 한국어로 다시 확인할 수 있어요.</p>'
-    + '<div class="lp-cta"><button type="button" class="btn-p" data-act="tour">'+ic("play",16)+'예시 작품 먼저 둘러보기</button><button type="button" class="back" style="padding:14px 24px;font-size:14px" data-act="auth-tab" data-v="in">로그인 · 회원가입</button></div>'
-    + '<small class="lp-sm">가입하지 않아도 예시 작품으로 바로 써 볼 수 있어요.</small></section>'
+    + '<div class="lp-cta"><button type="button" class="btn-p" data-act="auth-tab" data-v="in">로그인 · 회원가입'+ic("arrow-right",16,"",2.5)+'</button></div>'
+    + '</section>'
     + '<section class="lp-sec"><h2 class="disp">이런 결과가 나와요</h2>'+exampleHTML()+'</section>'
     + '<section class="lp-sec"><h2 class="disp">이렇게 쓰세요</h2><p class="lp-d">다섯 단계면 영어 자막 파일까지 받을 수 있습니다.</p><div class="lp-steps">'+stepsHTML(false)+'</div></section>'
     + '<section class="lp-sec"><h2 class="disp">쓰기 전에 알아 두세요</h2><div class="lp-notes">'+notesHTML()+'</div></section>'
