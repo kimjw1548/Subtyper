@@ -8,12 +8,14 @@
 @font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-display:swap}
-:root{--bg:#0A0A0B;--card:#1C1C1F;--br:#2A2A2E;--mu:#8A8A8E;--fg:#EDEDED;--bl:#2D7FF9;--d2:#141416;color-scheme:dark}
+:root{--bg:#0A0A0B;--card:#1C1C1F;--br:#2A2A2E;--mu:#9A9AA0;--fg:#EDEDED;--bl:#2D7FF9;--blt:#6BA6FF;--d2:#141416;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
+button,select,a.mini,input:not([type=checkbox]):not([type=range]):not([type=file]){min-height:24px}
+::placeholder{color:#8f8f95;opacity:1}
 :focus-visible{outline:2px solid var(--bl);outline-offset:2px}
 .disp{font-family:"Space Grotesk","Inter",sans-serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -43,7 +45,7 @@ svg.ic{flex-shrink:0;transition:transform .2s}
 .nav button.on{background:var(--bl);color:var(--bg);font-weight:700;box-shadow:0 4px 12px rgba(45,127,249,.25)}
 .nav .dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--bg)}
 .sess{padding:10px 24px;background:rgba(0,0,0,.1);text-align:center;font-size:10px;color:var(--mu);letter-spacing:.05em;border-top:1px solid rgba(42,42,46,.4)}
-.sess strong{color:var(--bl)}
+.sess strong{color:var(--blt)}
 .side-f{padding:12px;border-top:1px solid var(--br)}
 .logout{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--mu);background:transparent;border:0;text-align:left;transition:all .2s}
 .logout:hover{background:rgba(76,5,25,.2);color:#fb7185}
@@ -54,7 +56,7 @@ svg.ic{flex-shrink:0;transition:transform .2s}
 .top .sep{width:1px;height:16px;background:var(--br)}
 .top .lv{font-size:10px;color:var(--mu);letter-spacing:.1em}
 .ubadge{display:flex;align-items:center;gap:10px;background:var(--card);padding:6px 16px;border-radius:6px;border:1px solid var(--br)}
-.ubadge .r{font-size:9px;background:var(--bg);border:1px solid var(--br);color:var(--bl);font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:.1em}
+.ubadge .r{font-size:9px;background:var(--bg);border:1px solid var(--br);color:var(--blt);font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:.1em}
 .ubadge .n{font-size:12px;font-weight:900;letter-spacing:-.025em}
 .ubadge .av{width:22px;height:22px;border-radius:50%;background:linear-gradient(to top right,var(--bl),#6366f1);box-shadow:0 0 10px rgba(45,127,249,.35)}
 main{flex:1;padding:32px;max-width:1280px;margin:0 auto;width:100%}
@@ -71,7 +73,7 @@ main{flex:1;padding:32px;max-width:1280px;margin:0 auto;width:100%}
 select.inp{appearance:none;cursor:pointer}
 .lab{font-size:12px;color:var(--mu);font-weight:700;display:block}
 .ex{font-size:9px;font-weight:900;letter-spacing:.08em;color:#fbbf24;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);padding:2px 7px;border-radius:4px;white-space:nowrap}
-.tag{font-size:9px;color:var(--bl);background:rgba(45,127,249,.1);padding:2px 8px;border-radius:4px;font-weight:700}
+.tag{font-size:9px;color:var(--blt);background:rgba(45,127,249,.1);padding:2px 8px;border-radius:4px;font-weight:700}
 .h3{margin:0;font-size:12px;font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
 .btn-p{background:var(--bl);color:var(--bg);font-weight:900;border:0;border-radius:6px;transition:all .2s}
 .btn-p:hover:not(:disabled){background:rgba(45,127,249,.9)}
@@ -86,7 +88,7 @@ select.inp{appearance:none;cursor:pointer}
 .intro p{margin:0;font-size:12px;color:var(--mu);max-width:576px;line-height:1.625}
 .engine{background:var(--bg);padding:12px 20px;border-radius:6px;border:1px solid var(--br);text-align:center}
 .engine span:first-child{display:block;font-size:10px;color:var(--mu);letter-spacing:.1em;font-weight:900}
-.engine span:last-child{font-size:14px;font-weight:800;color:var(--bl);letter-spacing:-.025em}
+.engine span:last-child{font-size:14px;font-weight:800;color:var(--blt);letter-spacing:-.025em}
 .sec{padding:24px;display:flex;flex-direction:column;gap:24px}
 .sec h4{margin:0;font-size:14px;font-weight:700;letter-spacing:.05em;border-bottom:1px solid var(--br);padding-bottom:12px;display:flex;align-items:center;gap:8px}
 .drop{background:var(--card);border:2px dashed var(--br);border-radius:6px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:190px;gap:8px;transition:all .2s;cursor:pointer;color:inherit;width:100%}
@@ -106,7 +108,7 @@ select.inp{appearance:none;cursor:pointer}
 .langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .lang{padding:12px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--br);background:var(--bg);color:var(--mu);min-height:42px;transition:all .15s}
 .lang:hover:not(:disabled){border-color:rgba(45,127,249,.4)}
-.lang.on{background:rgba(45,127,249,.15);border-color:var(--bl);color:var(--bl);box-shadow:0 0 12px rgba(45,127,249,.1)}
+.lang.on{background:rgba(45,127,249,.15);border-color:var(--bl);color:var(--blt);box-shadow:0 0 12px rgba(45,127,249,.1)}
 .submit{width:100%;max-width:384px;padding:14px 0;letter-spacing:.05em;font-size:12px;box-shadow:0 4px 14px rgba(45,127,249,.3);display:flex;align-items:center;justify-content:center;gap:8px}
 .hint{margin:0;font-size:10px;color:var(--mu);text-align:center;line-height:1.625}
 
@@ -139,7 +141,7 @@ select.inp{appearance:none;cursor:pointer}
 .vbar .track u{width:14px;height:14px;background:#fff;border:2px solid var(--bl);border-radius:50%;position:absolute;top:-3px;left:35%}
 .ctx{padding:20px;display:flex;flex-direction:column;gap:16px}
 .ctx>span{font-size:12px;font-weight:900;letter-spacing:.1em;border-bottom:1px solid var(--br);padding-bottom:8px}
-.ctx h5{margin:0 0 4px;color:var(--bl);font-weight:700;font-size:12px}
+.ctx h5{margin:0 0 4px;color:var(--blt);font-weight:700;font-size:12px}
 .ctx p{margin:0;line-height:1.625;font-size:11px;color:var(--mu);white-space:pre-wrap;max-height:160px;overflow:auto}
 .ctx p.box{color:var(--fg);background:var(--bg);padding:10px;border-radius:4px;border:1px solid rgba(42,42,46,.6)}
 .ed-r{min-width:0;box-shadow:0 10px 15px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
@@ -155,28 +157,28 @@ select.inp{appearance:none;cursor:pointer}
 .tb:hover:not(:disabled){transform:scale(1.02)}
 .tb.amber{background:#f59e0b;color:var(--bg);box-shadow:0 2px 8px rgba(245,158,11,.25)}
 .tb.amber:hover:not(:disabled){background:#fbbf24}
-.tb.ghost{background:rgba(45,127,249,.1);border:1px solid rgba(45,127,249,.3);color:var(--bl);padding:5px 14px}
+.tb.ghost{background:rgba(45,127,249,.1);border:1px solid rgba(45,127,249,.3);color:var(--blt);padding:5px 14px}
 .tb.ghost:hover:not(:disabled){background:var(--bl);color:var(--bg)}
 .tb.blue{background:var(--bl);color:var(--bg);box-shadow:0 2px 8px rgba(45,127,249,.25)}
 .fold{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(20,20,22,.4);border:0;border-bottom:1px solid var(--br);font-weight:700;font-size:12px;color:var(--fg);transition:background .2s}
 .fold:hover{background:rgba(42,42,46,.2)}
 .fold-b{padding:16px;background:rgba(10,10,11,.6);border-bottom:1px solid var(--br);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.fold-b span{color:var(--bl);font-weight:800;font-size:10px;letter-spacing:.05em;display:block;margin-bottom:6px}
+.fold-b span{color:var(--blt);font-weight:800;font-size:10px;letter-spacing:.05em;display:block;margin-bottom:6px}
 .fold-b textarea{height:128px;resize:vertical;padding:10px;font-size:11px;line-height:1.625}
 .err{margin:0;padding:10px 16px;background:rgba(127,29,29,.25);border-bottom:1px solid rgba(248,113,113,.3);color:#fca5a5;font-size:12px;line-height:1.5}
 .err details{margin-top:4px;color:var(--mu);font-size:11px;white-space:pre-wrap}
 .seed{padding:10px 16px;background:rgba(245,158,11,.06);border-bottom:1px solid rgba(245,158,11,.25);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btnote{padding:9px 16px;background:rgba(45,127,249,.05);border-bottom:1px solid var(--br);color:var(--mu);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px}
-.btnote svg{color:var(--bl)}
+.btnote svg{color:var(--blt)}
 .btnote strong{color:var(--fg);font-weight:700}
 .steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:10px}
 .steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:start;background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:12px 14px}
-.steps li::before{content:counter(st);grid-row:1 / span 2;width:24px;height:24px;border-radius:50%;background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.4);color:var(--bl);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps li::before{content:counter(st);grid-row:1 / span 2;width:24px;height:24px;border-radius:50%;background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.4);color:var(--blt);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .steps b{font-size:12px;font-weight:800;color:var(--fg)}
 .steps span{font-size:11px;color:var(--mu);line-height:1.6;grid-column:2}
 .terms{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;background:rgba(10,10,11,.6);border-bottom:1px solid var(--br);max-height:420px;overflow-y:auto}
 .terms-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.terms-h>span{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--bl)}
+.terms-h>span{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--blt)}
 .terms-d,.terms-e,.terms-s{margin:0;font-size:11px;line-height:1.6;color:var(--mu)}
 .terms-s{color:#fbbf24}
 .term{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -187,7 +189,7 @@ select.inp{appearance:none;cursor:pointer}
 .term-w{margin:0;font-size:11px;line-height:1.6;color:var(--fg)}
 .term-alt{margin:0;font-size:11px;line-height:1.6;color:var(--mu);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .term-alt button{background:transparent;border:1px dashed var(--br);border-radius:4px;color:var(--mu);font-size:11px;padding:2px 8px;transition:all .15s}
-.term-alt button:hover{border-color:var(--bl);color:var(--bl)}
+.term-alt button:hover{border-color:var(--bl);color:var(--blt)}
 .term-alt b{color:var(--fg)}
 .mini.done{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:#34d399}
 .mini:disabled{opacity:.4}
@@ -198,7 +200,7 @@ table.subs td{padding:16px;vertical-align:top;font-size:12px;border-top:1px soli
 table.subs tbody tr{transition:background .15s}
 table.subs tbody tr:hover{background:rgba(45,127,249,.05)}
 table.subs tbody tr.now{background:rgba(45,127,249,.1)}
-.t-in{background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);padding:2px 8px;border-radius:4px;color:var(--bl);font-size:11px;font-weight:700;width:104px}
+.t-in{background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.3);padding:2px 8px;border-radius:4px;color:var(--blt);font-size:11px;font-weight:700;width:104px}
 .t-in:hover{border-color:rgba(45,127,249,.6)}
 .t-in:focus{border-color:var(--bl);outline:none}
 .sp-in{font-size:10px;background:var(--br);color:var(--fg);padding:2px 6px;border-radius:4px;font-weight:700;border:1px solid transparent;width:96px}
@@ -214,17 +216,17 @@ tr:hover .del,.del:focus-visible{opacity:1}
 .cell:disabled{opacity:1}
 .cell p{margin:0;font-weight:500;line-height:1.625;white-space:pre-line}
 .cell .bt{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(42,42,46,.9);color:var(--mu);font-size:11px;font-weight:400}
-.cell .bt b{color:var(--bl);font-weight:700;font-size:9px;letter-spacing:.05em;margin-right:6px}
+.cell .bt b{color:var(--blt);font-weight:700;font-size:9px;letter-spacing:.05em;margin-right:6px}
 .cell .hv{font-size:9px;color:var(--mu);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px;margin-top:6px;font-weight:700}
 .cell:hover .hv{opacity:1}
 .cell.busy{background:rgba(10,10,11,.3);border-color:var(--br);cursor:not-allowed}
-.cell .ld{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--bl);font-weight:700}
+.cell .ld{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--blt);font-weight:700}
 .cell .ld i{width:6px;height:6px;border-radius:50%;background:var(--bl);display:block}
 .cell .sk{height:12px;background:var(--br);border-radius:4px;width:92%;margin-top:8px}
 .cell.empty{border-style:dashed;color:var(--mu);font-size:11px}
 .cell.bad{border-color:rgba(248,113,113,.5);color:#fca5a5;font-size:11px}
 .addrow{width:100%;padding:12px;background:transparent;border:0;border-top:1px solid rgba(42,42,46,.4);color:var(--mu);font-size:11px;font-weight:700;transition:all .15s}
-.addrow:hover{color:var(--bl);background:rgba(45,127,249,.05)}
+.addrow:hover{color:var(--blt);background:rgba(45,127,249,.05)}
 .ed-f{padding:12px;background:rgba(20,20,22,.9);border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--mu)}
 .live{color:#34d399;display:flex;align-items:center;gap:4px}
 .live i{width:6px;height:6px;border-radius:50%;background:#34d399;display:block}
@@ -236,7 +238,7 @@ tr:hover .del,.del:focus-visible{opacity:1}
 .ph p{margin:2px 0 0;font-size:12px;color:var(--mu)}
 .psel{display:flex;align-items:center;gap:10px;padding:8px 12px}
 .psel label{font-size:12px;color:var(--mu);font-weight:700}
-.psel select{background:transparent;border:0;font-size:12px;font-weight:900;color:var(--bl);cursor:pointer;max-width:200px}
+.psel select{background:transparent;border:0;font-size:12px;font-weight:900;color:var(--blt);cursor:pointer;max-width:200px}
 .psel option{background:var(--card);color:var(--fg)}
 .sum{background:rgba(28,28,31,.4);border:1px solid var(--br);padding:12px 18px;border-radius:6px;font-size:12px;color:var(--mu);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .sum i{width:8px;height:8px;border-radius:50%;background:var(--bl);display:block}
@@ -251,7 +253,7 @@ tr:hover .del,.del:focus-visible{opacity:1}
 .dlab{font-size:10px;color:var(--mu);font-weight:900;letter-spacing:.05em;display:block;margin-bottom:6px}
 .stat{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;top:0;right:0;width:96px;height:96px;background:rgba(45,127,249,.05);border-bottom-left-radius:96px}
-.stat .n{font-size:30px;font-weight:700;color:var(--bl);letter-spacing:-.025em}
+.stat .n{font-size:30px;font-weight:700;color:var(--blt);letter-spacing:-.025em}
 .up{display:inline-flex;font-size:12px;color:#34d399;font-weight:700;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.15);padding:6px 12px;border-radius:6px;width:fit-content}
 table.ct{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
 table.ct th{padding-bottom:8px;font-weight:900;font-size:10px;color:var(--mu);border-bottom:1px solid var(--br)}
@@ -264,9 +266,9 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 .item:hover{border-color:rgba(45,127,249,.6)}
 .item small{font-size:10px;color:var(--mu);font-weight:700;display:block}
 .item h5{margin:2px 0 0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
-.item:hover h5{color:var(--bl)}
+.item:hover h5{color:var(--blt)}
 .item:hover svg.arr{transform:translateX(2px)}
-.mini{padding:6px 12px;background:rgba(45,127,249,.15);color:var(--bl);font-size:10px;font-weight:900;border-radius:4px;border:1px solid rgba(45,127,249,.3);display:flex;align-items:center;gap:4px;transition:all .2s;white-space:nowrap}
+.mini{padding:6px 12px;background:rgba(45,127,249,.15);color:var(--blt);font-size:10px;font-weight:900;border-radius:4px;border:1px solid rgba(45,127,249,.3);display:flex;align-items:center;gap:4px;transition:all .2s;white-space:nowrap}
 .mini:hover{background:var(--bl);color:var(--bg)}
 .mini.red{background:transparent;border-color:var(--br);color:var(--mu)}
 .mini.red:hover{background:rgba(127,29,29,.4);color:#fca5a5;border-color:rgba(248,113,113,.4)}
@@ -277,27 +279,28 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 .auth-c{width:100%;max-width:512px;padding:44px;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .auth-logo{width:64px;height:64px;border-radius:8px;background:var(--bl);color:var(--bg);font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 28px rgba(45,127,249,.35)}
 .auth-t{margin:16px 0 0;text-align:center;font-size:26px;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}
-.auth-s{margin:18px 0 28px;text-align:center;font-size:13px;font-weight:800;color:var(--bl);letter-spacing:-.01em}
+.auth-s{margin:18px 0 28px;text-align:center;font-size:13px;font-weight:800;color:var(--blt);letter-spacing:-.01em}
 .auth-s.g{color:var(--mu);margin:10px 0 24px;font-size:12px;letter-spacing:.02em}
 .auth-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mu);letter-spacing:.06em;margin-bottom:8px}
-.auth-l svg{color:var(--bl)}
+.auth-l svg{color:var(--blt)}
 .auth-f{margin-bottom:18px}
 .auth-i{width:100%;background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:11px 18px;font-size:16px;color:var(--fg);transition:border-color .15s}
 .auth-i:focus{border-color:var(--bl);outline:none}
 .auth-go{width:100%;margin-top:4px;padding:14px;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 18px rgba(45,127,249,.35)}
+.auth-v{margin:0 0 26px;text-align:center;font-size:13px;line-height:1.7;color:var(--fg)}
 .auth-hr{border:0;border-top:1px solid var(--br);margin:32px 0 22px}
 .auth-q{margin:0;text-align:center;font-size:14px;color:var(--mu)}
-.auth-q button,.auth-link{background:none;border:0;padding:0;color:var(--bl);font-weight:800;font-size:inherit}
+.auth-q button,.auth-link{background:none;border:0;padding:0;color:var(--blt);font-weight:800;font-size:inherit}
 .auth-q button:hover,.auth-link:hover{text-decoration:underline}
-.auth-m{margin:10px 0 0;text-align:center;font-size:11px;color:#6b6b70;letter-spacing:.08em}
+.auth-m{margin:10px 0 0;text-align:center;font-size:11px;color:var(--mu);letter-spacing:.08em}
 .auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
 .auth-back{background:none;border:0;padding:0;color:var(--mu);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;transition:color .15s}
 .auth-back:hover{color:var(--fg)}
-.auth-tag{font-size:11px;font-weight:700;color:var(--bl);background:rgba(45,127,249,.12);padding:4px 10px;border-radius:4px;letter-spacing:.06em}
-.auth-ic{width:52px;height:52px;border-radius:8px;background:rgba(45,127,249,.12);border:1px solid rgba(45,127,249,.3);color:var(--bl);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.auth-tag{font-size:11px;font-weight:700;color:var(--blt);background:rgba(45,127,249,.12);padding:4px 10px;border-radius:4px;letter-spacing:.06em}
+.auth-ic{width:52px;height:52px;border-radius:8px;background:rgba(45,127,249,.12);border:1px solid rgba(45,127,249,.3);color:var(--blt);display:flex;align-items:center;justify-content:center;margin:0 auto}
 .auth-ag{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:16px 20px;display:flex;flex-direction:column;gap:14px;margin:2px 0 20px}
 .auth-ag label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--fg);cursor:pointer;flex:1}
-.auth-ag label b{color:var(--bl)}
+.auth-ag label b{color:var(--blt)}
 .auth-ag input{width:18px;height:18px;accent-color:var(--bl);cursor:pointer;color-scheme:light;flex-shrink:0}
 .auth-ag>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .auth-ag .auth-link{font-size:13px}
@@ -596,7 +599,7 @@ function viewLogin(){
       + '<div><label><input type="checkbox" data-ac="t2"'+(a.t2?" checked":"")+'><span>개인정보 처리방침 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">자세히 보기</button></div></div>'
       + err + '<button type="submit" class="btn-p auth-go">회원가입 완료</button></form></div>';
   }
-  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s">GLOBAL SUBTITLE AUTOMATION PLATFORM</p>'
+  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s" style="margin-bottom:10px">GLOBAL SUBTITLE AUTOMATION PLATFORM</p><p class="auth-v">독립 창작자가 작품의 맥락(인물 관계·말투·호칭)이 반영된 번역 자막을 얻고,<br>외국어를 몰라도 역번역으로 뜻을 확인한 뒤 내보냅니다.</p>'
     + '<div class="auth-f"><label class="auth-l" for="a-id">'+ic("user",18)+'아이디 (ID)</label><input class="auth-i" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'"></div>'
     + '<div class="auth-f"><label class="auth-l" for="a-pw">'+ic("lock",18)+'비밀번호 (PASSWORD)</label><input class="auth-i" id="a-pw" data-af="pw" type="password" autocomplete="current-password" value="'+esc(a.pw)+'"></div>'
     + err + '<button type="submit" class="btn-p auth-go">로그인 (LOGIN)'+ic("arrow-right",18,"",2.5)+'</button>'
@@ -796,7 +799,7 @@ async function suggestTerms(p, lang, auto){
 function termsFold(p){
   const list = termsOf(p, p.lang), done = list.filter(function(t){ return t.ok; }).length;
   const sum = ui.running==="terms" ? "AI가 정하는 중…" : list.length ? list.length+"개 · 확인 "+done : "아직 없음";
-  return '<button type="button" class="fold" data-act="fold-terms" aria-expanded="'+ui.termsOpen+'"><span class="row" style="gap:8px"><span style="color:var(--bl);display:flex">'+ic("check",16)+'</span>호칭·용어집<span class="tag" style="margin-left:4px">'+sum+'</span></span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.termsOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.termsOpen?"flip":"")+'</span></button>'
+  return '<button type="button" class="fold" data-act="fold-terms" aria-expanded="'+ui.termsOpen+'"><span class="row" style="gap:8px"><span style="color:var(--blt);display:flex">'+ic("check",16)+'</span>호칭·용어집<span class="tag" style="margin-left:4px">'+sum+'</span></span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.termsOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.termsOpen?"flip":"")+'</span></button>'
     + (ui.termsOpen ? termsHTML(p) : "");
 }
 function termsHTML(p){
@@ -855,20 +858,20 @@ function viewCreate(){
     const on = f.langs.indexOf(c)>=0;
     return '<button type="button" class="lang'+(on?" on":"")+'" aria-pressed="'+on+'" data-act="lang" data-c="'+c+'"><span>'+LANGS[c].name+'</span>'+(on?ic("check",16,"",3):"")+'</button>';
   }).join("");
-  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--bl)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>작품 정보와 대본을 등록하면 자막이 자동 생성됩니다. 전체 대본과 인물구도를 등록 시 극중 정서와 맥락이 동기화됩니다.</p></div>'
+  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--blt)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>대본과 인물 관계를 등록하면, 작품의 맥락이 반영된 번역 자막을 만들고 역번역으로 뜻을 확인할 수 있습니다.</p></div>'
     + '<div class="engine"><span>AI 번역 엔진</span><span id="engine-label">'+esc(engineLabel())+'</span></div></div>'
     + '<form id="create-form" class="col" style="max-width:none;width:100%" novalidate>'
-    + '<div class="card sec"><h4 class="disp"><span style="color:var(--bl);display:flex">'+ic("film")+'</span>작품 기본 메타데이터 정보</h4><div class="g3">'
+    + '<div class="card sec"><h4 class="disp"><span style="color:var(--blt);display:flex">'+ic("film")+'</span>작품 기본 메타데이터 정보</h4><div class="g3">'
     + '<div><label class="lab" for="c-title">작품 제목 *</label><input class="inp" style="margin-top:8px" id="c-title" data-f="title" type="text" placeholder="예: 캐리비안의 산적들" value="'+esc(f.title)+'"></div>'
     + '<div><label class="lab" for="c-type">작품 유형 *</label><select class="inp" style="margin-top:8px" id="c-type" data-f="type">'+opts(TYPES,f.type)+'</select></div>'
     + '<div><label class="lab" for="c-genre">작품 장르 *</label><select class="inp" style="margin-top:8px" id="c-genre" data-f="genre">'+opts(GENRES,f.genre)+'</select></div></div></div>'
     + '<div class="g2">'
     + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV 등 (Drag &amp; Drop 가능) · 미리보기 전용")+'</small></div></button>'
-    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--bl)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">전체 시나리오 극본*</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="작품의 스토리 요약 또는 전체 극본 시나리오 텍스트를 기입해주십시오. ‘화자: 대사’ 형식이나 SRT 자막을 붙여 넣으면 대사 줄로 바로 들어갑니다.">'+esc(f.scenario)+'</textarea></div>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">전체 시나리오 극본*</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="작품의 스토리 요약 또는 전체 극본 시나리오 텍스트를 기입해주십시오. ‘화자: 대사’ 형식이나 SRT 자막을 붙여 넣으면 대사 줄로 바로 들어갑니다.">'+esc(f.scenario)+'</textarea></div>'
     + '<button type="button" class="drop'+(f.poster?" has":"")+'" data-act="pick-poster" data-drop="poster">'+(f.poster?'<img alt="등록한 포스터" src="'+f.poster+'">':ic("image",32,"",2))+'<div><b>썸네일 포스터 이미지 (선택)</b><small>'+(f.poster?"눌러서 다른 이미지로 바꾸기":"JPG, PNG 파일 등록")+'</small></div></button>'
-    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--bl)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물관계도 / 말투 세부 요약</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="각 인물의 나이, 신분, 관계 구조, 전용 화법 및 번역 시 준수 사항들을 지정하십시오. (예: 무진은 강현에게 칼칼한 반말 투, 강현은 격노한 말투)">'+esc(f.chars)+'</textarea></div>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물관계도 / 말투 세부 요약</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="각 인물의 나이, 신분, 관계 구조, 전용 화법 및 번역 시 준수 사항들을 지정하십시오. (예: 무진은 강현에게 칼칼한 반말 투, 강현은 격노한 말투)">'+esc(f.chars)+'</textarea></div>'
     + '</div>'
-    + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--bl)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">자막 생성 언어 (다중 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
+    + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--blt)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">자막 생성 언어 (다중 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
     + '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button type="submit" class="btn-p submit">'+ic("plus",16,"",3)+'영상 자막 생성 가동</button>'
     + '<p class="hint">* 빈 내용으로 생성 버튼을 누르면 "캐리비안의 산적들" 샘플 프로젝트가 만들어져 바로 번역을 시험해 볼 수 있습니다.</p></div>'
     + '</form></div>';
@@ -886,7 +889,7 @@ function barHTML(p){
   const pending = p.lines.some(function(l){ return l.src.trim() && !cellOf(l,lang).tr; });
   return '<button type="button" class="tb amber" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'시나리오에서 대사 추출</button>'
     + '<button type="button" class="tb ghost" data-act="all"'+(run?" disabled":"")+'>'+ic("refresh",12,run&&ui.running!=="extract"?"spin":"")+'전체 재번역 가동</button>'
-    + '<button type="button" class="tb blue" data-act="go"'+(run?" disabled":"")+'>'+ic("sparkles",14,run&&ui.running!=="extract"?"spin":"")+(pending?"번역 실행":"번역 실행 / 다시 번역")+'</button>';
+    + '<button type="button" class="tb blue" data-act="go"'+((run||!pending)?" disabled":"")+'>'+ic("sparkles",14,run&&ui.running!=="extract"?"spin":"")+(pending?"남은 줄 번역":"번역 완료")+'</button>';
 }
 function errHTML(){ return ui.err ? '<div class="err" role="alert">'+esc(ui.err.msg)+(ui.err.more?'<details><summary>자세히 보기</summary>'+esc(ui.err.more)+'</details>':"")+'</div>' : ""; }
 function viewEditor(){
@@ -905,16 +908,16 @@ function viewEditor(){
     : '<div class="stage"><div class="glow pulse"></div><button type="button" class="playb" data-act="attach-video" aria-label="영상 파일 선택">'+ic("play",32,"",2)+'</button><p>영상을 올리면 자막과 함께 미리 볼 수 있습니다</p><span class="wm mono" aria-hidden="true">SUBTYPER RENDER ENGINE</span></div>'
       + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span class="mono" style="font-size:10px;color:var(--mu)">영상 없음 · 자막만 작업 가능</span></div></div>';
   return '<div class="diag mono" id="diag">AI 엔진: '+esc(engineLabel())+'</div><div class="ed">'
-    + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--bl);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"영상 미등록"))+'</b></div><span class="tag mono" style="font-size:10px">'+(m?"PREVIEW":"NO VIDEO")+'</span></div>'+stage+'</div>'
+    + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--blt);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"영상 미등록"))+'</b></div><span class="tag mono" style="font-size:10px">'+(m?"PREVIEW":"NO VIDEO")+'</span></div>'+stage+'</div>'
     + '<div class="card ctx"><span>시네마틱 번역 문맥 정보</span><div><h5>스토리 시나리오 요약</h5><p>'+(esc(String(p.scenario||"").slice(0,900))||"등록된 시나리오가 없습니다.")+'</p></div><div><h5>등장 인물 관계 매트릭스</h5><p class="box">'+(esc(p.chars)||"등록된 인물 정보가 없습니다.")+'</p></div></div></div>'
     + '<div class="card ed-r"><div class="con"><div class="con-a"><div><h3>자막 에디터 콘솔</h3><p>CONTEXTUAL TRANSLATION WORKSPACE</p></div>'
     + '<div class="row" style="gap:8px;align-items:flex-end"><div><label class="slab" for="e-proj">PROJECT</label><select class="ssel" id="e-proj" data-act-change="proj">'+projOpts()+'</select></div><div><label class="slab" for="e-lang">TARGET LANG</label><select class="ssel" id="e-lang" data-act-change="tlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),lang)+'</select></div></div></div>'
     + '<div class="con-b"><div class="row" style="gap:10px"><span style="font-size:12px;font-weight:700;color:var(--mu)">인물관계도 맥락 ON/OFF</span><button type="button" class="toggle'+(p.ctx?" on":"")+'" data-act="ctx" aria-pressed="'+!!p.ctx+'" aria-label="인물관계도 맥락 사용"><span></span></button><span style="font-size:10px;font-weight:700;color:'+(p.ctx?"var(--bl)":"var(--mu)")+'">'+(p.ctx?"맥락 엔진 활성":"맥락 없이 번역")+'</span></div><div class="row" id="bar" style="gap:8px;flex-wrap:wrap">'+barHTML(p)+'</div></div></div>'
-    + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--bl);display:flex">'+ic("book-open")+'</span>맥락 정보 (전체 시나리오 및 인물정보)</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
+    + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--blt);display:flex">'+ic("book-open")+'</span>맥락 정보 (전체 시나리오 및 인물정보)</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
     + (ui.ctxOpen ? '<div class="fold-b"><div><span>시나리오 극본 텍스트</span><textarea class="inp mono" aria-label="시나리오 극본 텍스트" data-pf="scenario">'+esc(p.scenario)+'</textarea></div><div><span>인물정보 및 말투 요약</span><textarea class="inp mono" aria-label="인물정보 및 말투 요약" data-pf="chars">'+esc(p.chars)+'</textarea></div></div>' : "")
     + termsFold(p)
     + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
-    + '<div class="btnote">'+ic("refresh",12)+'<span><strong>역번역은 뜻 확인용입니다.</strong> 번역문을 한국어로 그대로 되옮긴 것이라 말투가 딱딱할 수 있습니다. 원문과 뜻이 같은지만 비교해 주세요.</span></div>'
+    + '<div class="btnote">'+ic("refresh",12)+'<span><strong>AI 번역은 틀릴 수 있습니다.</strong> 내보내기 전에 역번역으로 뜻을 확인해 주세요. 역번역은 번역문을 한국어로 그대로 되옮긴 뜻 확인용이라 말투가 딱딱할 수 있습니다.</span></div>'
     + '<div id="err">'+errHTML()+'</div>'
     + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
@@ -937,11 +940,10 @@ function viewShare(){
   const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang;
   const text = exportText(p, xl);
   const plats = PLATS.map(function(x){ return '<div class="plat"><div class="row" style="gap:12px"><i style="background:'+x[2]+'"></i><div><b>'+x[1]+'</b><small>이 플랫폼에 영상 공유</small></div></div><button type="button" class="toggle'+(sh[x[0]]?" on":"")+'" data-act="plat" data-k="'+x[0]+'" aria-pressed="'+!!sh[x[0]]+'" aria-label="'+x[1]+' 공유"><span></span></button></div>'; }).join("");
-  const ct = [["독일","58,980","25%"],["미국","57,072","24%"],["태국","52,895","22%"],["인도","42,242","18%"],["프랑스","18,211","8%"],["브라질","9,368","4%"]].map(function(r){ return '<tr><td style="font-weight:500">'+r[0]+'</td><td class="mono" style="text-align:right;color:var(--mu)">'+r[1]+'</td><td class="mono" style="text-align:right;color:var(--bl);font-weight:700">'+r[2]+'</td></tr>'; }).join("");
   return '<div class="col"><div class="ph"><div><h2 class="disp">플랫폼 공유</h2><p>완성된 자막 파일을 내려받고, 공유할 플랫폼과 일정을 정리합니다.</p></div><div class="card psel"><label for="s-proj">대상 프로젝트:</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
-    + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span>선택된 프로젝트: <strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--bl)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--bl)">'+(text?"SUBTITLE READY":"NOT TRANSLATED")+'</span></div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("file-text",14)+'</span>자막 파일 내보내기 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
-    + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button><button type="button" class="mini" style="padding:10px 16px;font-size:11px" data-act="dl">'+ic("upload",12)+'SRT 파일로 저장</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
+    + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span>선택된 프로젝트: <strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--blt)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--blt)">'+(text?"SUBTITLE READY":"NOT TRANSLATED")+'</span></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("file-text",14)+'</span>자막 파일 내보내기 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
+    + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
     + '</div>'
     + '<div class="card box"><div class="box-h"><h3 class="h3"><i style="width:8px;height:8px;border-radius:50%;background:rgb(255,0,0);display:block"></i>YouTube에 자막 올리기</h3><span class="tag">직접 올리기 안내</span></div>'
     + '<p class="d">'+LANGS[xl].name+' 자막 파일을 저장한 뒤 YouTube 스튜디오에서 내 영상에 직접 올립니다. 서브타이퍼가 YouTube 계정에 접속하지는 않습니다.</p>'
@@ -949,30 +951,27 @@ function viewShare(){
     + '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="dl"'+(text?'':' disabled')+'>SRT 파일로 저장</button><a class="mini" style="padding:10px 16px;font-size:11px;text-decoration:none" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">'+ic("arrow-right",12)+'YouTube 스튜디오 열기 (새 탭)</a></div>'
     + (text ? '' : '<p class="d">이 언어로 번역된 자막이 아직 없어 저장할 수 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
     + '</div>'
-    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 자동 전송하지 않습니다. YouTube는 위 안내대로 직접 올릴 수 있습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
-    + '<div class="card box" style="justify-content:space-between"><div style="display:flex;flex-direction:column;gap:16px"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("calendar",14)+'</span>스마트 배포 예약 일정 수립</h3><span class="ex">예시 기능</span></div><p class="d">배포 예정 날짜와 시간을 기록해 둡니다. 예약 시간에 자동으로 전송되지는 않습니다.</p>'
+    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 자동 전송하지 않습니다. YouTube는 위 안내대로 직접 올릴 수 있습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
+    + '<div class="card box" style="justify-content:space-between"><div style="display:flex;flex-direction:column;gap:16px"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("calendar",14)+'</span>스마트 배포 예약 일정 수립</h3><span class="ex">예시 기능</span></div><p class="d">배포 예정 날짜와 시간을 기록해 둡니다. 예약 시간에 자동으로 전송되지는 않습니다.</p>'
     + '<div class="g2" style="gap:16px"><div><label class="dlab" for="s-date">배포 시작 날짜</label><input class="inp" id="s-date" type="date" data-sf="date" value="'+esc(sh.date)+'"></div><div><label class="dlab" for="s-time">배포 시작 시간</label><input class="inp" id="s-time" type="time" data-sf="time" value="'+esc(sh.time)+'"></div></div></div>'
     + '<div><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px;min-height:40px;box-shadow:0 4px 14px rgba(45,127,249,.3)" data-act="save-share">저장</button></div></div></div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("trending",14)+'</span>배포 성과 리포트</h3><span class="ex">예시 데이터 · 실제 측정값 아님</span></div><p class="d">아래 숫자는 화면 구성을 보여 주기 위한 예시입니다. 실제 조회수나 성과가 아닙니다.</p>'
-    + '<div class="g2"><div class="stat"><span style="font-size:10px;color:var(--mu);letter-spacing:.1em;font-weight:900">누적 조회수 (예시)</span><div class="row" style="align-items:baseline;gap:8px"><span class="n mono">238,770</span><span style="font-size:10px;color:var(--mu);font-weight:700">글로벌 스트리밍 합산</span></div><div class="up">▲ 7.8%&nbsp;<span style="font-size:10px;color:var(--mu);font-weight:400">(지난 주 대비)</span></div></div>'
-    + '<div style="background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:16px"><span style="font-size:10px;color:var(--mu);display:block;letter-spacing:.1em;font-weight:900;margin-bottom:8px">국가별 분포 (예시)</span><table class="ct"><thead><tr><th>국가</th><th style="text-align:right">조회수</th><th style="text-align:right">비율</th></tr></thead><tbody>'+ct+'</tbody></table></div></div></div></div>';
+    + '</div>';
 }
 function viewMy(){
   const acct = accounts()[S.user] || {};
   const list = mine().map(function(p){
     const n = p.lines.length, d = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
-    return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--bl)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'[편집]</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
+    return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--blt)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'[편집]</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
   }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 프로젝트가 없습니다.</p>';
   const engine = ui.engine==="server"
     ? '<p class="d">이 주소에서는 서버에 보관된 키로 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>가 번역합니다. 키가 브라우저로 전달되지 않으므로 따로 넣을 필요가 없습니다.</p>'
     : ui.engine==="claude"
     ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
     : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다. 저장한 키는 화면에 다시 표시하지 않습니다. 다른 사람이 이 컴퓨터를 쓰기 전에는 키를 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
-  return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보 및 북마크</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--bl);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
-    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--bl)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--bl);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
-    + '<div class="g2"><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("bookmark")+'</span>북마크 자료 리스트 (2)</h4><span class="ex">예시</span></div><div style="display:flex;flex-direction:column;gap:10px"><div class="item"><div><small>영화 · 스릴러</small><h5>기생충</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div><div class="item"><div><small>영화 · SF</small><h5>인터스텔라</h5></div><span style="color:var(--mu);display:flex">'+ic("arrow-right",16,"arr")+'</span></div></div></div>'
-    + '<div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--bl);display:flex">'+ic("video")+'</span>내 프로젝트 관리 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
+  return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--blt);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
+    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--blt)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
+    + '<div><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--blt);display:flex">'+ic("video")+'</span>내 프로젝트 관리 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
 }
 
 function render(){
