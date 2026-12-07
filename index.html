@@ -215,6 +215,7 @@ tr:hover .del,.del:focus-visible{opacity:1}
 .cell:hover:not(:disabled){border-color:var(--bl);background:var(--bg)}
 .cell:disabled{opacity:1}
 .cell p{margin:0;font-weight:500;line-height:1.625;white-space:pre-line}
+.cell p.lw{margin-top:6px;font-size:11px;font-weight:700;color:#F5B94A}
 .cell .bt{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(42,42,46,.9);color:var(--mu);font-size:11px;font-weight:400}
 .cell .bt b{color:var(--blt);font-weight:700;font-size:9px;letter-spacing:.05em;margin-right:6px}
 .cell .hv{font-size:9px;color:var(--mu);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px;margin-top:6px;font-weight:700}
@@ -817,6 +818,7 @@ function termsHTML(p){
     + (rows || '<p class="terms-e">아직 정해 둔 호칭·용어가 없습니다. ‘AI 추천 받기’를 눌러 보세요.</p>')
     + '</div>';
 }
+function lenWarn(t){ t = String(t||""); if(!t.trim()) return ""; const rows = t.split("\n"); const mx = Math.max.apply(null, rows.map(function(r){ return r.length; })); if(rows.length>2) return "길이 확인 · "+rows.length+"줄 (권장 2줄 이하)"; if(mx>42) return "길이 확인 · 한 줄 "+mx+"자 (권장 42자 이하)"; return ""; }
 async function extractLines(p){
   if(ui.running) return;
   if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
@@ -882,12 +884,13 @@ function cellHTML(l, lang){
   if(c.busy) return '<button type="button" class="cell busy" disabled><span class="pulse" style="display:block"><span class="ld"><i class="ping"></i>AI 번역 중...</span><span class="sk" style="display:block"></span></span></button>';
   if(c.err && !c.tr) return '<button type="button" class="cell bad" data-act="re" data-id="'+l.id+'">'+esc(c.err)+'</button>';
   if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
-  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
+  const lw = lenWarn(c.tr);
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
 }
 function barHTML(p){
   const run = !!ui.running, lang = p.lang;
   const pending = p.lines.some(function(l){ return l.src.trim() && !cellOf(l,lang).tr; });
-  return '<button type="button" class="tb amber" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'시나리오에서 대사 추출</button>'
+  return '<button type="button" class="tb '+(p.lines.length?"ghost":"amber")+'" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'시나리오에서 대사 추출</button>'
     + '<button type="button" class="tb ghost" data-act="all"'+(run?" disabled":"")+'>'+ic("refresh",12,run&&ui.running!=="extract"?"spin":"")+'전체 재번역 가동</button>'
     + '<button type="button" class="tb blue" data-act="go"'+((run||!pending)?" disabled":"")+'>'+ic("sparkles",14,run&&ui.running!=="extract"?"spin":"")+(pending?"남은 줄 번역":"번역 완료")+'</button>';
 }
@@ -909,7 +912,7 @@ function viewEditor(){
       + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span class="mono" style="font-size:10px;color:var(--mu)">영상 없음 · 자막만 작업 가능</span></div></div>';
   return '<div class="diag mono" id="diag">AI 엔진: '+esc(engineLabel())+'</div><div class="ed">'
     + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--blt);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"영상 미등록"))+'</b></div><span class="tag mono" style="font-size:10px">'+(m?"PREVIEW":"NO VIDEO")+'</span></div>'+stage+'</div>'
-    + '<div class="card ctx"><span>시네마틱 번역 문맥 정보</span><div><h5>스토리 시나리오 요약</h5><p>'+(esc(String(p.scenario||"").slice(0,900))||"등록된 시나리오가 없습니다.")+'</p></div><div><h5>등장 인물 관계 매트릭스</h5><p class="box">'+(esc(p.chars)||"등록된 인물 정보가 없습니다.")+'</p></div></div></div>'
+    + '<div class="card ctx"><span>시네마틱 번역 문맥 정보</span><div><h5>스토리 시나리오 요약</h5><p>'+(esc(String(p.scenario||"").slice(0,900))||"등록된 시나리오가 없습니다.")+'</p></div><div><h5>등장 인물 관계 매트릭스</h5><p class="box">'+(esc(p.chars)||"등록된 인물 정보가 없습니다. 위 ‘맥락 정보’를 펼쳐 인물 관계와 말투를 적으면 호칭과 말투를 거기에 맞춥니다.")+'</p></div></div></div>'
     + '<div class="card ed-r"><div class="con"><div class="con-a"><div><h3>자막 에디터 콘솔</h3><p>CONTEXTUAL TRANSLATION WORKSPACE</p></div>'
     + '<div class="row" style="gap:8px;align-items:flex-end"><div><label class="slab" for="e-proj">PROJECT</label><select class="ssel" id="e-proj" data-act-change="proj">'+projOpts()+'</select></div><div><label class="slab" for="e-lang">TARGET LANG</label><select class="ssel" id="e-lang" data-act-change="tlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),lang)+'</select></div></div></div>'
     + '<div class="con-b"><div class="row" style="gap:10px"><span style="font-size:12px;font-weight:700;color:var(--mu)">인물관계도 맥락 ON/OFF</span><button type="button" class="toggle'+(p.ctx?" on":"")+'" data-act="ctx" aria-pressed="'+!!p.ctx+'" aria-label="인물관계도 맥락 사용"><span></span></button><span style="font-size:10px;font-weight:700;color:'+(p.ctx?"var(--bl)":"var(--mu)")+'">'+(p.ctx?"맥락 엔진 활성":"맥락 없이 번역")+'</span></div><div class="row" id="bar" style="gap:8px;flex-wrap:wrap">'+barHTML(p)+'</div></div></div>'
@@ -1096,7 +1099,7 @@ document.addEventListener("click", function(ev){
   else if(a==="fold-terms"){ ui.termsOpen = !ui.termsOpen; render(); }
   else if(a==="go"){ const todo = p.lines.filter(function(l){ return l.src.trim() && !cellOf(l,p.lang).tr; }).map(function(l){return l.id;}); translate(p, p.lang, todo.length && todo.length<p.lines.length ? todo : null); }
   else if(a==="all") translate(p, p.lang, null);
-  else if(a==="extract") extractLines(p);
+  else if(a==="extract"){ if(p && (p.lines||[]).length && ui.confirmEx!==p.id){ ui.confirmEx = p.id; toast("지금 있는 대사 "+p.lines.length+"줄과 시간이 새로 추출한 내용으로 바뀝니다. 계속하려면 한 번 더 눌러 주세요."); setTimeout(function(){ ui.confirmEx = null; }, 6000); return; } ui.confirmEx = null; extractLines(p); }
   else if(a==="terms-ai") suggestTerms(p, p.lang, false);
   else if(a==="term-add"){ const l = termsOf(p,p.lang); l.push({id:l.reduce(function(m,t){return Math.max(m,t.id);},0)+1, ko:"", to:"", why:"", alt:"", altWhy:"", ok:false, mine:true}); p.termsStale = true; ui.termsOpen = true; save(); render(); const x = document.querySelectorAll('[data-tf="ko"]'); if(x.length) x[x.length-1].focus(); }
   else if(a==="term-del"){ p.terms[p.lang] = termsOf(p,p.lang).filter(function(t){ return t.id!==Number(b.dataset.id); }); p.termsStale = true; save(); render(); }
