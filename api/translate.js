@@ -3,6 +3,7 @@
 // 브라우저는 이 주소로 프롬프트만 보내고, 키는 브라우저로 전달되지 않습니다.
 
 const DEFAULT_MODEL = "gemini-3.6-flash";
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
 const MAX_PROMPT = 60000; // 한 번에 받을 프롬프트 최대 글자 수
 
 function allowedOrigin(origin, host) {
@@ -49,15 +50,19 @@ module.exports = async function handler(req, res) {
     generationConfig: { responseMimeType: "application/json" }
   });
 
-  let r, text = "";
-  for (let attempt = 0; ; attempt++) {
+  // 모델이 혼잡(503)하거나 없으면(404) 다음 모델로 넘어갑니다.
+  const models = [model].concat(FALLBACK_MODELS.filter(function (m) { return m !== model; }));
+  let r, text = "", used = model;
+  for (let i = 0; i < models.length; i++) {
+    used = models[i];
+    const u = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(used) + ":generateContent";
     try {
-      r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: payload });
+      r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: payload });
     } catch (e) {
       return res.status(502).json({ error: "upstream_unreachable" });
     }
-    if ((r.status === 429 || r.status === 500 || r.status === 503) && attempt < 2) {
-      await new Promise(function (ok) { setTimeout(ok, [2500, 6000][attempt]); });
+    if ((r.status === 429 || r.status === 500 || r.status === 503 || r.status === 404) && i < models.length - 1) {
+      await new Promise(function (ok) { setTimeout(ok, 800); });
       continue;
     }
     break;
@@ -74,5 +79,6 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     return res.status(502).json({ error: "bad_upstream_response" });
   }
-  return res.status(200).json({ text: text, model: model });
+  return res.status(200).json({ text: text, model: used });
 };
+module.exports.config = { maxDuration: 60 };
