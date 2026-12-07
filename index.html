@@ -215,6 +215,11 @@ tr:hover .del,.del:focus-visible{opacity:1}
 .cell:hover:not(:disabled){border-color:var(--bl);background:var(--bg)}
 .cell:disabled{opacity:1}
 .cell p{margin:0;font-weight:500;line-height:1.625;white-space:pre-line}
+.cell.ed{border-color:var(--bl)}
+.tr-in{width:100%;background:var(--bg);color:var(--fg);border:1px solid rgba(42,42,46,.9);border-radius:4px;padding:8px;font:inherit;font-size:12px;line-height:1.6;resize:vertical}
+.tr-ed{margin-top:6px;min-height:24px;padding:2px 8px;background:none;border:1px solid rgba(42,42,46,.9);border-radius:4px;color:var(--mu);font-size:10px;font-weight:700;transition:all .2s}
+.tr-ed:hover:not(:disabled){color:var(--blt);border-color:var(--bl)}
+.mini.gray{background:none;color:var(--mu);border-color:rgba(42,42,46,.9)}
 .cell p.lw{margin-top:6px;font-size:11px;font-weight:700;color:#F5B94A}
 .cell .bt{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(42,42,46,.9);color:var(--mu);font-size:11px;font-weight:400}
 .cell .bt b{color:var(--blt);font-weight:700;font-size:9px;letter-spacing:.05em;margin-right:6px}
@@ -727,6 +732,13 @@ function chunks(a){ const o=[]; for(let i=0;i<a.length;i+=CHUNK) o.push(a.slice(
 function termsOf(p, lang){ if(!p.terms) p.terms = {}; if(!p.terms[lang]) p.terms[lang] = []; return p.terms[lang]; }
 function ctxOf(p, lang){ return {lang:lang, glossary:termsOf(p,lang).filter(function(t){ return String(t.ko||"").trim() && String(t.to||"").trim(); }).map(function(t){ return {src:t.ko, dst:t.to}; }), synopsis:String(p.scenario||"").slice(0,6000), relations:String(p.chars||"")}; }
 
+async function backOne(p, lang, l){
+  if(ui.running || !engineReady()){ toast("고친 내용을 저장했습니다."); return; }
+  ui.running = true; paint();
+  try{ const out = await ask(promptBack(lang, [{id:l.id, tr:cellOf(l,lang).tr}])); (out||[]).forEach(function(o){ if(String(o.id)===String(l.id) && o.k!=null) cellOf(l,lang).bt = String(o.k).trim(); }); toast("고친 내용을 저장하고 역번역을 새로 받았습니다."); }
+  catch(e){ toast("고친 내용은 저장했습니다. 역번역은 받지 못했습니다."); }
+  finally{ ui.running = false; save(); paint(); }
+}
 async function translate(p, lang, ids){
   if(ui.running) return;
   if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
@@ -737,7 +749,7 @@ async function translate(p, lang, ids){
   ui.running = true; ui.err = null; if(!ids && p.termsStale){ p.termsStale = false; const ts = document.querySelector(".terms-s"); if(ts) ts.remove(); } if(p.seeded){ p.seeded = false; const sn = $("seednote"); if(sn) sn.remove(); }
   targets.forEach(function(l){ const c = cellOf(l,lang); c.busy = true; c.err = ""; });
   paint();
-  const apply = function(out){ (out||[]).forEach(function(o){ const l = p.lines.find(function(x){ return String(x.id)===String(o.id); }); const t = o.t!=null ? o.t : o.tr; if(l && t!=null && targets.indexOf(l)>=0){ const c = cellOf(l,lang); c.tr = String(t).trim(); c.bt = ""; c.busy = false; c.pendingBack = true; } }); };
+  const apply = function(out){ (out||[]).forEach(function(o){ const l = p.lines.find(function(x){ return String(x.id)===String(o.id); }); const t = o.t!=null ? o.t : o.tr; if(l && t!=null && targets.indexOf(l)>=0){ const c = cellOf(l,lang); c.tr = String(t).trim(); c.bt = ""; c.busy = false; c.pendingBack = true; delete c.mine; } }); };
   try{
     if(ids && ids.length===1){
       const view = all.map(function(l){ return {id:l.id, speaker:l.speaker, src:l.src, tr:cellOf(l,lang).tr}; });
@@ -885,7 +897,8 @@ function cellHTML(l, lang){
   if(c.err && !c.tr) return '<button type="button" class="cell bad" data-act="re" data-id="'+l.id+'">'+esc(c.err)+'</button>';
   if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
   const lw = lenWarn(c.tr);
-  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>';
+  if(ui.editId===l.id) return '<div class="cell ed"><textarea class="tr-in" id="tr-in" rows="3" aria-label="번역 자막 직접 수정">'+esc(c.tr)+'</textarea><div class="row" style="gap:6px;margin-top:8px"><button type="button" class="mini" data-act="tr-save" data-id="'+l.id+'">저장</button><button type="button" class="mini gray" data-act="tr-cancel">취소</button></div></div>';
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>'+'<button type="button" class="tr-ed" data-act="tr-edit" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'>'+(c.mine?"직접 고침 · ":"")+'직접 고치기</button>';
 }
 function barHTML(p){
   const run = !!ui.running, lang = p.lang;
@@ -922,7 +935,7 @@ function viewEditor(){
     + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
     + '<div class="btnote">'+ic("refresh",12)+'<span><strong>AI 번역은 틀릴 수 있습니다.</strong> 내보내기 전에 역번역으로 뜻을 확인해 주세요. 역번역은 번역문을 한국어로 그대로 되옮긴 뜻 확인용이라 말투가 딱딱할 수 있습니다.</span></div>'
     + '<div id="err">'+errHTML()+'</div>'
-    + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역 · 직접 고치기 가능)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
     + '<div class="ed-f mono" id="edf">'+footHTML(p)+'</div></div></div>';
 }
@@ -1105,6 +1118,9 @@ document.addEventListener("click", function(ev){
   else if(a==="term-del"){ p.terms[p.lang] = termsOf(p,p.lang).filter(function(t){ return t.id!==Number(b.dataset.id); }); p.termsStale = true; save(); render(); }
   else if(a==="term-ok"){ const t = termsOf(p,p.lang).find(function(x){ return x.id===Number(b.dataset.id); }); if(t){ t.ok = !t.ok; save(); render(); } }
   else if(a==="term-swap"){ const t = termsOf(p,p.lang).find(function(x){ return x.id===Number(b.dataset.id); }); if(t && t.alt){ const o = {to:t.to, why:t.why}; t.to = t.alt; t.why = t.altWhy; t.alt = o.to; t.altWhy = o.why; t.ok = false; p.termsStale = true; save(); render(); } }
+  else if(a==="tr-edit"){ if(ui.running) return; ui.editId = Number(b.dataset.id); paint(); const x = $("tr-in"); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } }
+  else if(a==="tr-cancel"){ ui.editId = null; paint(); }
+  else if(a==="tr-save"){ const l = p && p.lines.find(function(x){ return x.id===Number(b.dataset.id); }); const v = String(($("tr-in")||{}).value||"").trim(); ui.editId = null; if(l && v && v!==cellOf(l,p.lang).tr){ const c = cellOf(l,p.lang); c.tr = v; c.bt = ""; c.mine = true; p.updated = Date.now(); save(); paint(); backOne(p, p.lang, l); } else paint(); }
   else if(a==="re"){ if(!ui.running) translate(p, p.lang, [Number(b.dataset.id)]); }
   else if(a==="add-line"){ const last = p.lines[p.lines.length-1]; const t = last ? (last.tout||last.tin)+0.5 : 1; p.lines.push({id:p.lines.reduce(function(m,l){return Math.max(m,l.id);},0)+1, tin:t, tout:t+3, speaker:"", src:"", T:{}}); save(); render(); const rows = document.querySelectorAll("textarea.src"); if(rows.length) rows[rows.length-1].focus(); }
   else if(a==="del-line"){ if(ui.running) return; p.lines = p.lines.filter(function(l){ return l.id!==Number(b.dataset.id); }); save(); render(); }
