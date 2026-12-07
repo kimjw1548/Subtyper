@@ -320,8 +320,10 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 /* 시작 화면·사용법 */
 .lp{min-height:var(--ah,100vh);display:flex;flex-direction:column;min-width:1200px}
 .lp-hero{position:relative;height:var(--ah,100vh);min-height:760px;display:flex;flex-direction:column;overflow:hidden}
-.lp-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.55) 0%,rgba(5,8,14,.35) 40%,rgba(10,10,11,.92) 88%,var(--bg) 100%),url(hero.jpg) center top/cover no-repeat;animation:lpzoom 30s ease-in-out infinite alternate}
-@keyframes lpzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.lp-bg{position:absolute;inset:0;background:radial-gradient(900px 520px at 22% 18%,rgba(45,127,249,.42),transparent 62%),radial-gradient(760px 520px at 82% 30%,rgba(124,92,255,.34),transparent 60%),radial-gradient(900px 480px at 55% 96%,rgba(20,184,166,.22),transparent 62%),linear-gradient(180deg,#070b16 0%,#0a0f1f 55%,var(--bg) 100%);animation:lpglow 16s ease-in-out infinite alternate}
+.lp-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%)}
+.lp-bg::after{content:"";position:absolute;left:50%;top:50%;width:1180px;height:750px;transform:translate(-50%,-45.5%);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 45%);box-shadow:0 40px 120px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+@keyframes lpglow{from{filter:hue-rotate(0deg) brightness(1)}to{filter:hue-rotate(-18deg) brightness(1.12)}}
 .lp-top{position:relative;padding:24px 48px}
 .lp-mid{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:0 24px}
 .lp-pill{font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
