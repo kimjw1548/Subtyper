@@ -484,8 +484,9 @@ function promptTranslate(p, lines, limit, useContext, only){
   s += "\nReply with exactly one JSON array and nothing else: no explanation, no notes, no code fence. One object per requested line: [{\"id\":1,\"t\":\"subtitle text\"}]";
   return s;
 }
-function promptBack(lang, lines){
-  return "Below are "+LANGS[lang].en+" film subtitles. Translate each one back into Korean as literally as you can.\n"
+function promptBack(lang, lines, names){
+  const nm = (names||[]).filter(function(n){ return n && n.src && n.dst; }).map(function(n){ return "- "+n.dst+" => "+n.src; }).join("\n");
+  return (nm ? "Spelling of names and terms in Korean (use these spellings when the subtitle contains the left side):\n"+nm+"\n\n" : "") + "Below are "+LANGS[lang].en+" film subtitles. Translate each one back into Korean as literally as you can.\n"
     + "- Do not improve, smooth or guess the original. Translate exactly what the subtitle says.\n"
     + "- Make pronoun gender explicit (he/him → 그(남자), she/her → 그녀(여자)).\n"
     + "- Keep forms of address and kinship words as the subtitle has them.\n"
@@ -734,10 +735,10 @@ function ctxOf(p, lang){ return {lang:lang, glossary:termsOf(p,lang).filter(func
 
 async function backOne(p, lang, l){
   if(ui.running || !engineReady()){ toast("고친 내용을 저장했습니다."); return; }
-  ui.running = true; paint();
-  try{ const out = await ask(promptBack(lang, [{id:l.id, tr:cellOf(l,lang).tr}])); (out||[]).forEach(function(o){ if(String(o.id)===String(l.id) && o.k!=null) cellOf(l,lang).bt = String(o.k).trim(); }); toast("고친 내용을 저장하고 역번역을 새로 받았습니다."); }
+  ui.running = true; cellOf(l,lang).btBusy = true; paint();
+  try{ const out = await ask(promptBack(lang, [{id:l.id, tr:cellOf(l,lang).tr}], ctxOf(p,lang).glossary)); (out||[]).forEach(function(o){ if(String(o.id)===String(l.id) && o.k!=null) cellOf(l,lang).bt = String(o.k).trim(); }); toast("고친 내용을 저장하고 역번역을 새로 받았습니다."); }
   catch(e){ toast("고친 내용은 저장했습니다. 역번역은 받지 못했습니다."); }
-  finally{ ui.running = false; save(); paint(); }
+  finally{ delete cellOf(l,lang).btBusy; ui.running = false; save(); paint(); }
 }
 async function translate(p, lang, ids){
   if(ui.running) return;
@@ -763,7 +764,7 @@ async function translate(p, lang, ids){
     }
     const done = targets.filter(function(l){ return cellOf(l,lang).pendingBack; });
     for(const part of chunks(done)){
-      const out = await ask(promptBack(lang, part.map(function(l){ return {id:l.id, tr:cellOf(l,lang).tr}; })));
+      const out = await ask(promptBack(lang, part.map(function(l){ return {id:l.id, tr:cellOf(l,lang).tr}; }), ctxOf(p,lang).glossary));
       (out||[]).forEach(function(o){ const l = p.lines.find(function(x){ return String(x.id)===String(o.id); }); if(l && o.k!=null) cellOf(l,lang).bt = String(o.k).trim(); });
       paint();
     }
@@ -898,7 +899,7 @@ function cellHTML(l, lang){
   if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
   const lw = lenWarn(c.tr);
   if(ui.editId===l.id) return '<div class="cell ed"><textarea class="tr-in" id="tr-in" rows="3" aria-label="번역 자막 직접 수정">'+esc(c.tr)+'</textarea><div class="row" style="gap:6px;margin-top:8px"><button type="button" class="mini" data-act="tr-save" data-id="'+l.id+'">저장</button><button type="button" class="mini gray" data-act="tr-cancel">취소</button></div></div>';
-  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':"")+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>'+'<button type="button" class="tr-ed" data-act="tr-edit" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'>'+(c.mine?"직접 고침 · ":"")+'직접 고치기</button>';
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':(c.btBusy?'<p class="bt pulse"><b>역번역 받는 중…</b></p>':""))+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>'+'<button type="button" class="tr-ed" data-act="tr-edit" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'>'+(c.mine?"직접 고침 · ":"")+'직접 고치기</button>';
 }
 function barHTML(p){
   const run = !!ui.running, lang = p.lang;
