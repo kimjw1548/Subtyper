@@ -319,14 +319,24 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 
 /* 시작 화면·사용법 */
 .lp{min-height:var(--ah,100vh);display:flex;flex-direction:column;min-width:1200px}
-.lp-top{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid var(--br)}
-.lp-hero{text-align:center;padding:72px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.lp-pill{font-size:12px;font-weight:700;color:var(--blt);background:rgba(45,127,249,.12);border:1px solid rgba(45,127,249,.35);padding:6px 14px;border-radius:999px}
-.lp-hero h1{margin:0;font-size:46px;letter-spacing:-.03em;line-height:1.2;font-weight:700}
-.lp-hero p{margin:0;color:var(--mu);font-size:16px;line-height:1.7}
-.lp-cta{display:flex;gap:12px;margin-top:10px}
-.lp-cta .btn-p{padding:14px 28px;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(45,127,249,.3)}
-.lp-sm{font-size:12px;color:var(--mu)}
+.lp-hero{position:relative;height:var(--ah,100vh);min-height:760px;display:flex;flex-direction:column;overflow:hidden}
+.lp-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.55) 0%,rgba(5,8,14,.35) 40%,rgba(10,10,11,.92) 88%,var(--bg) 100%),url(hero.jpg) center top/cover no-repeat;animation:lpzoom 30s ease-in-out infinite alternate}
+@keyframes lpzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.lp-top{position:relative;padding:24px 48px}
+.lp-mid{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:0 24px}
+.lp-pill{font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.lp-mid h1{margin:0;font-size:64px;letter-spacing:-.035em;line-height:1.15;font-weight:700;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.lp-mid p{margin:0;color:rgba(255,255,255,.85);font-size:17px;line-height:1.7;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.lp-go{margin-top:8px;padding:16px 34px;font-size:15px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(45,127,249,.45)}
+.lp-sub{position:relative;height:120px;margin-bottom:34px}
+.lp-line{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:lpline 12s infinite}
+.lp-line.l1{animation-delay:4s}.lp-line.l2{animation-delay:8s}
+@keyframes lpline{0%{opacity:0;transform:translateY(6px)}4%,29%{opacity:1;transform:none}33%,100%{opacity:0}}
+.lp-line small{font-size:13px;color:rgba(255,255,255,.7)}
+.lp-line b{font-size:26px;font-weight:600;color:#fff;text-shadow:0 2px 4px #000,0 0 14px rgba(0,0,0,.9)}
+.lp-line em{font-style:normal;font-size:12px;color:#9cc4ff;background:rgba(10,14,22,.6);border:1px solid rgba(107,166,255,.35);padding:4px 12px;border-radius:999px}
+.lp-credit{position:absolute;right:48px;bottom:16px;font-size:11px;color:rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:reduce){.lp-bg{animation:none}.lp-line{animation:none}.lp-line.l0{opacity:1}}
 .lp-sec{width:1100px;margin:0 auto;padding:28px 0}
 .lp-sec h2{font-size:22px;margin:0 0 6px;font-weight:700}
 .lp-d{color:var(--mu);font-size:13px;margin:0 0 18px}
@@ -581,7 +591,7 @@ function enter(id){
   S.user = id;
   S.projects.forEach(function(p){ if(!p.owner) p.owner = id; });
   if(!mine().length){ const sp = seedProject(); sp.owner = id; S.projects.push(sp); }
-  S.cur = (P()||{}).id || null; S.view = S.seenGuide ? "create" : "guide"; S.seenGuide = true;
+  S.cur = (P()||{}).id || null; S.view = "create";
   ui.auth = newAuth(); ui.form = newForm(); ui.err = null;
   save(); render(); $("app").scrollTo(0,0);
 }
@@ -918,12 +928,13 @@ function notesHTML(){
   return NOTES.map(function(n){ const t = n[0]==="AI로 보내는 내용" ? "번역할 때 대사와 인물 설명이 "+engineWord()+"로 전송됩니다." : n[1]; return '<div class="lp-note"><b>'+n[0]+'</b><p>'+t+'</p></div>'; }).join("");
 }
 function viewHome(){
-  return '<div class="lp"><header class="lp-top"><div class="logo" style="padding:0;border:0"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div><button type="button" class="back" data-act="auth-tab" data-v="in">로그인</button></header>'
-    + '<section class="lp-hero"><span class="lp-pill">영화 창작자를 위한 AI 자막 번역</span><h1 class="disp">호칭은 정한 대로,<br>뜻은 역번역으로 확인</h1><p>한국어 대본을 넣으면 영어 자막을 만들어 드려요.<br>외국어를 몰라도 뜻이 맞는지 한국어로 다시 확인할 수 있어요.</p>'
-    + '<div class="lp-cta"><button type="button" class="btn-p" data-act="auth-tab" data-v="in">로그인 · 회원가입'+ic("arrow-right",16,"",2.5)+'</button></div>'
-    + '</section>'
-    + '<section class="lp-sec"><h2 class="disp">이런 결과가 나와요</h2>'+exampleHTML()+'</section>'
-    + '<section class="lp-sec"><h2 class="disp">이렇게 쓰세요</h2><p class="lp-d">다섯 단계면 영어 자막 파일까지 받을 수 있습니다.</p><div class="lp-steps">'+stepsHTML(false)+'</div></section>'
+  return '<div class="lp"><section class="lp-hero"><div class="lp-bg" aria-hidden="true"></div>'
+    + '<header class="lp-top"><div class="logo" style="padding:0;border:0"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1></div></div></header>'
+    + '<div class="lp-mid"><span class="lp-pill">영화 창작자를 위한 AI 자막 번역</span><h1 class="disp">호칭은 정한 대로,<br>뜻은 역번역으로 확인</h1><p>한국어 대본을 넣으면 영어 자막을 만들어 드려요.<br>외국어를 몰라도 뜻이 맞는지 한국어로 다시 확인할 수 있어요.</p>'
+    + '<button type="button" class="btn-p lp-go" data-act="auth-tab" data-v="in">로그인 · 회원가입'+ic("arrow-right",16,"",2.5)+'</button></div>'
+    + '<div class="lp-sub" aria-label="번역 예시">'+EXAMPLE.map(function(r,i){ return '<div class="lp-line l'+i+'"><small>'+esc(r[1])+'</small><b>'+esc(r[2]).replace(/\n/g," ")+'</b><em>역번역 · '+esc(r[3])+'</em></div>'; }).join("")+'</div>'
+    + '<span class="lp-credit">〈나루와 상이〉 S#7 · 실제 번역 결과</span></section>'
+    + '<section class="lp-sec"><h2 class="disp">이렇게 쓰세요</h2><div class="lp-steps">'+stepsHTML(false)+'</div></section>'
     + '<section class="lp-sec"><h2 class="disp">쓰기 전에 알아 두세요</h2><div class="lp-notes">'+notesHTML()+'</div></section>'
     + '<footer class="lp-foot"><span>© 2026 Subtyper Inc. All rights reserved.</span><span class="row" style="gap:16px"><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">이용약관</button><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">개인정보 처리방침</button></span></footer></div>';
 }
@@ -947,7 +958,7 @@ function shell(body){
     const on = S.view===n[0];
     return '<button type="button" data-act="nav" data-v="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':'')+'>'+ic(n[1],16,"",on?2.5:2)+'<span>'+TITLES[n[0]]+'</span>'+(on?'<span class="dot"></span>':'')+'</button>';
   }).join("");
-  return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div>'
+  return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1></div></div>'
     + '<p class="side-h">WORKSPACE MENU</p><nav class="nav" aria-label="작업 메뉴">'+nav+'</nav>'
     + '<div class="side-f"><button type="button" class="logout" data-act="logout">'+ic("log-out")+'<span>로그아웃</span></button></div></aside>'
     + '<div class="wrap"><header class="top"><div class="row" style="gap:12px"><h2 class="disp">'+TITLES[S.view]+'</h2></div>'
