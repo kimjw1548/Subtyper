@@ -596,21 +596,21 @@ function viewLogin(){
       + '<button type="button" class="btn-p auth-go" data-act="auth-tab" data-v="'+a.back+'">닫기</button></div></div>';
   }
   if(a.tab==="up"){
-    return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-top"><button type="button" class="auth-back" data-act="auth-tab" data-v="in">'+ic("arrow-left",18)+'이전 화면</button><span class="auth-tag mono">REGISTRATION</span></div>'
-      + '<div class="auth-ic">'+ic("user-plus",24)+'</div><h1 class="auth-t disp" style="font-size:22px">Platform Sign Up</h1><p class="auth-s g">신규 회원가입 정보 등록</p>'
-      + '<div class="auth-f"><label class="auth-l" for="u-id">아이디 (ID) *</label><input class="auth-i" id="u-id" data-af="uid" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.uid)+'" placeholder="사용할 ID"></div>'
-      + '<div class="auth-f"><label class="auth-l" for="u-pw">비밀번호 (PASSWORD) *</label><input class="auth-i" id="u-pw" data-af="upw" type="password" autocomplete="new-password" value="'+esc(a.upw)+'" placeholder="비밀번호 설정"></div>'
-      + '<div class="auth-f"><label class="auth-l" for="u-em">이메일 (EMAIL) *</label><input class="auth-i" id="u-em" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="example@mail.com"></div>'
-      + '<div class="auth-f"><label class="auth-l" for="u-ph">전화번호 (PHONE) *</label><input class="auth-i" id="u-ph" data-af="phone" type="tel" autocomplete="tel" inputmode="numeric" value="'+esc(a.phone)+'" placeholder="예: 01012345678"></div>'
+    return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-top"><button type="button" class="auth-back" data-act="auth-tab" data-v="in">'+ic("arrow-left",18)+'이전 화면</button></div>'
+      + '<div class="auth-ic">'+ic("user-plus",24)+'</div><h1 class="auth-t disp" style="font-size:22px">회원가입</h1><p class="auth-s g">아이디와 연락처를 적어 주세요</p>'
+      + '<div class="auth-f"><label class="auth-l" for="u-id">아이디 *</label><input class="auth-i" id="u-id" data-af="uid" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.uid)+'" placeholder="사용할 아이디"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-pw">비밀번호 *</label><input class="auth-i" id="u-pw" data-af="upw" type="password" autocomplete="new-password" value="'+esc(a.upw)+'" placeholder="비밀번호 설정"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-em">이메일 *</label><input class="auth-i" id="u-em" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="example@mail.com"></div>'
+      + '<div class="auth-f"><label class="auth-l" for="u-ph">전화번호 *</label><input class="auth-i" id="u-ph" data-af="phone" type="tel" autocomplete="tel" inputmode="numeric" value="'+esc(a.phone)+'" placeholder="예: 01012345678"></div>'
       + '<div class="auth-ag"><div><label><input type="checkbox" data-ac="t1"'+(a.t1?" checked":"")+'><span>서비스 이용약관 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">자세히 보기</button></div>'
       + '<div><label><input type="checkbox" data-ac="t2"'+(a.t2?" checked":"")+'><span>개인정보 처리방침 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">자세히 보기</button></div></div>'
       + err + '<button type="submit" class="btn-p auth-go">회원가입 완료</button></form></div>';
   }
-  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s" style="margin-bottom:10px">GLOBAL SUBTITLE AUTOMATION PLATFORM</p><p class="auth-v">독립 창작자가 작품의 맥락(인물 관계·말투·호칭)이 반영된 번역 자막을 얻고,<br>외국어를 몰라도 역번역으로 뜻을 확인한 뒤 내보냅니다.</p>'
-    + '<div class="auth-f"><label class="auth-l" for="a-id">'+ic("user",18)+'아이디 (ID)</label><input class="auth-i" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'"></div>'
-    + '<div class="auth-f"><label class="auth-l" for="a-pw">'+ic("lock",18)+'비밀번호 (PASSWORD)</label><input class="auth-i" id="a-pw" data-af="pw" type="password" autocomplete="current-password" value="'+esc(a.pw)+'"></div>'
-    + err + '<button type="submit" class="btn-p auth-go">로그인 (LOGIN)'+ic("arrow-right",18,"",2.5)+'</button>'
-    + '<hr class="auth-hr"><p class="auth-q">계정이 없으신가요? <button type="button" data-act="auth-tab" data-v="up">회원가입 바로가기</button></p><p class="auth-m mono">DEMO · 계정은 이 브라우저에만 저장됩니다</p></form></div>';
+  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s" style="margin-bottom:10px">인디 창작자를 위한 AI 자막 번역</p><p class="auth-v">인물 관계와 호칭을 지킨 영어 자막을 만들고,<br>외국어를 몰라도 역번역으로 뜻을 확인하세요.</p>'
+    + '<div class="auth-f"><label class="auth-l" for="a-id">'+ic("user",18)+'아이디</label><input class="auth-i" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'"></div>'
+    + '<div class="auth-f"><label class="auth-l" for="a-pw">'+ic("lock",18)+'비밀번호</label><input class="auth-i" id="a-pw" data-af="pw" type="password" autocomplete="current-password" value="'+esc(a.pw)+'"></div>'
+    + err + '<button type="submit" class="btn-p auth-go">로그인'+ic("arrow-right",18,"",2.5)+'</button>'
+    + '<hr class="auth-hr"><p class="auth-q">계정이 없으신가요? <button type="button" data-act="auth-tab" data-v="up">회원가입 바로가기</button></p><p class="auth-m">계정과 작업 내용은 이 브라우저에 저장됩니다</p></form></div>';
 }
 function cellOf(l, lang){ if(!l.T) l.T = {}; if(!l.T[lang]) l.T[lang] = {tr:"", bt:""}; return l.T[lang]; }
 function toast(msg){ $("toast").textContent = msg; clearTimeout(ui.toastT); ui.toastT = setTimeout(function(){ $("toast").textContent=""; }, 4200); }
@@ -651,7 +651,7 @@ async function initEngine(){
 function engineReady(){ return ui.engine==="claude" || ui.engine==="server" || (ui.engine==="gemini" && !!gem.key); }
 function prettyModel(m){ return String(m||"").replace(/^gemini-/,"Gemini ").replace(/-/g," ").replace(/\b[a-z]/g,function(c){return c.toUpperCase();}); }
 function engineName(){ return ui.engine==="claude" ? "Claude" : ui.engine==="server" ? prettyModel(ui.serverModel) : ui.engine==="gemini" ? prettyModel(gem.model) : "확인 중"; }
-function engineLabel(){ return ui.engine==null ? "엔진 확인 중…" : engineName()+(engineReady() ? " Active" : " · 키 필요"); }
+function engineLabel(){ return ui.engine==null ? "엔진 확인 중…" : engineName()+(engineReady() ? " 연결됨" : " · 키 필요"); }
 function salvage(text){
   try{ const v = JSON.parse(String(text)); if(Array.isArray(v)) return v; if(v && typeof v==="object"){ const k = Object.keys(v).find(function(x){return Array.isArray(v[x]);}); if(k) return v[k]; } }catch(e){}
   try{ const v = extractJSON(String(text)); if(Array.isArray(v)) return v; }catch(e){}
@@ -723,8 +723,8 @@ function explain(e){
   if(c==="not_granted") return "Claude 사용을 허용해야 번역할 수 있습니다. 페이지를 새로 열고 허용을 눌러 주세요.";
   if(c==="session_expired") return "로그인이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.";
   if(c==="sampling_disabled" || c==="not_declared" || c==="capability_disabled" || c==="capability_removed") return "이 계정이나 화면에서는 Claude 번역을 쓸 수 없습니다.";
-  if(c==="refused") return "AI가 이 내용의 번역을 거절했습니다. 대사나 맥락 설명을 바꿔서 다시 시도해 주세요.";
-  if(c==="prompt_too_large") return "한 번에 보내기에 내용이 너무 깁니다. 시나리오나 인물 설명을 줄여 주세요.";
+  if(c==="refused") return "AI가 이 내용의 번역을 거절했습니다. 대사나 인물 설명을 바꿔서 다시 시도해 주세요.";
+  if(c==="prompt_too_large") return "한 번에 보내기에 내용이 너무 깁니다. 대본이나 인물 설명을 줄여 주세요.";
   if(c==="invalid_json" || c==="empty_completion" || e instanceof SyntaxError) return "번역 결과를 읽지 못했습니다. 다시 시도해 주세요.";
   return "번역 중 문제가 생겼습니다. 지금까지 한 작업은 그대로 있습니다. 다시 시도해 주세요.";
 }
@@ -780,7 +780,7 @@ async function suggestTerms(p, lang, auto){
   if(ui.running) return false;
   if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return false; }
   const lines = p.lines.filter(function(l){ return l.src.trim(); });
-  if(!lines.length && !String(p.scenario||"").trim()){ toast("대사나 시나리오가 있어야 호칭·용어를 추천할 수 있습니다."); return false; }
+  if(!lines.length && !String(p.scenario||"").trim()){ toast("대사나 대본이 있어야 호칭·용어를 추천할 수 있습니다."); return false; }
   const L = LANGS[lang];
   ui.running = "terms"; ui.err = null; if(!auto) ui.termsOpen = true; render();
   let ok = false;
@@ -826,8 +826,8 @@ function termsHTML(p){
       + '</div>';
   }).join("");
   return '<div class="terms"><div class="terms-h"><span>호칭·용어집 ('+LANGS[lang].name+')</span><div class="row" style="gap:6px"><button type="button" class="mini" data-act="terms-ai"'+(ui.running?" disabled":"")+'>'+ic("sparkles",12,busy?"spin":"")+(busy?"추천하는 중…":(list.length?"AI 추천 다시 받기":"AI 추천 받기"))+'</button><button type="button" class="mini" data-act="term-add">'+ic("plus",12)+'직접 추가</button></div></div>'
-    + '<p class="terms-d">AI가 정한 표기와 이유입니다. 읽고 확인만 누르면 됩니다. 맥락이 켜져 있을 때 모든 대사에 똑같이 적용됩니다.</p>'
-    + (p.termsStale && list.length ? '<p class="terms-s">용어집이 바뀌었습니다. ‘전체 재번역 가동’을 눌러야 번역에 반영됩니다.</p>' : "")
+    + '<p class="terms-d">AI가 정한 표기와 이유입니다. 확인을 누르면 모든 대사에 같은 표기를 씁니다. ‘인물 관계 참고’가 켜져 있을 때 적용됩니다.</p>'
+    + (p.termsStale && list.length ? '<p class="terms-s">용어집이 바뀌었습니다. ‘전체 다시 번역’을 눌러야 번역에 반영됩니다.</p>' : "")
     + (rows || '<p class="terms-e">아직 정해 둔 호칭·용어가 없습니다. ‘AI 추천 받기’를 눌러 보세요.</p>')
     + '</div>';
 }
@@ -835,15 +835,15 @@ function lenWarn(t){ t = String(t||""); if(!t.trim()) return ""; const rows = t.
 async function extractLines(p){
   if(ui.running) return;
   if(!engineReady()){ ui.err = {msg:explain({code:"no_key"})}; paint(); return; }
-  if(!String(p.scenario||"").trim()){ toast("시나리오 극본이 비어 있습니다."); return; }
+  if(!String(p.scenario||"").trim()){ toast("대본이 비어 있습니다."); return; }
   ui.running = "extract"; ui.err = null; paint();
   try{
     const prompt = "아래는 한국어 영상 작품의 시나리오(또는 극본) 텍스트다. 등장인물이 실제로 입으로 말하는 대사만 장면 순서대로 뽑아라.\n- 지문, 해설, 장면 설명, 줄거리 요약은 대사가 아니다. 제외한다.\n- 텍스트에 없는 대사를 지어내지 마라. 대사가 하나도 없으면 빈 배열 []을 돌려준다.\n- 화자를 알 수 없으면 speaker는 빈 문자열로 둔다.\n\n시나리오:\n"+String(p.scenario).slice(0,12000)+"\n\nJSON 배열 하나만 답한다. 설명 금지: [{\"id\":1,\"speaker\":\"화자\",\"ko\":\"대사\"}]";
     let out;
     try{ out = await ask(prompt); }catch(e){ if(e && e.code==="invalid_json" && /\[\s*\]/.test(String(e.text||""))) out = []; else throw e; }
     const items = (out||[]).filter(function(o){ return o && String(o.ko||"").trim(); }).map(function(o){ return {speaker:String(o.speaker||"").trim(), src:String(o.ko).trim(), tin:null}; });
-    if(!items.length){ toast("시나리오에서 대사를 찾지 못했습니다. 아래 ‘대사 줄 추가’로 직접 넣어 주세요."); }
-    else{ p.lines = toLines(items); toast("대사 "+items.length+"줄을 추출했습니다. 시간은 임시값이니 확인해 주세요."); }
+    if(!items.length){ toast("대본에서 대사를 찾지 못했습니다. 아래 ‘대사 줄 추가’로 직접 넣어 주세요."); }
+    else{ p.lines = toLines(items); toast("대사 "+items.length+"줄을 가져왔습니다. 시간은 임시값이니 확인해 주세요."); }
   }catch(e){ ui.err = {msg:explain(e).replace("번역","추출"), more:detail(e)}; }
   finally{ ui.running = false; p.updated = Date.now(); save(); render(); }
 }
@@ -854,10 +854,10 @@ function shell(body){
     const on = S.view===n[0];
     return '<button type="button" data-act="nav" data-v="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':'')+'>'+ic(n[1],16,"",on?2.5:2)+'<span>'+TITLES[n[0]]+'</span>'+(on?'<span class="dot"></span>':'')+'</button>';
   }).join("");
-  return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>Automation Platform</span></div></div>'
+  return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div>'
     + '<p class="side-h">WORKSPACE MENU</p><nav class="nav" aria-label="작업 메뉴">'+nav+'</nav>'
-    + '<div class="sess mono">SESSION ID: <strong>'+esc(S.user)+'</strong></div><div class="side-f"><button type="button" class="logout" data-act="logout">'+ic("log-out")+'<span>로그아웃</span></button></div></aside>'
-    + '<div class="wrap"><header class="top"><div class="row" style="gap:12px"><h2 class="disp">'+TITLES[S.view]+'</h2><div class="sep"></div><span class="lv mono">SECURITY LEVEL v1</span></div>'
+    + '<div class="side-f"><button type="button" class="logout" data-act="logout">'+ic("log-out")+'<span>로그아웃</span></button></div></aside>'
+    + '<div class="wrap"><header class="top"><div class="row" style="gap:12px"><h2 class="disp">'+TITLES[S.view]+'</h2></div>'
     + '<div class="ubadge"><span class="r">창작자</span><span class="n">'+esc(S.user)+'</span><div class="av"></div></div></header>'
     + '<main>'+body+'</main>'
     + '<footer class="foot"><div><span>© 2026 Subtyper Inc. All rights reserved.</span></div></footer></div></div>';
@@ -873,22 +873,22 @@ function viewCreate(){
     const on = f.langs.indexOf(c)>=0;
     return '<button type="button" class="lang'+(on?" on":"")+'" aria-pressed="'+on+'" data-act="lang" data-c="'+c+'"><span>'+LANGS[c].name+'</span>'+(on?ic("check",16,"",3):"")+'</button>';
   }).join("");
-  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--blt)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>대본과 인물 관계를 등록하면, 작품의 맥락이 반영된 번역 자막을 만들고 역번역으로 뜻을 확인할 수 있습니다.</p></div>'
-    + '<div class="engine"><span>AI 번역 엔진</span><span id="engine-label">'+esc(engineLabel())+'</span></div></div>'
+  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--blt)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>대본과 인물 관계를 넣으면 호칭과 말투를 지킨 번역 자막을 만들고, 역번역으로 뜻을 확인할 수 있습니다.</p></div>'
+    + '<div class="engine"><span>번역 엔진</span><span id="engine-label">'+esc(engineLabel())+'</span></div></div>'
     + '<form id="create-form" class="col" style="max-width:none;width:100%" novalidate>'
-    + '<div class="card sec"><h4 class="disp"><span style="color:var(--blt);display:flex">'+ic("film")+'</span>작품 기본 메타데이터 정보</h4><div class="g3">'
+    + '<div class="card sec"><h4 class="disp"><span style="color:var(--blt);display:flex">'+ic("film")+'</span>작품 정보</h4><div class="g3">'
     + '<div><label class="lab" for="c-title">작품 제목 *</label><input class="inp" style="margin-top:8px" id="c-title" data-f="title" type="text" placeholder="예: 캐리비안의 산적들" value="'+esc(f.title)+'"></div>'
     + '<div><label class="lab" for="c-type">작품 유형 *</label><select class="inp" style="margin-top:8px" id="c-type" data-f="type"><option value=""'+(f.type?"":" selected")+'>선택해 주세요</option>'+opts(TYPES,f.type)+'</select></div>'
     + '<div><label class="lab" for="c-genre">작품 장르 *</label><select class="inp" style="margin-top:8px" id="c-genre" data-f="genre"><option value=""'+(f.genre?"":" selected")+'>선택해 주세요</option>'+opts(GENRES,f.genre)+'</select></div></div></div>'
     + '<div class="g2">'
-    + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV 등 (Drag &amp; Drop 가능) · 미리보기 전용")+'</small></div></button>'
-    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">전체 시나리오 극본*</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="작품의 스토리 요약 또는 전체 극본 시나리오 텍스트를 기입해주십시오. ‘화자: 대사’ 형식이나 SRT 자막을 붙여 넣으면 대사 줄로 바로 들어갑니다.">'+esc(f.scenario)+'</textarea></div>'
-    + '<button type="button" class="drop'+(f.poster?" has":"")+'" data-act="pick-poster" data-drop="poster">'+(f.poster?'<img alt="등록한 포스터" src="'+f.poster+'">':ic("image",32,"",2))+'<div><b>썸네일 포스터 이미지 (선택)</b><small>'+(f.poster?"눌러서 다른 이미지로 바꾸기":"JPG, PNG 파일 등록")+'</small></div></button>'
-    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물관계도 / 말투 세부 요약</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="각 인물의 나이, 신분, 관계 구조, 전용 화법 및 번역 시 준수 사항들을 지정하십시오. (예: 무진은 강현에게 칼칼한 반말 투, 강현은 격노한 말투)">'+esc(f.chars)+'</textarea></div>'
+    + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV · 끌어다 놓아도 됩니다")+'</small></div></button>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">대본 *</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="대본이나 줄거리를 붙여 넣으세요. ‘화자: 대사’ 형식이나 SRT 자막이면 대사 줄로 바로 나뉩니다.">'+esc(f.scenario)+'</textarea></div>'
+    + '<button type="button" class="drop'+(f.poster?" has":"")+'" data-act="pick-poster" data-drop="poster">'+(f.poster?'<img alt="등록한 포스터" src="'+f.poster+'">':ic("image",32,"",2))+'<div><b>포스터 이미지 (선택)</b><small>'+(f.poster?"눌러서 다른 이미지로 바꾸기":"JPG, PNG")+'</small></div></button>'
+    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물 관계와 말투 (선택)</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="누가 누구에게 어떤 말투를 쓰는지 적어 주세요. 예: 상이는 춘식에게 존댓말, 춘식은 친할아버지가 아님">'+esc(f.chars)+'</textarea></div>'
     + '</div>'
-    + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--blt)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">자막 생성 언어 (다중 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
-    + '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button type="submit" class="btn-p submit">'+ic("plus",16,"",3)+'영상 자막 생성 가동</button>'
-    + '<p class="hint">* 빈 내용으로 생성 버튼을 누르면 "캐리비안의 산적들" 샘플 프로젝트가 만들어져 바로 번역을 시험해 볼 수 있습니다.</p></div>'
+    + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--blt)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">번역할 언어 (여러 개 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
+    + '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button type="submit" class="btn-p submit">'+ic("plus",16,"",3)+'번역 시작</button>'
+    + '<p class="hint">처음이라면 아무것도 넣지 않고 ‘번역 시작’을 눌러 예시 작품부터 둘러보세요.</p></div>'
     + '</form></div>';
 }
 
@@ -899,19 +899,19 @@ function cellHTML(l, lang){
   if(!c.tr) return '<button type="button" class="cell empty" data-act="re" data-id="'+l.id+'"'+(l.src.trim()?"":" disabled")+'>'+(l.src.trim()?"아직 번역 전입니다. 눌러서 이 문장만 번역":"원본 대사를 먼저 입력하세요")+'</button>';
   const lw = lenWarn(c.tr);
   if(ui.editId===l.id) return '<div class="cell ed"><textarea class="tr-in" id="tr-in" rows="3" aria-label="번역 자막 직접 수정">'+esc(c.tr)+'</textarea><div class="row" style="gap:6px;margin-top:8px"><button type="button" class="mini" data-act="tr-save" data-id="'+l.id+'">저장</button><button type="button" class="mini gray" data-act="tr-cancel">취소</button></div></div>';
-  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':(c.btBusy?'<p class="bt pulse"><b>역번역 받는 중…</b></p>':""))+'<span class="hv">'+ic("refresh",10)+'클릭 시 이 문장만 AI 개별 재번역</span></button>'+'<button type="button" class="tr-ed" data-act="tr-edit" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'>'+(c.mine?"직접 고침 · ":"")+'직접 고치기</button>';
+  return '<button type="button" class="cell" data-act="re" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'><p>'+esc(c.tr)+'</p>'+(lw?'<p class="lw">'+lw+'</p>':"")+(c.bt?'<p class="bt"><b>역번역 · 뜻 확인용</b>'+esc(c.bt)+'</p>':(c.btBusy?'<p class="bt pulse"><b>역번역 받는 중…</b></p>':""))+'<span class="hv">'+ic("refresh",10)+'눌러서 이 줄만 다시 번역</span></button>'+'<button type="button" class="tr-ed" data-act="tr-edit" data-id="'+l.id+'"'+(ui.running?" disabled":"")+'>'+(c.mine?"직접 고친 줄 · 다시 고치기":"직접 고치기")+'</button>';
 }
 function barHTML(p){
   const run = !!ui.running, lang = p.lang;
   const pending = p.lines.some(function(l){ return l.src.trim() && !cellOf(l,lang).tr; });
-  return '<button type="button" class="tb '+(p.lines.length?"ghost":"amber")+'" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'시나리오에서 대사 추출</button>'
-    + '<button type="button" class="tb ghost" data-act="all"'+(run?" disabled":"")+'>'+ic("refresh",12,run&&ui.running!=="extract"?"spin":"")+'전체 재번역 가동</button>'
+  return '<button type="button" class="tb '+(p.lines.length?"ghost":"amber")+'" data-act="extract"'+(run?" disabled":"")+'>'+ic("sparkles",14,ui.running==="extract"?"spin":"")+'대본에서 대사 가져오기</button>'
+    + '<button type="button" class="tb ghost" data-act="all"'+(run?" disabled":"")+'>'+ic("refresh",12,run&&ui.running!=="extract"?"spin":"")+'전체 다시 번역</button>'
     + '<button type="button" class="tb blue" data-act="go"'+((run||!pending)?" disabled":"")+'>'+ic("sparkles",14,run&&ui.running!=="extract"?"spin":"")+(pending?"남은 줄 번역":"번역 완료")+'</button>';
 }
 function errHTML(){ return ui.err ? '<div class="err" role="alert">'+esc(ui.err.msg)+(ui.err.more?'<details><summary>자세히 보기</summary>'+esc(ui.err.more)+'</details>':"")+'</div>' : ""; }
 function viewEditor(){
   const p = P();
-  if(!p) return '<div class="col"><div class="card box" style="align-items:center;text-align:center;padding:48px 24px"><p class="d" style="font-size:13px">아직 프로젝트가 없습니다. 새 프로젝트를 먼저 만들어 주세요.</p><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 생성으로 이동</button></div></div>';
+  if(!p) return '<div class="col"><div class="card box" style="align-items:center;text-align:center;padding:48px 24px"><p class="d" style="font-size:13px">아직 작품이 없습니다. 새 프로젝트를 먼저 만들어 주세요.</p><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 만들기</button></div></div>';
   const lang = p.lang, m = media[p.id];
   const rows = p.lines.map(function(l){
     return '<tr data-row="'+l.id+'"><td><input class="t-in mono" aria-label="'+l.id+'번 대사 시작 시간" data-lf="time" data-id="'+l.id+'" type="text" value="'+hmsc(l.tin)+'"></td>'
@@ -922,21 +922,21 @@ function viewEditor(){
   const stage = m
     ? '<div class="stage" id="stage"><div class="vbox" id="vbox"><video id="vid" src="'+m.url+'" controls controlslist="nofullscreen" disablepictureinpicture playsinline preload="metadata"></video><div class="mask" id="vmask" style="height:'+maskOf(p).h+'%"'+(maskOf(p).on?'':' hidden')+'></div><div class="sub" id="vsub" style="bottom:'+subBottom(p)+'%"></div></div></div>'
       + '<div class="vopt"><button type="button" class="mini'+(maskOf(p).on?" done":"")+'" data-act="mask" aria-pressed="'+maskOf(p).on+'">'+ic("check",12,"",3)+'기존 자막 가리기</button>'+(maskOf(p).on?'<label class="row" style="gap:8px;flex:1;min-width:0"><span>가림 높이</span><input type="range" min="8" max="40" step="1" value="'+maskOf(p).h+'" data-mh aria-label="가림 띠 높이"></label><button type="button" class="mini" data-act="vplay">'+ic("play",12)+'재생 / 멈춤</button>':'<span>영상에 이미 자막이 들어 있으면 켜세요. 아래쪽을 가리고 그 위에 새 자막을 보여 줍니다.</span>')+'</div>'
-    : '<div class="stage"><div class="glow pulse"></div><button type="button" class="playb" data-act="attach-video" aria-label="영상 파일 선택">'+ic("play",32,"",2)+'</button><p>영상을 올리면 자막과 함께 미리 볼 수 있습니다</p><span class="wm mono" aria-hidden="true">SUBTYPER RENDER ENGINE</span></div>'
-      + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span class="mono" style="font-size:10px;color:var(--mu)">영상 없음 · 자막만 작업 가능</span></div></div>';
-  return '<div class="diag mono" id="diag">AI 엔진: '+esc(engineLabel())+'</div><div class="ed">'
-    + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--blt);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"영상 미등록"))+'</b></div><span class="tag mono" style="font-size:10px">'+(m?"PREVIEW":"NO VIDEO")+'</span></div>'+stage+'</div>'
-    + '<div class="card ctx"><span>시네마틱 번역 문맥 정보</span><div><h5>스토리 시나리오 요약</h5><p>'+(String(p.scenario||"").indexOf("-->")>=0 ? "자막 파일에서 대사 "+p.lines.length+"줄과 시간을 불러왔습니다. 줄거리를 덧붙이려면 위 ‘맥락 정보’를 펼쳐 적어 주세요." : (esc(String(p.scenario||"").slice(0,900))||"등록된 시나리오가 없습니다."))+'</p></div><div><h5>등장 인물 관계 매트릭스</h5><p class="box">'+(esc(p.chars)||"등록된 인물 정보가 없습니다. 위 ‘맥락 정보’를 펼쳐 인물 관계와 말투를 적으면 호칭과 말투를 거기에 맞춥니다.")+'</p></div></div></div>'
-    + '<div class="card ed-r"><div class="con"><div class="con-a"><div><h3>자막 에디터 콘솔</h3><p>CONTEXTUAL TRANSLATION WORKSPACE</p></div>'
-    + '<div class="row" style="gap:8px;align-items:flex-end"><div><label class="slab" for="e-proj">PROJECT</label><select class="ssel" id="e-proj" data-act-change="proj">'+projOpts()+'</select></div><div><label class="slab" for="e-lang">TARGET LANG</label><select class="ssel" id="e-lang" data-act-change="tlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),lang)+'</select></div></div></div>'
-    + '<div class="con-b"><div class="row" style="gap:10px"><span style="font-size:12px;font-weight:700;color:var(--mu)">인물관계도 맥락 ON/OFF</span><button type="button" class="toggle'+(p.ctx?" on":"")+'" data-act="ctx" aria-pressed="'+!!p.ctx+'" aria-label="인물관계도 맥락 사용"><span></span></button><span style="font-size:10px;font-weight:700;color:'+(p.ctx?"var(--bl)":"var(--mu)")+'">'+(p.ctx?"맥락 엔진 활성":"맥락 없이 번역")+'</span></div><div class="row" id="bar" style="gap:8px;flex-wrap:wrap">'+barHTML(p)+'</div></div></div>'
-    + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--blt);display:flex">'+ic("book-open")+'</span>맥락 정보 (전체 시나리오 및 인물정보)</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
-    + (ui.ctxOpen ? '<div class="fold-b"><div><span>시나리오 극본 텍스트</span><textarea class="inp mono" aria-label="시나리오 극본 텍스트" data-pf="scenario">'+esc(p.scenario)+'</textarea></div><div><span>인물정보 및 말투 요약</span><textarea class="inp mono" aria-label="인물정보 및 말투 요약" data-pf="chars">'+esc(p.chars)+'</textarea></div></div>' : "")
+    : '<div class="stage"><div class="glow pulse"></div><button type="button" class="playb" data-act="attach-video" aria-label="영상 파일 선택">'+ic("play",32,"",2)+'</button><p>영상을 올리면 자막과 함께 미리 볼 수 있습니다</p></div>'
+      + '<div class="vbar"><div class="t mono"><span>00:00:00</span><span>'+hms(p.lines.length?p.lines[p.lines.length-1].tout:0)+'</span></div><div class="track"><i style="width:0"></i><u style="left:0"></u></div><div class="row" style="justify-content:space-between"><button type="button" class="mini" data-act="attach-video">'+ic("upload",12)+'영상 선택</button><span style="font-size:11px;color:var(--mu)">영상 없이도 작업할 수 있습니다</span></div></div>';
+  return '<div class="ed">'
+    + '<div class="ed-l"><div class="card vid"><div class="vid-h"><div class="row" style="gap:8px;color:var(--blt);min-width:0">'+ic("film")+'<b style="color:var(--fg)">'+esc(m?m.name:(p.videoName||"미리보기"))+'</b></div></div>'+stage+'</div>'
+    + '<div class="card ctx"><span>작품 정보</span><div><h5>줄거리</h5><p>'+(String(p.scenario||"").indexOf("-->")>=0 ? "자막 파일에서 대사 "+p.lines.length+"줄과 시간을 불러왔습니다. 줄거리를 덧붙이려면 오른쪽 ‘대본·인물 관계’를 펼쳐 적어 주세요." : (esc(String(p.scenario||"").slice(0,900))||"등록된 대본이 없습니다."))+'</p></div><div><h5>인물 관계</h5><p class="box">'+(esc(p.chars)||"아직 없습니다. 오른쪽 ‘대본·인물 관계’에 적으면 호칭과 말투를 거기에 맞춰 번역합니다.")+'</p></div></div></div>'
+    + '<div class="card ed-r"><div class="con"><div class="con-a"><div><h3>자막 편집</h3><p>'+esc(p.title)+'</p></div>'
+    + '<div class="row" style="gap:8px;align-items:flex-end"><div><label class="slab" for="e-proj">작품</label><select class="ssel" id="e-proj" data-act-change="proj">'+projOpts()+'</select></div><div><label class="slab" for="e-lang">언어</label><select class="ssel" id="e-lang" data-act-change="tlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),lang)+'</select></div></div></div>'
+    + '<div class="con-b"><div class="row" style="gap:10px"><span style="font-size:12px;font-weight:700;color:var(--mu)">인물 관계 참고</span><button type="button" class="toggle'+(p.ctx?" on":"")+'" data-act="ctx" aria-pressed="'+!!p.ctx+'" aria-label="인물 관계 참고하기"><span></span></button><span style="font-size:10px;font-weight:700;color:'+(p.ctx?"var(--bl)":"var(--mu)")+'">'+(p.ctx?"켜짐":"꺼짐")+'</span></div><div class="row" id="bar" style="gap:8px;flex-wrap:wrap">'+barHTML(p)+'</div></div></div>'
+    + '<button type="button" class="fold" data-act="fold" aria-expanded="'+ui.ctxOpen+'"><span class="row" style="gap:8px"><span style="color:var(--blt);display:flex">'+ic("book-open")+'</span>대본·인물 관계</span><span class="row" style="gap:6px;color:var(--mu)"><span style="font-size:10px;font-weight:400">'+(ui.ctxOpen?"접기":"펼치기")+'</span>'+ic("chevron-down",16,ui.ctxOpen?"flip":"")+'</span></button>'
+    + (ui.ctxOpen ? '<div class="fold-b"><div><span>대본</span><textarea class="inp mono" aria-label="대본" data-pf="scenario">'+esc(p.scenario)+'</textarea></div><div><span>인물 관계와 말투</span><textarea class="inp mono" aria-label="인물 관계와 말투" data-pf="chars">'+esc(p.chars)+'</textarea></div></div>' : "")
     + termsFold(p)
-    + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시 번역</span>샘플 프로젝트에 미리 넣어 둔 예시입니다. ‘전체 재번역 가동’을 누르면 AI가 실제로 다시 번역합니다.</div>' : "")
-    + '<div class="btnote">'+ic("refresh",12)+'<span><strong>AI 번역은 틀릴 수 있습니다.</strong> 내보내기 전에 역번역으로 뜻을 확인해 주세요. 역번역은 번역문을 한국어로 그대로 되옮긴 뜻 확인용이라 말투가 딱딱할 수 있습니다.</span></div>'
+    + (p.seeded && lang==="en" ? '<div id="seednote" class="seed"><span class="ex">예시</span>미리 넣어 둔 예시 번역입니다. ‘전체 다시 번역’을 누르면 AI가 새로 번역합니다.</div>' : "")
+    + '<div class="btnote">'+ic("refresh",12)+'<span><strong>AI 번역은 틀릴 수 있습니다.</strong> 내보내기 전에 역번역으로 뜻을 확인해 주세요.</span></div>'
     + '<div id="err">'+errHTML()+'</div>'
-    + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막 (클릭 시 재번역 · 직접 고치기 가능)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<div class="tw"><table class="subs"><thead><tr><th style="width:126px">시간</th><th style="width:50%">한글 자막 (원본)</th><th style="width:50%">번역 자막</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<button type="button" class="addrow" data-act="add-line">+ 대사 줄 추가</button>'
     + '<div class="ed-f mono" id="edf">'+footHTML(p)+'</div></div></div>';
 }
@@ -944,7 +944,7 @@ function maskOf(p){ if(!p.mask) p.mask = {on:false, h:20}; return p.mask; }
 function subBottom(p){ const k = maskOf(p); return k.on ? Math.max(3, k.h*0.5-4) : 14; }
 function footHTML(p){
   const done = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
-  return '<span>LINES COUNT: '+p.lines.length+' · 번역 '+done+'</span><span class="live'+(engineReady()?"":" off")+'"><i></i>'+(engineReady()?"LIVE LINKED TO "+esc(engineName().toUpperCase())+" AUTO CONTEXT":"AI 엔진 연결 필요")+'</span><span>CURRENT: '+LANGS[p.lang].name+'</span>';
+  return '<span>대사 '+p.lines.length+'줄 · 번역 '+done+'줄</span><span class="live'+(engineReady()?"":" off")+'"><i></i>'+(engineReady()?esc(engineName())+" 연결됨":"번역 엔진 연결 필요")+'</span><span>'+LANGS[p.lang].name+'</span>';
 }
 function exportText(p, lang){
   const view = p.lines.filter(function(l){ return cellOf(l,lang).tr; }).map(function(l){ return {tin:l.tin, tout:Math.max(l.tout||0, l.tin+0.8), src:l.src, tr:cellOf(l,lang).tr}; });
@@ -957,38 +957,34 @@ function viewShare(){
   const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang;
   const text = exportText(p, xl);
   const plats = PLATS.map(function(x){ return '<div class="plat"><div class="row" style="gap:12px"><i style="background:'+x[2]+'"></i><div><b>'+x[1]+'</b><small>이 플랫폼에 영상 공유</small></div></div><button type="button" class="toggle'+(sh[x[0]]?" on":"")+'" data-act="plat" data-k="'+x[0]+'" aria-pressed="'+!!sh[x[0]]+'" aria-label="'+x[1]+' 공유"><span></span></button></div>'; }).join("");
-  return '<div class="col"><div class="ph"><div><h2 class="disp">플랫폼 공유</h2><p>완성된 자막 파일을 내려받고, 공유할 플랫폼과 일정을 정리합니다.</p></div><div class="card psel"><label for="s-proj">대상 프로젝트:</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
-    + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span>선택된 프로젝트: <strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--blt)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--blt)">'+(text?"SUBTITLE READY":"NOT TRANSLATED")+'</span></div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("file-text",14)+'</span>자막 파일 내보내기 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
+  return '<div class="col"><div class="ph"><div><h2 class="disp">플랫폼 공유</h2><p>번역한 자막을 파일로 저장하고 YouTube에 올립니다.</p></div><div class="card psel"><label for="s-proj">작품</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
+    + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span><strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--blt)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--blt)">'+(text?"내보낼 준비 됨":"번역 전")+'</span></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("file-text",14)+'</span>자막 파일 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
     + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
     + '</div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><i style="width:8px;height:8px;border-radius:50%;background:rgb(255,0,0);display:block"></i>YouTube에 자막 올리기</h3><span class="tag">직접 올리기 안내</span></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><i style="width:8px;height:8px;border-radius:50%;background:rgb(255,0,0);display:block"></i>YouTube에 자막 올리기</h3></div>'
     + '<p class="d">'+LANGS[xl].name+' 자막 파일을 저장한 뒤 YouTube 스튜디오에서 내 영상에 직접 올립니다. 서브타이퍼가 YouTube 계정에 접속하지는 않습니다.</p>'
     + '<ol class="steps"><li><b>자막 파일 저장</b><span>아래 ‘SRT 파일로 저장’을 눌러 자막 파일을 받습니다.'+(downloadsNs?' 파일 이름 끝의 .txt는 지워 주세요.':'')+'</span></li><li><b>YouTube 스튜디오에서 영상 선택</b><span>왼쪽 메뉴의 ‘자막’을 누르고 자막을 넣을 영상을 고릅니다.</span></li><li><b>언어 추가 후 파일 업로드</b><span>‘언어 추가’에서 '+LANGS[xl].name+'를 고르고, 자막의 ‘추가’ → ‘파일 업로드’ → ‘타임코드 포함’을 선택해 저장한 파일을 올린 뒤 ‘게시’를 누릅니다.</span></li></ol>'
-    + '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="dl"'+(text?'':' disabled')+'>SRT 파일로 저장</button><a class="mini" style="padding:10px 16px;font-size:11px;text-decoration:none" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">'+ic("arrow-right",12)+'YouTube 스튜디오 열기 (새 탭)</a></div>'
+    + '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="dl"'+(text?'':' disabled')+'>SRT 파일로 저장</button><a class="mini" style="padding:10px 16px;font-size:11px;text-decoration:none" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">'+ic("arrow-right",12)+'YouTube 스튜디오 열기</a></div>'
     + (text ? '' : '<p class="d">이 언어로 번역된 자막이 아직 없어 저장할 수 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
     + '</div>'
-    + '<div class="g2"><div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("share",14)+'</span>플랫폼 공유 대상 설정</h3><span class="ex">예시 기능</span></div><p class="d">공유할 플랫폼을 표시해 두는 기능입니다. 이 버전은 플랫폼으로 자동 전송하지 않습니다. YouTube는 위 안내대로 직접 올릴 수 있습니다.</p><div style="display:flex;flex-direction:column;gap:12px">'+plats+'</div></div>'
-    + '<div class="card box" style="justify-content:space-between"><div style="display:flex;flex-direction:column;gap:16px"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("calendar",14)+'</span>스마트 배포 예약 일정 수립</h3><span class="ex">예시 기능</span></div><p class="d">배포 예정 날짜와 시간을 기록해 둡니다. 예약 시간에 자동으로 전송되지는 않습니다.</p>'
-    + '<div class="g2" style="gap:16px"><div><label class="dlab" for="s-date">배포 시작 날짜</label><input class="inp" id="s-date" type="date" data-sf="date" value="'+esc(sh.date)+'"></div><div><label class="dlab" for="s-time">배포 시작 시간</label><input class="inp" id="s-time" type="time" data-sf="time" value="'+esc(sh.time)+'"></div></div></div>'
-    + '<div><button type="button" class="btn-p" style="padding:10px 24px;font-size:12px;min-height:40px;box-shadow:0 4px 14px rgba(45,127,249,.3)" data-act="save-share">저장</button></div></div></div>'
     + '</div>';
 }
 function viewMy(){
   const acct = accounts()[S.user] || {};
   const list = mine().map(function(p){
     const n = p.lines.length, d = p.lines.filter(function(l){ return cellOf(l,p.lang).tr; }).length;
-    return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--blt)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'[편집]</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
-  }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 프로젝트가 없습니다.</p>';
+    return '<div class="item"><div style="min-width:0;flex:1"><small style="color:var(--blt)">'+esc(p.type)+'/'+esc(p.genre)+' · 대사 '+n+'줄 · 번역 '+d+'줄</small><h5>'+esc(p.title)+'</h5></div><div class="row" style="gap:6px"><button type="button" class="mini" data-act="edit" data-id="'+p.id+'">'+ic("folder-pen",14)+'편집</button><button type="button" class="mini red" data-act="rm" data-id="'+p.id+'">'+(ui.confirmDel===p.id?"한 번 더 누르면 삭제":"삭제")+'</button></div></div>';
+  }).join("") || '<p class="d" style="margin:0;font-size:11px;color:var(--mu)">아직 만든 작품이 없습니다.</p>';
   const engine = ui.engine==="server"
-    ? '<p class="d">이 주소에서는 서버에 보관된 키로 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>가 번역합니다. 키가 브라우저로 전달되지 않으므로 따로 넣을 필요가 없습니다.</p>'
+    ? '<p class="d"><strong style="color:var(--fg)">'+esc(engineName())+'</strong>가 번역합니다. 따로 설정할 것은 없습니다.</p>'
     : ui.engine==="claude"
-    ? '<p class="d">지금은 <strong style="color:var(--fg)">Claude</strong>가 번역합니다. 이 페이지를 Claude 안에서 열었기 때문이며, 번역 버튼을 누를 때마다 보는 사람의 Claude 사용량이 쓰입니다. 같은 파일을 다른 곳(예: GitHub Pages)에 올려서 열면 Gemini API 키로 번역하도록 바뀝니다.</p>'
-    : '<p class="d">이 페이지는 Claude 밖에서 열렸습니다. Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 번역 요청과 함께 Google로만 전송됩니다. 저장한 키는 화면에 다시 표시하지 않습니다. 다른 사람이 이 컴퓨터를 쓰기 전에는 키를 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">GEMINI API KEY</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
-  return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지 / 계정 정보</h2><p>계정 정보와 번역 엔진 설정, 내 프로젝트를 한곳에서 확인합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--blt);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
-    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("user")+'</span>회원 기본 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--blt)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
-    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("sparkles")+'</span>AI 번역 엔진 설정</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
-    + '<div><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--blt);display:flex">'+ic("video")+'</span>내 프로젝트 관리 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
+    ? '<p class="d"><strong style="color:var(--fg)">Claude</strong>가 번역합니다. 따로 설정할 것은 없습니다. 번역할 때마다 내 Claude 사용량이 쓰입니다.</p>'
+    : '<p class="d">Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 화면에 다시 보이지 않습니다. 공용 컴퓨터라면 다 쓴 뒤 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">Gemini API 키</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
+  return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지</h2><p>계정, 번역 엔진, 내 작품을 관리합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--blt);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
+    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("user")+'</span>계정 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--blt)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
+    + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("sparkles")+'</span>번역 엔진</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
+    + '<div><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--blt);display:flex">'+ic("video")+'</span>내 작품 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
 }
 
 function render(){
@@ -1053,7 +1049,7 @@ function createProject(){
     if(!f.title.trim()){ toast("작품 제목을 입력해 주세요."); $("c-title").focus(); return; }
     if(!f.type){ toast("작품 유형을 골라 주세요."); $("c-type").focus(); return; }
     if(!f.genre){ toast("작품 장르를 골라 주세요."); $("c-genre").focus(); return; }
-    if(!f.scenario.trim()){ toast("시나리오 극본을 입력하거나 파일로 올려 주세요."); $("c-scn").focus(); return; }
+    if(!f.scenario.trim()){ toast("대본을 붙여 넣거나 파일로 올려 주세요."); $("c-scn").focus(); return; }
     if(!f.langs.length){ toast("자막 생성 언어를 하나 이상 골라 주세요."); return; }
     const dlg = looksLikeDialogue(f.scenario);
     p = {id:uid(), owner:S.user, title:f.title.trim(), type:f.type, genre:f.genre, scenario:f.scenario, chars:f.chars, langs:f.langs.slice(), lang:f.langs[0], ctx:true, poster:f.poster, videoName:f.video?f.video.name:"",
@@ -1115,7 +1111,7 @@ document.addEventListener("click", function(ev){
   else if(a==="fold-terms"){ ui.termsOpen = !ui.termsOpen; render(); }
   else if(a==="go"){ const todo = p.lines.filter(function(l){ return l.src.trim() && !cellOf(l,p.lang).tr; }).map(function(l){return l.id;}); translate(p, p.lang, todo.length && todo.length<p.lines.length ? todo : null); }
   else if(a==="all") translate(p, p.lang, null);
-  else if(a==="extract"){ if(p && (p.lines||[]).length && ui.confirmEx!==p.id){ ui.confirmEx = p.id; toast("지금 있는 대사 "+p.lines.length+"줄과 시간이 새로 추출한 내용으로 바뀝니다. 계속하려면 한 번 더 눌러 주세요."); setTimeout(function(){ ui.confirmEx = null; }, 6000); return; } ui.confirmEx = null; extractLines(p); }
+  else if(a==="extract"){ if(p && (p.lines||[]).length && ui.confirmEx!==p.id){ ui.confirmEx = p.id; toast("지금 있는 대사 "+p.lines.length+"줄과 시간이 새로 가져온 내용으로 바뀝니다. 계속하려면 한 번 더 눌러 주세요."); setTimeout(function(){ ui.confirmEx = null; }, 6000); return; } ui.confirmEx = null; extractLines(p); }
   else if(a==="terms-ai") suggestTerms(p, p.lang, false);
   else if(a==="term-add"){ const l = termsOf(p,p.lang); l.push({id:l.reduce(function(m,t){return Math.max(m,t.id);},0)+1, ko:"", to:"", why:"", alt:"", altWhy:"", ok:false, mine:true}); p.termsStale = true; ui.termsOpen = true; save(); render(); const x = document.querySelectorAll('[data-tf="ko"]'); if(x.length) x[x.length-1].focus(); }
   else if(a==="term-del"){ p.terms[p.lang] = termsOf(p,p.lang).filter(function(t){ return t.id!==Number(b.dataset.id); }); p.termsStale = true; save(); render(); }
@@ -1128,7 +1124,7 @@ document.addEventListener("click", function(ev){
   else if(a==="add-line"){ const last = p.lines[p.lines.length-1]; const t = last ? (last.tout||last.tin)+0.5 : 1; p.lines.push({id:p.lines.reduce(function(m,l){return Math.max(m,l.id);},0)+1, tin:t, tout:t+3, speaker:"", src:"", T:{}}); save(); render(); const rows = document.querySelectorAll("textarea.src"); if(rows.length) rows[rows.length-1].focus(); }
   else if(a==="del-line"){ if(ui.running) return; p.lines = p.lines.filter(function(l){ return l.id!==Number(b.dataset.id); }); save(); render(); }
   else if(a==="plat"){ p.share[b.dataset.k] = !p.share[b.dataset.k]; save(); render(); }
-  else if(a==="save-share"){ save(); toast("공유 설정을 저장했습니다. (예시 기능: 플랫폼으로 실제 전송하지는 않습니다)"); }
+  else if(a==="save-share"){ save(); toast("저장했습니다."); }
   else if(a==="copy"){ copyText($("x-text").value); }
   else if(a==="dl"){ const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang; download(p, xl, exportText(p, xl)); }
   else if(a==="gem-clear"){ gem.key = ""; saveGem(); render(); toast("이 브라우저에서 Gemini 키를 지웠습니다."); }
@@ -1168,7 +1164,7 @@ document.addEventListener("change", function(ev){
     const n = hits.filter(Boolean).length;
     if(n && n >= p.lines.length*0.8 && p.lines.some(function(l,i){ return hits[i] && (Math.abs(l.tin-hits[i].tin)>0.0005 || Math.abs((l.tout||0)-hits[i].tout)>0.0005); })){
       p.lines.forEach(function(l,i){ if(hits[i]){ l.tin = hits[i].tin; l.tout = hits[i].tout; } });
-      save(); setTimeout(function(){ render(); toast("자막 "+n+"칸의 시간을 시나리오의 시간 정보로 맞췄습니다."); }, 0);
+      save(); setTimeout(function(){ render(); toast("자막 "+n+"칸의 시간을 자막 파일의 시간으로 맞췄습니다."); }, 0);
     }
     return;
   }
