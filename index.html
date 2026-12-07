@@ -524,7 +524,7 @@ const media = {};
 let sampleFn, downloadsNs;
 let gem = loadGem();
 
-function newForm(){ return {title:"", type:"영화", genre:"액션", scenario:"", chars:"", langs:["en"], video:null, poster:""}; }
+function newForm(){ return {title:"", type:"", genre:"", scenario:"", chars:"", langs:["en"], video:null, poster:""}; }
 function load(){
   try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && v.v===1 && Array.isArray(v.projects)) return v; }catch(e){}
   return {v:1, view:"create", cur:null, projects:[]};
@@ -878,8 +878,8 @@ function viewCreate(){
     + '<form id="create-form" class="col" style="max-width:none;width:100%" novalidate>'
     + '<div class="card sec"><h4 class="disp"><span style="color:var(--blt);display:flex">'+ic("film")+'</span>작품 기본 메타데이터 정보</h4><div class="g3">'
     + '<div><label class="lab" for="c-title">작품 제목 *</label><input class="inp" style="margin-top:8px" id="c-title" data-f="title" type="text" placeholder="예: 캐리비안의 산적들" value="'+esc(f.title)+'"></div>'
-    + '<div><label class="lab" for="c-type">작품 유형 *</label><select class="inp" style="margin-top:8px" id="c-type" data-f="type">'+opts(TYPES,f.type)+'</select></div>'
-    + '<div><label class="lab" for="c-genre">작품 장르 *</label><select class="inp" style="margin-top:8px" id="c-genre" data-f="genre">'+opts(GENRES,f.genre)+'</select></div></div></div>'
+    + '<div><label class="lab" for="c-type">작품 유형 *</label><select class="inp" style="margin-top:8px" id="c-type" data-f="type"><option value=""'+(f.type?"":" selected")+'>선택해 주세요</option>'+opts(TYPES,f.type)+'</select></div>'
+    + '<div><label class="lab" for="c-genre">작품 장르 *</label><select class="inp" style="margin-top:8px" id="c-genre" data-f="genre"><option value=""'+(f.genre?"":" selected")+'>선택해 주세요</option>'+opts(GENRES,f.genre)+'</select></div></div></div>'
     + '<div class="g2">'
     + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV 등 (Drag &amp; Drop 가능) · 미리보기 전용")+'</small></div></button>'
     + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">전체 시나리오 극본*</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="작품의 스토리 요약 또는 전체 극본 시나리오 텍스트를 기입해주십시오. ‘화자: 대사’ 형식이나 SRT 자막을 붙여 넣으면 대사 줄로 바로 들어갑니다.">'+esc(f.scenario)+'</textarea></div>'
@@ -1051,6 +1051,8 @@ function createProject(){
     f.langs.forEach(function(c){ if(p.langs.indexOf(c)<0) p.langs.push(c); }); p.langs.sort(function(x,y){ return LANG_ORDER.indexOf(x)-LANG_ORDER.indexOf(y); });
   }else{
     if(!f.title.trim()){ toast("작품 제목을 입력해 주세요."); $("c-title").focus(); return; }
+    if(!f.type){ toast("작품 유형을 골라 주세요."); $("c-type").focus(); return; }
+    if(!f.genre){ toast("작품 장르를 골라 주세요."); $("c-genre").focus(); return; }
     if(!f.scenario.trim()){ toast("시나리오 극본을 입력하거나 파일로 올려 주세요."); $("c-scn").focus(); return; }
     if(!f.langs.length){ toast("자막 생성 언어를 하나 이상 골라 주세요."); return; }
     const dlg = looksLikeDialogue(f.scenario);
