@@ -316,6 +316,42 @@ table.ct tr:hover td{background:rgba(45,127,249,.05)}
 .doc h3{margin:0 0 6px;font-size:15px;font-weight:800}
 .doc p{margin:0 0 22px;font-size:15px;line-height:1.75;color:var(--mu)}
 .doc .dot::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--fg);margin-right:6px;vertical-align:-1px}
+
+/* 시작 화면·사용법 */
+.lp{min-height:var(--ah,100vh);display:flex;flex-direction:column;min-width:1200px}
+.lp-top{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid var(--br)}
+.lp-hero{text-align:center;padding:72px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.lp-pill{font-size:12px;font-weight:700;color:var(--blt);background:rgba(45,127,249,.12);border:1px solid rgba(45,127,249,.35);padding:6px 14px;border-radius:999px}
+.lp-hero h1{margin:0;font-size:46px;letter-spacing:-.03em;line-height:1.2;font-weight:700}
+.lp-hero p{margin:0;color:var(--mu);font-size:16px;line-height:1.7}
+.lp-cta{display:flex;gap:12px;margin-top:10px}
+.lp-cta .btn-p{padding:14px 28px;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(45,127,249,.3)}
+.lp-sm{font-size:12px;color:var(--mu)}
+.lp-sec{width:1100px;margin:0 auto;padding:28px 0}
+.lp-sec h2{font-size:22px;margin:0 0 6px;font-weight:700}
+.lp-d{color:var(--mu);font-size:13px;margin:0 0 18px}
+.lp-sec h2+.card{margin-top:16px}
+.lp-h3{font-size:14px;font-weight:800;margin:8px 0 12px}
+.lp-ex{padding:8px 24px 18px}
+.lp-exh,.lp-exr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.lp-exh{font-size:11px;font-weight:800;color:var(--mu);padding:12px 0;border-bottom:1px solid var(--br)}
+.lp-exr{padding:14px 0;border-bottom:1px solid var(--br);font-size:14px;line-height:1.6}
+.lp-exr small{display:block;font-size:10px;font-weight:800;color:var(--blt);margin-bottom:2px}
+.lp-exr .en{font-weight:600;white-space:pre-line}
+.lp-exr .bt{color:var(--mu);font-size:13px}
+.lp-cap{margin:14px 0 0;font-size:12px;color:var(--mu);line-height:1.6}
+.lp-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lp-step{padding:18px;display:flex;flex-direction:column;gap:10px}
+.lp-sn{display:flex;align-items:center;gap:10px;color:var(--blt)}
+.lp-sn b{width:26px;height:26px;border-radius:50%;background:rgba(45,127,249,.15);border:1px solid rgba(45,127,249,.4);display:flex;align-items:center;justify-content:center;font-size:12px}
+.lp-step h4{margin:0;font-size:15px;font-weight:800}
+.lp-step p{margin:0;font-size:12px;color:var(--mu);line-height:1.7;flex:1}
+.lp-step .mini{align-self:flex-start}
+.lp-notes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lp-note{background:var(--d2);border:1px solid var(--br);border-left:3px solid var(--bl);border-radius:6px;padding:14px 16px}
+.lp-note b{font-size:12px;font-weight:800}
+.lp-note p{margin:6px 0 0;font-size:12px;color:var(--mu);line-height:1.6}
+.lp-foot{margin-top:auto;padding:24px 48px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mu)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--card);border:1px solid var(--bl);color:var(--fg);font-size:12px;font-weight:600;padding:10px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:50;max-width:min(90vw,560px);text-align:center}
 #toast:empty{display:none}
 
@@ -505,7 +541,7 @@ const GEM_DEFAULT = "gemini-3.6-flash";
 const LANG_ORDER = ["en","ko","ja","zh-CN","zh-TW","es","fr","de","th","sv"];
 const TYPES = ["영화","드라마","애니메이션"], GENRES = ["액션","로맨스","SF","스릴러","판타지","코미디"];
 const PLATS = [["yt","YouTube","rgb(255,0,0)"],["nf","Netflix","rgb(229,9,20)"],["wa","Watcha","rgb(255,0,90)"],["cp","Coupang Play","rgb(0,160,233)"]];
-const TITLES = {create:"새 프로젝트 생성", editor:"자막 에디터", share:"플랫폼 공유", my:"마이페이지"};
+const TITLES = {guide:"사용법", create:"새 프로젝트 생성", editor:"자막 에디터", share:"플랫폼 공유", my:"마이페이지"};
 const CHUNK = 40;
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -518,7 +554,7 @@ function hmsc(sec){ const c=Math.max(0,Math.round((sec||0)*100)); const p=functi
 /* ── 상태 ── */
 let S = load();
 const DEMO_PW = "1234";
-function newAuth(){ return {tab:"in", id:GUEST, pw:DEMO_PW, uid:"", upw:"", email:"", phone:"", t1:false, t2:false, err:"", busy:false, back:"in"}; }
+function newAuth(){ return {tab:"home", id:GUEST, pw:DEMO_PW, uid:"", upw:"", email:"", phone:"", t1:false, t2:false, err:"", busy:false, back:"in"}; }
 const ui = {auth:newAuth(), form:newForm(), ctxOpen:false, termsOpen:false, running:false, err:null, engine:null, toastT:0, exportLang:null, confirmDel:null, scnTab:"type", chrTab:"type", textTarget:null, videoFor:null};
 const media = {};
 let sampleFn, downloadsNs;
@@ -545,7 +581,7 @@ function enter(id){
   S.user = id;
   S.projects.forEach(function(p){ if(!p.owner) p.owner = id; });
   if(!mine().length){ const sp = seedProject(); sp.owner = id; S.projects.push(sp); }
-  S.cur = (P()||{}).id || null; S.view = "create";
+  S.cur = (P()||{}).id || null; S.view = S.seenGuide ? "create" : "guide"; S.seenGuide = true;
   ui.auth = newAuth(); ui.form = newForm(); ui.err = null;
   save(); render(); $("app").scrollTo(0,0);
 }
@@ -606,7 +642,7 @@ function viewLogin(){
       + '<div><label><input type="checkbox" data-ac="t2"'+(a.t2?" checked":"")+'><span>개인정보 처리방침 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">자세히 보기</button></div></div>'
       + err + '<button type="submit" class="btn-p auth-go">회원가입 완료</button></form></div>';
   }
-  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s" style="margin-bottom:10px">인디 창작자를 위한 AI 자막 번역</p><p class="auth-v">인물 관계와 호칭을 지킨 영어 자막을 만들고,<br>외국어를 몰라도 역번역으로 뜻을 확인하세요.</p>'
+  return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-top"><button type="button" class="auth-back" data-act="auth-tab" data-v="home">'+ic("arrow-left",18)+'처음 화면</button></div><div class="auth-logo disp">S</div><h1 class="auth-t disp">Subtyper</h1><p class="auth-s" style="margin-bottom:10px">인디 창작자를 위한 AI 자막 번역</p><p class="auth-v">인물 관계와 호칭을 지킨 영어 자막을 만들고,<br>외국어를 몰라도 역번역으로 뜻을 확인하세요.</p>'
     + '<div class="auth-f"><label class="auth-l" for="a-id">'+ic("user",18)+'아이디</label><input class="auth-i" id="a-id" data-af="id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.id)+'"></div>'
     + '<div class="auth-f"><label class="auth-l" for="a-pw">'+ic("lock",18)+'비밀번호</label><input class="auth-i" id="a-pw" data-af="pw" type="password" autocomplete="current-password" value="'+esc(a.pw)+'"></div>'
     + err + '<button type="submit" class="btn-p auth-go">로그인'+ic("arrow-right",18,"",2.5)+'</button>'
@@ -848,9 +884,65 @@ async function extractLines(p){
   finally{ ui.running = false; p.updated = Date.now(); save(); render(); }
 }
 
+
+/* ── 처음 온 사람을 위한 안내 (시작 화면·사용법 페이지 공용) ── */
+const GUIDE = [
+  ["file-text","대본 넣기","새 프로젝트에서 제목·유형·장르를 고르고 대본을 붙여 넣거나 SRT 파일을 올립니다. ‘화자: 대사’ 형식이나 SRT면 대사와 시간이 그대로 들어갑니다.","create","새 프로젝트 만들기"],
+  ["users","인물 관계 적기","누가 누구에게 존댓말을 쓰는지, ‘할아버지’가 친할아버지인지 같은 것을 적어 두면 호칭과 말투를 거기에 맞춰 번역합니다. 적지 않아도 번역은 됩니다.","",""],
+  ["book-open","호칭·용어 확인","번역하면 AI가 이름과 호칭 표기(예: 할아버지 → Grandpa)를 이유와 함께 ‘호칭·용어집’에 보여 줍니다. 맞으면 확인을 누르세요. 정한 표기는 모든 대사에 똑같이 쓰입니다.","",""],
+  ["refresh","역번역으로 뜻 확인","번역문 아래 ‘역번역’은 영어를 다시 한국어로 옮긴 것입니다. 원래 대사와 뜻이 다르면 그 줄을 눌러 다시 번역하거나 ‘직접 고치기’로 고칩니다.","editor","자막 에디터 열기"],
+  ["share","SRT 파일로 저장","‘플랫폼 공유’에서 SRT 파일로 저장합니다. 영상 편집 프로그램, YouTube, 영화제 제출에 그대로 쓸 수 있습니다.","share","플랫폼 공유 열기"]
+];
+const NOTES = [
+  ["저장 위치","계정과 작업은 지금 쓰는 브라우저에만 저장됩니다. 다른 컴퓨터나 다른 브라우저에서는 보이지 않고, 방문 기록을 지우면 사라집니다. 다 만든 자막은 SRT 파일로 저장해 두세요."],
+  ["영상","영상은 미리보기용이라 저장되지 않습니다. 다시 열면 영상만 다시 골라 주세요."],
+  ["AI로 보내는 내용","번역할 때 대사와 인물 설명이 번역 엔진(Gemini 또는 Claude)으로 전송됩니다."],
+  ["AI 번역의 한계","AI 번역은 틀릴 수 있고, 존댓말·반말 차이는 역번역으로 드러나지 않습니다. 상영 전에는 영어를 아는 사람에게 한 번 보여 주세요."],
+  ["화면","PC 화면에 맞춰 만들었습니다. 작게 보이면 트랙패드로 확대하세요."]
+];
+const EXAMPLE = [
+  ["상이","할아버지, 제가 인간으로 돌아가려면 어떻게 해야 하는지 아세요?","Grandpa, do you know what I must do\nto turn back into a human?","할아버지, 제가 다시 인간으로 돌아가기 위해 무엇을 해야 하는지 아시나요?"],
+  ["상이","평생 상괭이로요? 안 돼요!","A finless porpoise forever? No way!","영원히 상괭이라고? 말도 안 돼!"],
+  ["서리","제가 데려다줄게요.","I'll take him there.","내가 그(남자)를 거기에 데려다줄게."]
+];
+function exampleHTML(){
+  return '<div class="card lp-ex"><div class="lp-exh"><span>한국어 대사</span><span>영어 자막</span><span>역번역 · 뜻 확인용</span></div>'
+    + EXAMPLE.map(function(r){ return '<div class="lp-exr"><div><small>'+esc(r[0])+'</small>'+esc(r[1])+'</div><div class="en">'+esc(r[2])+'</div><div class="bt">'+esc(r[3])+'</div></div>'; }).join("")
+    + '<p class="lp-cap">〈나루와 상이〉 S#7을 실제로 번역한 결과입니다. 정해 둔 표기(할아버지 → Grandpa, 상괭이 → finless porpoise)가 그대로 쓰였고, 역번역의 ‘그(남자)’로 AI가 정한 성별까지 확인할 수 있습니다.</p></div>';
+}
+function stepsHTML(withBtn){
+  return GUIDE.map(function(g,i){ return '<div class="card lp-step"><div class="lp-sn"><b>'+(i+1)+'</b>'+ic(g[0],18)+'</div><h4>'+g[1]+'</h4><p>'+g[2]+'</p>'+(withBtn&&g[3]?'<button type="button" class="mini" data-act="nav" data-v="'+g[3]+'">'+g[4]+ic("arrow-right",12)+'</button>':'')+'</div>'; }).join("");
+}
+function notesHTML(){
+  return NOTES.map(function(n){ return '<div class="lp-note"><b>'+n[0]+'</b><p>'+n[1]+'</p></div>'; }).join("");
+}
+function viewHome(){
+  return '<div class="lp"><header class="lp-top"><div class="logo" style="padding:0;border:0"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div><button type="button" class="back" data-act="auth-tab" data-v="in">로그인</button></header>'
+    + '<section class="lp-hero"><span class="lp-pill">인디 영화 창작자를 위한 AI 자막 번역</span><h1 class="disp">호칭은 정한 대로,<br>뜻은 역번역으로 확인</h1><p>한국어 대본을 넣으면 영어 자막을 만들어 드려요.<br>외국어를 몰라도 뜻이 맞는지 한국어로 다시 확인할 수 있어요.</p>'
+    + '<div class="lp-cta"><button type="button" class="btn-p" data-act="tour">'+ic("play",16)+'예시 작품 먼저 둘러보기</button><button type="button" class="back" style="padding:14px 24px;font-size:14px" data-act="auth-tab" data-v="in">로그인 · 회원가입</button></div>'
+    + '<small class="lp-sm">가입 없이 체험 계정으로 바로 써 볼 수 있습니다. 작업 내용은 이 브라우저에만 저장됩니다.</small></section>'
+    + '<section class="lp-sec"><h2 class="disp">이런 결과가 나와요</h2>'+exampleHTML()+'</section>'
+    + '<section class="lp-sec"><h2 class="disp">이렇게 쓰세요</h2><p class="lp-d">다섯 단계면 영어 자막 파일까지 받을 수 있습니다.</p><div class="lp-steps">'+stepsHTML(false)+'</div></section>'
+    + '<section class="lp-sec"><h2 class="disp">쓰기 전에 알아 두세요</h2><div class="lp-notes">'+notesHTML()+'</div></section>'
+    + '<footer class="lp-foot"><span>© 2026 Subtyper Inc. All rights reserved.</span><span class="row" style="gap:16px"><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">이용약관</button><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">개인정보 처리방침</button></span></footer></div>';
+}
+function viewGuide(){
+  return '<div class="col"><div class="ph"><div><h2 class="disp">사용법</h2><p>처음이라면 이 순서대로 해 보세요. 예시 작품으로 먼저 눌러 봐도 됩니다.</p></div><div class="row" style="gap:8px"><button type="button" class="back" data-act="tour">'+ic("play",14)+'예시 작품 열기</button><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 만들기</button></div></div>'
+    + '<div class="lp-steps">'+stepsHTML(true)+'</div>'
+    + '<div><h3 class="lp-h3">이런 결과가 나와요</h3>'+exampleHTML()+'</div>'
+    + '<div><h3 class="lp-h3">알아 두세요</h3><div class="lp-notes">'+notesHTML()+'</div></div></div>';
+}
+function openTour(){
+  if(!S.user) enter(GUEST);
+  let sp = mine().find(function(p){ return p.isSample; });
+  if(!sp){ sp = seedProject(); sp.owner = S.user; S.projects.push(sp); }
+  S.cur = sp.id; go("editor");
+  toast("예시 작품입니다. 번역문을 눌러 다시 번역하거나 ‘호칭·용어집’을 펼쳐 보세요.");
+}
+
 /* ── 화면 ── */
 function shell(body){
-  const nav = [["create","sparkles"],["editor","file-pen"],["share","globe"],["my","user"]].map(function(n){
+  const nav = [["guide","book-open"],["create","sparkles"],["editor","file-pen"],["share","globe"],["my","user"]].map(function(n){
     const on = S.view===n[0];
     return '<button type="button" data-act="nav" data-v="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':'')+'>'+ic(n[1],16,"",on?2.5:2)+'<span>'+TITLES[n[0]]+'</span>'+(on?'<span class="dot"></span>':'')+'</button>';
   }).join("");
@@ -988,9 +1080,9 @@ function viewMy(){
 }
 
 function render(){
-  if(!S.user){ $("app").innerHTML = viewLogin(); return; }
+  if(!S.user){ $("app").innerHTML = ui.auth.tab==="home" ? viewHome() : viewLogin(); return; }
   if(!TITLES[S.view]) S.view = "create";
-  const body = S.view==="create" ? viewCreate() : S.view==="editor" ? viewEditor() : S.view==="share" ? viewShare() : viewMy();
+  const body = S.view==="guide" ? viewGuide() : S.view==="create" ? viewCreate() : S.view==="editor" ? viewEditor() : S.view==="share" ? viewShare() : viewMy();
   $("app").innerHTML = shell(body);
   if(S.view==="editor") bindVideo();
 }
@@ -1097,6 +1189,7 @@ document.addEventListener("click", function(ev){
   if(a==="nav") go(b.dataset.v);
   else if(a==="seek"){ const v = $("vid"), l = p && p.lines.find(function(x){ return x.id===Number(b.dataset.id); }); if(v && l){ v.currentTime = l.tin+0.05; v.play().catch(function(){}); } }
   else if(a==="logout"){ if(ui.running){ toast("번역이 끝난 뒤 로그아웃해 주세요."); return; } S.user = null; save(); render(); $("app").scrollTo(0,0); }
+  else if(a==="tour"){ openTour(); }
   else if(a==="auth-tab"){ ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); window.scrollTo(0,0); $("app").scrollTop = 0; }
   else if(a==="auth-doc"){ ui.auth.back = ui.auth.tab; ui.auth.tab = b.dataset.v; ui.auth.err = ""; render(); window.scrollTo(0,0); $("app").scrollTop = 0; }
   else if(a==="lang"){ const c = b.dataset.c, i = ui.form.langs.indexOf(c); if(i>=0) ui.form.langs.splice(i,1); else ui.form.langs.push(c); ui.form.langs.sort(function(x,y){ return LANG_ORDER.indexOf(x)-LANG_ORDER.indexOf(y); }); render(); }
