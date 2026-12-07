@@ -553,7 +553,7 @@ const GEM_DEFAULT = "gemini-3.6-flash";
 const LANG_ORDER = ["en","ko","ja","zh-CN","zh-TW","es","fr","de","th","sv"];
 const TYPES = ["영화","드라마","애니메이션"], GENRES = ["액션","로맨스","SF","스릴러","판타지","코미디"];
 const PLATS = [["yt","YouTube","rgb(255,0,0)"],["nf","Netflix","rgb(229,9,20)"],["wa","Watcha","rgb(255,0,90)"],["cp","Coupang Play","rgb(0,160,233)"]];
-const TITLES = {guide:"사용법", create:"새 프로젝트 생성", editor:"자막 에디터", share:"플랫폼 공유", my:"마이페이지"};
+const TITLES = {guide:"사용법", create:"새 프로젝트", editor:"자막 에디터", share:"자막 내보내기", my:"마이페이지"};
 const CHUNK = 40;
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -606,12 +606,10 @@ async function submitAuth(){
     if(!/^[a-z0-9_]{3,20}$/.test(id)) return fail("아이디는 영문 소문자, 숫자, 밑줄(_)로 3~20자여야 합니다.");
     if(id===GUEST || acc[id]) return fail("이미 있는 아이디입니다. 다른 아이디를 써 주세요.");
     if(a.upw.length<4) return fail("비밀번호는 4자 이상이어야 합니다.");
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email.trim())) return fail("이메일 주소를 확인해 주세요. 예: example@mail.com");
-    if(!/^[0-9]{9,11}$/.test(a.phone.replace(/[-\s]/g,""))) return fail("전화번호는 숫자만 9~11자리로 입력해 주세요. 예: 01012345678");
     if(!a.t1 || !a.t2) return fail("서비스 이용약관과 개인정보 처리방침에 모두 동의해야 가입할 수 있습니다.");
     a.busy = true;
     const salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
-    acc[id] = {salt:salt, hash:await digest(salt,a.upw), email:a.email.trim(), phone:a.phone.replace(/[-\s]/g,""), created:Date.now()};
+    acc[id] = {salt:salt, hash:await digest(salt,a.upw), created:Date.now()};
     saveAccounts(acc); enter(id); toast("가입했습니다. "+id+" 님, 환영합니다.");
     return;
   }
@@ -629,13 +627,13 @@ function viewLogin(){
   if(a.tab==="terms" || a.tab==="privacy"){
     const terms = a.tab==="terms";
     const body = terms
-      ? '<h3>제1조 (목적)</h3><p>본 약관은 Subtyper(이하 "회사")가 제공하는 자막 자동 생성 및 글로벌 배포 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.</p>'
-        + '<h3>제2조 (서비스의 제공)</h3><p>회사는 영상 자막 자동 생성, 다국어 번역, 자막 편집, 글로벌 플랫폼 배포 등의 기능을 제공합니다.</p>'
+      ? '<h3>제1조 (목적)</h3><p>본 약관은 Subtyper(이하 "회사")가 제공하는 자막 번역 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.</p>'
+        + '<h3>제2조 (서비스의 제공)</h3><p>회사는 자막 번역, 역번역 확인, 자막 편집, SRT 파일 저장 기능을 제공합니다.</p>'
         + '<h3>제3조 (이용자의 의무)</h3><p>이용자는 타인의 저작권 및 권리를 침해하는 콘텐츠를 업로드해서는 안 되며, 업로드한 콘텐츠에 대한 권리와 책임은 이용자에게 있습니다.</p>'
         + '<h3>제4조 (콘텐츠의 권리)</h3><p>이용자가 업로드한 영상·시나리오의 저작권은 이용자에게 귀속되며, 회사는 서비스 제공 목적 범위 내에서만 이를 처리합니다.</p>'
-        + '<h3>제5조 (면책)</h3><p>회사는 AI가 생성한 자막의 정확성을 높이기 위해 노력하나, 배포 전 최종 검수의 책임은 이용자에게 있습니다.</p>'
-      : '<h3 class="dot">수집 항목</h3><p>아이디, 비밀번호, 이메일, 전화번호</p>'
-        + '<h3 class="dot">수집 목적</h3><p>회원 식별, 서비스 제공 및 고객 응대</p>'
+        + '<h3>제5조 (면책)</h3><p>회사는 AI가 생성한 자막의 정확성을 높이기 위해 노력하나, 공개 전 최종 확인의 책임은 이용자에게 있습니다.</p>'
+      : '<h3 class="dot">수집 항목</h3><p>아이디, 비밀번호</p>'
+        + '<h3 class="dot">수집 목적</h3><p>회원 식별, 서비스 제공</p>'
         + '<h3 class="dot">보유 기간</h3><p>이 버전은 서버가 없어 입력한 정보가 이 브라우저에만 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>'
         + '<h3 class="dot">제3자 제공</h3><p>회원 정보는 제3자에게 제공하지 않습니다. 다만 번역을 실행하면 입력한 대사·시나리오·인물 정보가 번역을 위해 AI 번역 엔진(Claude 또는 Google Gemini)으로 전송됩니다.</p>'
         + '<h3 class="dot">자동 수집 항목</h3><p>이 버전은 서비스 이용 기록이나 접속 로그를 수집하지 않습니다.</p>'
@@ -645,11 +643,9 @@ function viewLogin(){
   }
   if(a.tab==="up"){
     return '<div class="auth"><form id="auth-form" class="card auth-c" novalidate><div class="auth-top"><button type="button" class="auth-back" data-act="auth-tab" data-v="in">'+ic("arrow-left",18)+'이전 화면</button></div>'
-      + '<div class="auth-ic">'+ic("user-plus",24)+'</div><h1 class="auth-t disp" style="font-size:22px">회원가입</h1><p class="auth-s g">아이디와 연락처를 적어 주세요</p>'
+      + '<div class="auth-ic">'+ic("user-plus",24)+'</div><h1 class="auth-t disp" style="font-size:22px">회원가입</h1><p class="auth-s g">아이디와 비밀번호만 정하면 됩니다</p>'
       + '<div class="auth-f"><label class="auth-l" for="u-id">아이디 *</label><input class="auth-i" id="u-id" data-af="uid" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(a.uid)+'" placeholder="사용할 아이디"></div>'
       + '<div class="auth-f"><label class="auth-l" for="u-pw">비밀번호 *</label><input class="auth-i" id="u-pw" data-af="upw" type="password" autocomplete="new-password" value="'+esc(a.upw)+'" placeholder="비밀번호 설정"></div>'
-      + '<div class="auth-f"><label class="auth-l" for="u-em">이메일 *</label><input class="auth-i" id="u-em" data-af="email" type="email" autocomplete="email" value="'+esc(a.email)+'" placeholder="example@mail.com"></div>'
-      + '<div class="auth-f"><label class="auth-l" for="u-ph">전화번호 *</label><input class="auth-i" id="u-ph" data-af="phone" type="tel" autocomplete="tel" inputmode="numeric" value="'+esc(a.phone)+'" placeholder="예: 01012345678"></div>'
       + '<div class="auth-ag"><div><label><input type="checkbox" data-ac="t1"'+(a.t1?" checked":"")+'><span>서비스 이용약관 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">자세히 보기</button></div>'
       + '<div><label><input type="checkbox" data-ac="t2"'+(a.t2?" checked":"")+'><span>개인정보 처리방침 동의 <b>(필수)</b></span></label><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">자세히 보기</button></div></div>'
       + err + '<button type="submit" class="btn-p auth-go">회원가입 완료</button></form></div>';
@@ -903,7 +899,7 @@ const GUIDE = [
   ["users","인물 관계 적기","누가 누구에게 존댓말을 쓰는지, ‘할아버지’가 친할아버지인지 같은 것을 적어 두면 호칭과 말투를 거기에 맞춰 번역합니다. 적지 않아도 번역은 됩니다.","",""],
   ["book-open","호칭·용어 확인","번역하면 AI가 이름과 호칭 표기(예: 할아버지 → Grandpa)를 이유와 함께 ‘호칭·용어집’에 보여 줍니다. 맞으면 확인을 누르세요. 정한 표기는 모든 대사에 똑같이 쓰입니다.","",""],
   ["refresh","역번역으로 뜻 확인","번역문 아래 ‘역번역’은 영어를 다시 한국어로 옮긴 것입니다. 원래 대사와 뜻이 다르면 그 줄을 눌러 다시 번역하거나 ‘직접 고치기’로 고칩니다.","editor","자막 에디터 열기"],
-  ["share","SRT 파일로 저장","‘플랫폼 공유’에서 SRT 파일로 저장합니다. 영상 편집 프로그램, YouTube, 영화제 제출에 그대로 쓸 수 있습니다.","share","플랫폼 공유 열기"]
+  ["share","SRT 파일로 저장","‘자막 내보내기’에서 SRT 파일로 저장합니다. 영상 편집 프로그램, YouTube, 영화제 제출에 그대로 쓸 수 있습니다.","share","자막 내보내기 열기"]
 ];
 const NOTES = [
   ["저장 위치","계정과 작업은 지금 쓰는 브라우저에만 저장됩니다. 다른 컴퓨터나 다른 브라우저에서는 보이지 않고, 방문 기록을 지우면 사라집니다. 다 만든 자막은 SRT 파일로 저장해 두세요."],
@@ -938,7 +934,7 @@ function viewHome(){
     + '<span class="lp-credit">〈나루와 상이〉 S#7 · 실제 번역 결과</span></section>'
     + '<section class="lp-sec"><h2 class="disp">이렇게 쓰세요</h2><div class="lp-steps">'+stepsHTML(false)+'</div></section>'
     + '<section class="lp-sec"><h2 class="disp">쓰기 전에 알아 두세요</h2><div class="lp-notes">'+notesHTML()+'</div></section>'
-    + '<footer class="lp-foot"><span>© 2026 Subtyper Inc. All rights reserved.</span><span class="row" style="gap:16px"><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">이용약관</button><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">개인정보 처리방침</button></span></footer></div>';
+    + '<footer class="lp-foot"><span>© 2026 Subtyper</span><span class="row" style="gap:16px"><button type="button" class="auth-link" data-act="auth-doc" data-v="terms">이용약관</button><button type="button" class="auth-link" data-act="auth-doc" data-v="privacy">개인정보 처리방침</button></span></footer></div>';
 }
 function viewGuide(){
   return '<div class="col"><div class="ph"><div><h2 class="disp">사용법</h2><p>처음이라면 이 순서대로 해 보세요. 예시 작품으로 먼저 눌러 봐도 됩니다.</p></div><div class="row" style="gap:8px"><button type="button" class="back" data-act="tour">'+ic("play",14)+'예시 작품 열기</button><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="nav" data-v="create">새 프로젝트 만들기</button></div></div>'
@@ -961,12 +957,12 @@ function shell(body){
     return '<button type="button" data-act="nav" data-v="'+n[0]+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':'')+'>'+ic(n[1],16,"",on?2.5:2)+'<span>'+TITLES[n[0]]+'</span>'+(on?'<span class="dot"></span>':'')+'</button>';
   }).join("");
   return '<div class="app"><aside class="side"><div class="logo"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1></div></div>'
-    + '<p class="side-h">WORKSPACE MENU</p><nav class="nav" aria-label="작업 메뉴">'+nav+'</nav>'
+    + '<p class="side-h">메뉴</p><nav class="nav" aria-label="작업 메뉴">'+nav+'</nav>'
     + '<div class="side-f"><button type="button" class="logout" data-act="logout">'+ic("log-out")+'<span>로그아웃</span></button></div></aside>'
     + '<div class="wrap"><header class="top"><div class="row" style="gap:12px"><h2 class="disp">'+TITLES[S.view]+'</h2></div>'
-    + '<div class="ubadge"><span class="r">창작자</span><span class="n">'+esc(S.user)+'</span><div class="av"></div></div></header>'
+    + '<div class="ubadge"><span class="n">'+esc(S.user)+'</span><div class="av"></div></div></header>'
     + '<main>'+body+'</main>'
-    + '<footer class="foot"><div><span>© 2026 Subtyper Inc. All rights reserved.</span></div></footer></div></div>';
+    + '<footer class="foot"><div><span>© 2026 Subtyper</span></div></footer></div></div>';
 }
 function opts(list, cur){ return list.map(function(o){ const v = Array.isArray(o)?o[0]:o, t = Array.isArray(o)?o[1]:o; return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+'>'+esc(t)+'</option>'; }).join(""); }
 function projOpts(){ const cur = (P()||{}).id; return mine().map(function(p){ return '<option value="'+p.id+'"'+(p.id===cur?" selected":"")+'>'+esc(p.title)+'</option>'; }).join(""); }
@@ -979,7 +975,7 @@ function viewCreate(){
     const on = f.langs.indexOf(c)>=0;
     return '<button type="button" class="lang'+(on?" on":"")+'" aria-pressed="'+on+'" data-act="lang" data-c="'+c+'"><span>'+LANGS[c].name+'</span>'+(on?ic("check",16,"",3):"")+'</button>';
   }).join("");
-  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--blt)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트 생성</h3></div><p>대본과 인물 관계를 넣으면 호칭과 말투를 지킨 번역 자막을 만들고, 역번역으로 뜻을 확인할 수 있습니다.</p></div>'
+  return '<div class="col"><div class="card intro"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px"><div class="row" style="gap:8px;color:var(--blt)">'+ic("sparkles",20)+'<h3 class="disp" style="color:var(--fg)">새 프로젝트</h3></div><p>대본과 인물 관계를 넣으면 호칭과 말투를 지킨 번역 자막을 만들고, 역번역으로 뜻을 확인할 수 있습니다.</p></div>'
     + '<div class="engine"><span>번역 엔진</span><span id="engine-label">'+esc(engineLabel())+'</span></div></div>'
     + '<form id="create-form" class="col" style="max-width:none;width:100%" novalidate>'
     + '<div class="card sec"><h4 class="disp"><span style="color:var(--blt);display:flex">'+ic("film")+'</span>작품 정보</h4><div class="g3">'
@@ -989,8 +985,7 @@ function viewCreate(){
     + '<div class="g2">'
     + '<button type="button" class="drop'+(f.video?" has":"")+'" data-act="pick-video" data-drop="video">'+ic("upload",32,"",2)+'<div><b>'+(f.video?esc(f.video.name):"영상 파일 업로드 (선택)")+'</b><small>'+(f.video?"눌러서 다른 영상으로 바꾸기":"MP4, MOV · 끌어다 놓아도 됩니다")+'</small></div></button>'
     + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("file-text")+'<label for="c-scn" style="color:var(--fg)">대본 *</label></div>'+seg("scnTab")+'</div><textarea class="inp" id="c-scn" data-f="scenario" placeholder="대본이나 줄거리를 붙여 넣으세요. ‘화자: 대사’ 형식이나 SRT 자막이면 대사 줄로 바로 나뉩니다.">'+esc(f.scenario)+'</textarea></div>'
-    + '<button type="button" class="drop'+(f.poster?" has":"")+'" data-act="pick-poster" data-drop="poster">'+(f.poster?'<img alt="등록한 포스터" src="'+f.poster+'">':ic("image",32,"",2))+'<div><b>포스터 이미지 (선택)</b><small>'+(f.poster?"눌러서 다른 이미지로 바꾸기":"JPG, PNG")+'</small></div></button>'
-    + '<div class="card tbox"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물 관계와 말투 (선택)</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="누가 누구에게 어떤 말투를 쓰는지 적어 주세요. 예: 상이는 춘식에게 존댓말, 춘식은 친할아버지가 아님">'+esc(f.chars)+'</textarea></div>'
+    + '<div class="card tbox" style="grid-column:1/-1"><div class="tbox-h"><div class="row" style="gap:6px;color:var(--blt)">'+ic("users")+'<label for="c-chr" style="color:var(--fg)">인물 관계와 말투 (선택)</label></div>'+seg("chrTab")+'</div><textarea class="inp" id="c-chr" data-f="chars" placeholder="누가 누구에게 어떤 말투를 쓰는지 적어 주세요. 예: 상이는 춘식에게 존댓말, 춘식은 친할아버지가 아님">'+esc(f.chars)+'</textarea></div>'
     + '</div>'
     + '<div class="card sec" style="gap:16px"><div class="row" style="gap:6px;border-bottom:1px solid var(--br);padding-bottom:12px;color:var(--blt)">'+ic("globe")+'<h4 style="border:0;padding:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--fg);font-family:inherit">번역할 언어 (여러 개 선택 가능)</h4></div><div class="langs">'+langs+'</div></div>'
     + '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button type="submit" class="btn-p submit">'+ic("plus",16,"",3)+'번역 시작</button>'
@@ -1063,7 +1058,7 @@ function viewShare(){
   const xl = ui.exportLang && p.langs.indexOf(ui.exportLang)>=0 ? ui.exportLang : p.lang;
   const text = exportText(p, xl);
   const plats = PLATS.map(function(x){ return '<div class="plat"><div class="row" style="gap:12px"><i style="background:'+x[2]+'"></i><div><b>'+x[1]+'</b><small>이 플랫폼에 영상 공유</small></div></div><button type="button" class="toggle'+(sh[x[0]]?" on":"")+'" data-act="plat" data-k="'+x[0]+'" aria-pressed="'+!!sh[x[0]]+'" aria-label="'+x[1]+' 공유"><span></span></button></div>'; }).join("");
-  return '<div class="col"><div class="ph"><div><h2 class="disp">플랫폼 공유</h2><p>번역한 자막을 파일로 저장하고 YouTube에 올립니다.</p></div><div class="card psel"><label for="s-proj">작품</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
+  return '<div class="col"><div class="ph"><div><h2 class="disp">자막 내보내기</h2><p>번역한 자막을 파일로 저장하고 YouTube에 올립니다.</p></div><div class="card psel"><label for="s-proj">작품</label><select id="s-proj" data-act-change="proj">'+projOpts()+'</select></div></div>'
     + '<div class="sum"><div class="row" style="gap:8px"><i class="pulse"></i><span><strong style="color:var(--fg)">'+esc(p.title)+'</strong> · <strong style="color:var(--fg)">'+esc(p.type)+'/'+esc(p.genre)+'</strong> · <strong style="color:var(--blt)">'+p.langs.map(function(c){return LANGS[c].name;}).join(", ")+'</strong></span></div><span class="mono" style="font-size:10px;background:#27272a;padding:2px 8px;border-radius:4px;font-weight:700;color:var(--blt)">'+(text?"내보낼 준비 됨":"번역 전")+'</span></div>'
     + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("file-text",14)+'</span>자막 파일 (SRT)</h3><div class="row" style="gap:8px"><label class="slab" for="x-lang" style="margin:0">언어</label><select class="ssel" id="x-lang" data-act-change="xlang">'+opts(p.langs.map(function(c){return [c,LANGS[c].name];}),xl)+'</select></div></div>'
     + (text ? '<textarea class="inp exp mono" id="x-text" readonly aria-label="SRT 자막 내용">'+esc(text)+'</textarea><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn-p" style="padding:10px 20px;font-size:12px" data-act="copy">자막 복사</button></div>' : '<p class="d">이 언어로 번역된 자막이 아직 없습니다. 자막 에디터에서 번역을 먼저 실행해 주세요.</p>')
@@ -1088,7 +1083,7 @@ function viewMy(){
     ? '<p class="d"><strong style="color:var(--fg)">Claude</strong>가 번역합니다. 따로 설정할 것은 없습니다. 번역할 때마다 내 Claude 사용량이 쓰입니다.</p>'
     : '<p class="d">Gemini API 키를 넣으면 <strong style="color:var(--fg)">'+esc(engineName())+'</strong>로 번역합니다. 키는 이 브라우저에만 저장되고 화면에 다시 보이지 않습니다. 공용 컴퓨터라면 다 쓴 뒤 지워 주세요.</p><div class="g2" style="gap:16px"><div><label class="dlab" for="g-key">Gemini API 키</label><input class="inp mono" id="g-key" type="password" autocomplete="off" spellcheck="false" data-gf="key" value="" placeholder="'+(gem.key?'저장됨 · 끝자리 ····'+esc(gem.key.slice(-4))+' (바꾸려면 새 키 입력)':'AIza...')+'">'+(gem.key?'<button type="button" class="mini red" style="margin-top:8px" data-act="gem-clear">이 브라우저에서 키 지우기</button>':'')+'</div><div><label class="dlab" for="g-model">모델 이름</label><input class="inp mono" id="g-model" type="text" data-gf="model" value="'+esc(gem.model)+'"></div></div>';
   return '<div class="col"><div class="ph" style="padding-bottom:16px"><div><h2 class="disp">마이페이지</h2><p>계정, 번역 엔진, 내 작품을 관리합니다.</p></div><button type="button" class="back" data-act="nav" data-v="create"><span style="color:var(--blt);display:flex">'+ic("arrow-left",14,"",2.5)+'</span>돌아가기</button></div>'
-    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("user")+'</span>계정 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g4"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div><div class="info"><span>이메일</span><b class="mono" style="color:var(--blt)">'+(esc(acct.email)||"미등록")+'</b></div><div class="info"><span>전화번호</span><b class="mono">'+(esc(acct.phone)||"미등록")+'</b></div></div></div>'
+    + '<div class="card" style="padding:24px"><div class="box-h" style="margin-bottom:16px;padding-bottom:10px"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("user")+'</span>계정 정보</h3><span class="tag">'+(S.user===GUEST?"체험 계정":"이 브라우저에 저장된 계정")+'</span></div><div class="g2"><div class="info"><span>아이디</span><b class="mono">'+esc(S.user)+'</b></div><div class="info"><span>비밀번호</span><b class="mono">'+"••••"+'</b></div></div></div>'
     + '<div class="card box"><div class="box-h"><h3 class="h3"><span style="color:var(--blt);display:flex">'+ic("sparkles")+'</span>번역 엔진</h3><span class="tag mono">'+esc(engineLabel())+'</span></div>'+engine+'</div>'
     + '<div><div class="card box"><div class="box-h"><h4 class="h3"><span style="color:var(--blt);display:flex">'+ic("video")+'</span>내 작품 ('+mine().length+')</h4></div><div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px">'+list+'</div></div></div></div>';
 }
