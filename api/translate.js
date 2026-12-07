@@ -3,7 +3,7 @@
 // 브라우저는 이 주소로 프롬프트만 보내고, 키는 브라우저로 전달되지 않습니다.
 
 const DEFAULT_MODEL = "gemini-3.6-flash";
-const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash-lite"];
 const MAX_PROMPT = 60000; // 한 번에 받을 프롬프트 최대 글자 수
 
 function allowedOrigin(origin, host) {
