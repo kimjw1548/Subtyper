@@ -896,8 +896,8 @@ const GUIDE = [
 const NOTES = [
   ["저장 위치","계정과 작업은 지금 쓰는 브라우저에만 저장됩니다. 다른 컴퓨터나 다른 브라우저에서는 보이지 않고, 방문 기록을 지우면 사라집니다. 다 만든 자막은 SRT 파일로 저장해 두세요."],
   ["영상","영상은 미리보기용이라 저장되지 않습니다. 다시 열면 영상만 다시 골라 주세요."],
-  ["AI로 보내는 내용","번역할 때 대사와 인물 설명이 번역 엔진(Gemini 또는 Claude)으로 전송됩니다."],
-  ["AI 번역의 한계","AI 번역은 틀릴 수 있고, 존댓말·반말 차이는 역번역으로 드러나지 않습니다. 상영 전에는 영어를 아는 사람에게 한 번 보여 주세요."],
+  ["AI로 보내는 내용",""],
+  ["AI 번역의 한계","AI 번역은 틀릴 수 있습니다."],
   ["화면","PC 화면에 맞춰 만들었습니다. 작게 보이면 트랙패드로 확대하세요."]
 ];
 const EXAMPLE = [
@@ -913,8 +913,9 @@ function exampleHTML(){
 function stepsHTML(withBtn){
   return GUIDE.map(function(g,i){ return '<div class="card lp-step"><div class="lp-sn"><b>'+(i+1)+'</b>'+ic(g[0],18)+'</div><h4>'+g[1]+'</h4><p>'+g[2]+'</p>'+(withBtn&&g[3]?'<button type="button" class="mini" data-act="nav" data-v="'+g[3]+'">'+g[4]+ic("arrow-right",12)+'</button>':'')+'</div>'; }).join("");
 }
+function engineWord(){ return ui.engine==="claude" ? "Claude" : ui.engine ? "Gemini" : (/github\.io$/.test(location.hostname) ? "Gemini" : "Claude"); }
 function notesHTML(){
-  return NOTES.map(function(n){ return '<div class="lp-note"><b>'+n[0]+'</b><p>'+n[1]+'</p></div>'; }).join("");
+  return NOTES.map(function(n){ const t = n[0]==="AI로 보내는 내용" ? "번역할 때 대사와 인물 설명이 "+engineWord()+"로 전송됩니다." : n[1]; return '<div class="lp-note"><b>'+n[0]+'</b><p>'+t+'</p></div>'; }).join("");
 }
 function viewHome(){
   return '<div class="lp"><header class="lp-top"><div class="logo" style="padding:0;border:0"><div class="logo-box disp">S</div><div><h1 class="disp">Subtyper</h1><span>AI 자막 번역</span></div></div><button type="button" class="back" data-act="auth-tab" data-v="in">로그인</button></header>'
